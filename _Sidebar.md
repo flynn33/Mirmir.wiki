@@ -1,0 +1,40 @@
+## Mirmir wiki
+
+**[Home](Home)**
+
+### Product guide
+
+- [Getting Started](Getting-Started)
+- [User Workflow and Interface](User-Workflow-and-Interface)
+- [Brand and Visual System](Brand-and-Visual-System)
+- [Dashboard Telemetry](Dashboard-Telemetry)
+- [FAQ](FAQ)
+- [Troubleshooting](Troubleshooting)
+
+### Architecture
+
+- [Architecture Overview](Architecture-Overview)
+- [Active Source Boundary](Active-Source-Boundary)
+- [Video Probing and Domain Model](Video-Probing-and-Domain-Model)
+- [Backend Catalog and Selection](Backend-Catalog-and-Selection)
+- [AVFoundation Media Pipeline](AVFoundation-Media-Pipeline)
+- [Atomic Output and Failure Safety](Atomic-Output-and-Failure-Safety)
+
+### Processing engines
+
+- [Apple-Native Backends](Apple-Native-Backends)
+- [Deterministic ASH CPU Reference](Deterministic-ASH-CPU-Reference)
+- [Deterministic ASH Metal Preview](Deterministic-ASH-Metal-Preview)
+
+### Reference
+
+- [Media Format Support](Media-Format-Support)
+- [Security and Privacy](Security-and-Privacy)
+- [Testing and Verification](Testing-and-Verification)
+- [Versioning and Release Workflow](Versioning-and-Release-Workflow)
+- [Legal, Licensing, and Notices](Legal-Licensing-and-Notices)
+- [Glossary](Glossary)
+
+---
+
+[Source repository](https://github.com/flynn33/Mirmir) · [Issues](https://github.com/flynn33/Mirmir/issues)
