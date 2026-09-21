@@ -4,21 +4,30 @@
 
 No release or publication is asserted here. A signed universal Developer ID
 archive for build 3 and source commit `36b749d` is prepared and audited.
-Notarization and distribution are owner-deferred.
+Notarization, shipping, and distribution are outside the completed M7 scope and
+remain separate owner decisions.
 
 ## Have the 5% quality and 20% processing-time targets passed?
 
-Not for the final frozen candidate. Those are release gates and must be proved
-from the same candidate, locked corpus, toolchain, hardware/software image,
-and sealed evidence set. Source-level tests and earlier measurements do not
-close those gates.
+Yes, for the revised simulator-only M7 contract. The run for source commit
+`ce780af87107d90142d860f328dca4a72fea3047` selected `candidate_v4`. It
+recorded a quality index of 122.792052 with a paired 95% lower bound of
+122.312761, plus total/median/p95 processing-time ratios of
+0.025213/0.026859/0.030117 and a 97.478689% total processing-time reduction.
+Those results clear the 105 quality minimum and 0.80 timing maximum. The
+manifest seals 1,372 artifacts. See the
+[full evidence](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/m7-simulation-selection-2026-09-21).
+
+This proves the simulator comparison only; no physical-hardware,
+notarization, shipping, distribution, or public-release claim follows.
 
 ## Are the deterministic routes still previews?
 
 No. Version 1.3.0 replaced the P05 CPU reference and Metal preview routes with
 P06 deterministic CPU and Metal routes. Both consume the same canonical
-fixed-point semantic plan. The final candidate-bound parity lane remains part
-of M7 qualification.
+fixed-point semantic plan. The completed M7 decision selected the
+`candidate_v4` simulator policy; physical-device parity is outside that
+qualification scope.
 
 ## Does Mirmir silently fall back?
 

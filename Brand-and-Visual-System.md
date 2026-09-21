@@ -28,8 +28,11 @@ utilization percentage.
 The completed-job viewer helps compare representative source and result frames.
 It is not the media verifier and does not prove quality-gate success. The
 authoritative result is the reopened, semantically validated output; the
-authoritative release result is the sealed M7 evidence set.
+authoritative M7 simulator-selection result is the
+[sealed evidence set](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/m7-simulation-selection-2026-09-21).
+That qualification result is distinct from any future shipping or distribution
+decision.
 
 ![Upscale comparison](images/upscale-split-light.png)
 
-Repository source: [UI files](https://github.com/flynn33/Mirmir/tree/f02dd2266ce6819316619d6f49737103c053cad1/Mirmir/Modules/UI).
+Repository source: [UI files](https://github.com/flynn33/Mirmir/tree/ce780af87107d90142d860f328dca4a72fea3047/Mirmir/Modules/UI).

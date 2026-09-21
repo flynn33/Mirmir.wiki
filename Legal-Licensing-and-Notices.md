@@ -31,7 +31,10 @@ processing do not establish rights to the underlying content.
 
 Repository version 1.3.0 and a signed build 3 archive do not by themselves
 constitute a public release. Notarization, stapling, and distribution are
-owner-deferred. The final frozen-candidate quality, performance, notarized
-smoke, and aggregate M7 gates are not yet proved.
+separate owner decisions. M7 is complete under its simulator-only scope: source
+commit `ce780af87107d90142d860f328dca4a72fea3047` selected `candidate_v4` after
+passing the quality and processing-time gates. Physical hardware, notarization,
+shipping, and distribution were not required and are not established by that
+evidence.
 
-Source: [bundled legal notice](https://github.com/flynn33/Mirmir/blob/f02dd2266ce6819316619d6f49737103c053cad1/Mirmir/Resources/Legal/ASH-Model-LICENSE.txt).
+Source: [bundled legal notice](https://github.com/flynn33/Mirmir/blob/ce780af87107d90142d860f328dca4a72fea3047/Mirmir/Resources/Legal/ASH-Model-LICENSE.txt).

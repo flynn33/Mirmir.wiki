@@ -17,8 +17,9 @@ field structure, alpha, timing, edits, and metadata used by the v4 planner.
 
 ### Candidate
 
-One exact committed source tree, Release configuration, P06 runtime, archive,
-application, and identity record to which all M7 lane evidence must bind.
+One locked simulator policy variant evaluated against the same frozen P05
+baseline, corpus, build identity, and measurement contract during M7. The
+selected candidate is `candidate_v4`.
 
 ### Checkpoint
 
@@ -44,13 +45,16 @@ obligations.
 
 ### Fixed-point parity
 
-The release requirement that CPU and Metal visible output planes are
-byte-identical across the admitted deterministic conformance matrix.
+The implementation conformance property that CPU and Metal visible output
+planes are byte-identical across the admitted deterministic conformance matrix.
 
 ### M7
 
-The final release-qualification milestone: eight sealed candidate-bound lanes,
-evidence-index assembly, independent replay, and one aggregate decision.
+The simulator-only selection milestone. It runs five locked candidates, applies
+the quality-index minimum of 105 and processing-time ratio maximum of 0.80,
+then deterministically selects the best eligible candidate from sealed
+evidence. Physical hardware, notarization, shipping, and distribution are not
+part of M7.
 
 ### P05
 
@@ -80,8 +84,9 @@ track receives an explicit action.
 
 ### Trust root
 
-External release-control data that pins candidate, contracts, tools, corpus,
-runtime, and evaluator identities so self-consistent substitutions fail.
+External qualification-control data that pins candidate, contracts, tools,
+corpus, runtime, and evaluator identities so self-consistent substitutions
+fail.
 
 ### Whole-asset preservation
 

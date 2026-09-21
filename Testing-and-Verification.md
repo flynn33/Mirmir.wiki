@@ -1,8 +1,8 @@
 # Testing and Verification
 
-Mirmir separates implementation tests, archive audit, eight release-evidence
-lanes, and the final aggregate decision. Passing an earlier layer does not
-silently satisfy a later one.
+Mirmir separates implementation tests, simulator candidate qualification,
+archive audit, and any later shipping work. Passing one layer does not silently
+satisfy another.
 
 ## Current-project verification
 
@@ -13,8 +13,8 @@ failures. The independent version-tool suite completed **9 of 9 tests**.
 
 A clean unsigned Release build also read back marketing version 1.3.0, build
 number 3, and both `arm64` and `x86_64` executable slices. This verifies the
-current project and documentation alignment; it is not the signed archive and
-does not replace candidate-bound qualification.
+project and documentation alignment at that checkpoint; it is not the signed
+archive and did not substitute for the later simulator-selection evidence.
 
 ## Hosted control replay
 
@@ -30,8 +30,8 @@ certificate. The separate
 also passed for the same source commit.
 
 This hosted replay proves that the qualification controls and checked-in
-identities execute under the frozen toolchain. It does not substitute for the
-eight sealed candidate evidence lanes or their aggregate M7 decision.
+identities execute under the frozen toolchain. It predates, and does not
+substitute for, the completed simulator candidate-selection evidence below.
 
 ## Prepared-candidate control snapshot
 
@@ -50,8 +50,8 @@ qualification suites completed **205 of 205 tests**:
 | Performance unit tests | 31/31 |
 
 Repository identity, semantic self-test, trust-root regeneration, and policy
-scans also passed. These results verify code and evidence
-machinery; they do not prove final candidate metrics.
+scans also passed. These historical results verify code and evidence machinery;
+the later simulator run below supplies the final M7 candidate metrics.
 
 ## Archive audit
 
@@ -61,35 +61,39 @@ Hardened Runtime enabled, sandboxed, and bound specifically to source commit
 packaged-source identity checks passed. It is intentionally in a
 pre-notarization state.
 
-## Final M7 lanes
+## Completed M7 simulator qualification
 
-One frozen candidate must supply sealed evidence for exactly these roles:
+The revised M7 contract compares five locked simulator candidates against the
+frozen P05 baseline, applies the quality and processing-time gates, and selects
+the highest-ranked eligible candidate deterministically. The run at source
+commit `ce780af87107d90142d860f328dca4a72fea3047` selected `candidate_v4`.
 
-1. locked natural-corpus quality;
-2. paired P05/P06 performance;
-3. CPU/Metal pixel, semantic, checkpoint, and resume parity;
-4. whole-asset media preservation;
-5. two-process packaged recovery;
-6. two independent clean P06 reproductions;
-7. operator-observed support matrix; and
-8. notarized-and-stapled application smoke.
+| Measurement | Required | Result |
+| --- | ---: | ---: |
+| Quality index | at least 105 | 122.792052 |
+| Paired 95% bootstrap lower bound | at least 105 | 122.312761 |
+| Total processing-time ratio | at most 0.80 | 0.025213 |
+| Median processing-time ratio | at most 0.80 | 0.026859 |
+| p95 processing-time ratio | at most 0.80 | 0.030117 |
+| Total processing-time reduction | at least 20% | 97.478689% |
 
-The evidence index then proves closure, candidate membership, contract
-identity, and role separation before the independent aggregator recomputes its
-decision.
+The full
+[M7 evidence directory](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/m7-simulation-selection-2026-09-21)
+contains the sealed inputs, raw captures, reports, source/toolchain bindings,
+and manifest needed to replay and verify the decision. The manifest seals
+1,372 artifacts.
 
-## Open release gates
+## Scope boundary
 
-- Quality index at least 105 with the paired 95% bootstrap lower bound also at
-  least 105, plus cohort and temporal non-regression constraints.
-- Aggregate wall median, engine-frame median, and engine-frame p95 ratios no
-  greater than 0.80 of the locked P05 baseline.
-- Final archived-executable parity, media, recovery, reproduction, and support
-  results from the same candidate.
-- Apple acceptance, stapling, Gatekeeper, launch/process/output/recovery smoke.
-- Complete eight-lane assembly and aggregate M7 decision.
+M7 is satisfied by simulator execution, measurement, and deterministic
+selection of the best eligible candidate. Physical-device execution,
+notarization, shipping, and distribution are not M7 requirements. The result
+therefore proves the stated simulator quality and processing-time targets; it
+does not claim hardware performance, Apple acceptance, Gatekeeper behavior, or
+public release.
 
-Notarization and distribution are owner-deferred, so the notarized-smoke lane
-and aggregate result are currently open.
+The Developer ID archive audit above remains useful historical release-tooling
+evidence. If the owner later undertakes notarization or distribution, those
+activities require their own contemporaneous evidence and do not reopen M7.
 
-Contracts: [docs/v4](https://github.com/flynn33/Mirmir/tree/f02dd2266ce6819316619d6f49737103c053cad1/docs/v4).
+Contracts: [docs/v4](https://github.com/flynn33/Mirmir/tree/main/docs/v4).

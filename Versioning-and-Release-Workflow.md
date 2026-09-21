@@ -13,6 +13,8 @@ it has been published.
 | Xcode `MARKETING_VERSION` | 1.3.0 |
 | Xcode `CURRENT_PROJECT_VERSION` | 3 |
 | Application bundle identifier | `com.mirmir.app` |
+| M7-qualified source commit | `ce780af87107d90142d860f328dca4a72fea3047` |
+| M7-selected simulator candidate | `candidate_v4` |
 | Prepared archive source checkpoint | `36b749d20b173eb324385cdae552a9698d5d74b9` |
 
 `VERSION` is the marketing-version authority and `BUILD_NUMBER` is the build
@@ -54,18 +56,32 @@ been built and audited. Its bundle version, source/build receipt, signatures,
 Hardened Runtime, entitlements, and packaged P06 assets passed the archive
 audit. The expected state is still pre-notarization.
 
-The owner retains responsibility for notarization, stapling, distribution,
-download verification, tagging, and any publication record. The final M7
-quality, performance, parity, preservation, recovery, support, P06 reproduction,
-notarized-smoke, and aggregate checks must remain bound to one candidate.
+The owner retains responsibility for any future notarization, stapling,
+distribution, download verification, tagging, and publication record. Those
+shipping activities are separate from M7.
+
+## M7 qualification boundary
+
+M7 was completed at source commit
+`ce780af87107d90142d860f328dca4a72fea3047` by running the five locked
+candidates in the simulator and selecting `candidate_v4`. Its quality index was
+122.792052 with a paired 95% lower bound of 122.312761; its total, median, and
+p95 processing-time ratios were 0.025213, 0.026859, and 0.030117, for a
+97.478689% total processing-time reduction. The
+[full sealed evidence](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/m7-simulation-selection-2026-09-21)
+records the decision across 1,372 artifacts.
+
+Physical hardware, notarization, shipping, and distribution are outside the
+M7 contract. Completing M7 neither publishes the application nor changes the
+status of the historical Developer ID archive.
 
 ## What version automation does not do
 
 The tool can set an exact build number, but it does not decide when or why the
 operator should change it. Version automation also does not finalize release
 notes, build an archive, choose a signing identity, notarize, staple, tag,
-upload, publish, or certify the P06 release gates.
+upload, publish, or certify shipping readiness.
 
-Sources: [VERSION](https://github.com/flynn33/Mirmir/blob/f02dd2266ce6819316619d6f49737103c053cad1/VERSION),
-[BUILD_NUMBER](https://github.com/flynn33/Mirmir/blob/f02dd2266ce6819316619d6f49737103c053cad1/BUILD_NUMBER), and
-[version script](https://github.com/flynn33/Mirmir/blob/f02dd2266ce6819316619d6f49737103c053cad1/script/update_version.py).
+Sources: [VERSION](https://github.com/flynn33/Mirmir/blob/main/VERSION),
+[BUILD_NUMBER](https://github.com/flynn33/Mirmir/blob/main/BUILD_NUMBER), and
+[version script](https://github.com/flynn33/Mirmir/blob/main/script/update_version.py).

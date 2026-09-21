@@ -25,7 +25,9 @@ rate.
 
 Dashboard timing and progress are user-facing diagnostics. They are not the
 locked Release benchmark samples used for the 20% processing-time gate, and a
-healthy Dashboard does not prove the 5% quality gate or M7 release decision.
+healthy Dashboard does not itself prove the 5% quality gate or M7 simulator
+selection. The completed M7 result comes from the sealed candidate evidence,
+not Dashboard observations.
 
 ## Privacy
 

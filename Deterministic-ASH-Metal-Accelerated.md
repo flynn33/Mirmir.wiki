@@ -10,10 +10,10 @@ kernel semantics, rounding policy, clamps, temporal policy, and verification
 contract. The Metal route does not silently run the CPU implementation when
 device, library, or execution validation fails.
 
-The release parity lane requires byte equality for visible planes across the
-admitted NV12, P010, arbitrary-geometry, temporal, interlaced, and alpha matrix,
-including repeated and cross-process runs. Semantic, checkpoint, and resume
-artifacts are separately sealed and compared.
+The implementation conformance suite requires byte equality for visible planes
+across the admitted NV12, P010, arbitrary-geometry, temporal, interlaced, and
+alpha matrix, including repeated and cross-process runs. Semantic, checkpoint,
+and resume artifacts are separately sealed and compared.
 
 ## Runtime safety
 
@@ -24,10 +24,15 @@ ordering-independent and deterministic.
 
 ## Qualification status
 
-The implementation and qualification tooling are present. A signed universal
-Developer ID archive for commit `36b749d` is prepared and audited, but the final
-archived-executable parity lane has not yet been assembled with the other seven
-M7 lanes. No final quality, speed, notarization, or release claim follows from
-the route being available.
+The implementation and qualification tooling are present. The completed
+simulator-only M7 run for source commit
+`ce780af87107d90142d860f328dca4a72fea3047` selected `candidate_v4` and passed
+the quality and processing-time gates. Its sealed evidence does not claim a
+physical-device Metal result, notarization, shipping, or distribution.
 
-Source: [fixed-point Metal executor](https://github.com/flynn33/Mirmir/blob/f02dd2266ce6819316619d6f49737103c053cad1/Mirmir/Modules/UpscalerEngine/FixedPointMetalExecutorV4.swift).
+A signed universal Developer ID archive for commit `36b749d` remains separate
+historical release-tooling evidence. Any future physical-device parity or
+shipping evaluation would need its own contemporaneous evidence and is not an
+M7 requirement.
+
+Source: [fixed-point Metal executor](https://github.com/flynn33/Mirmir/blob/ce780af87107d90142d860f328dca4a72fea3047/Mirmir/Modules/UpscalerEngine/FixedPointMetalExecutorV4.swift).

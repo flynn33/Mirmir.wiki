@@ -35,11 +35,13 @@ assembly, and commit boundaries must result in either a valid resumable state
 or an explicit contained failure. They may not manufacture a successful job or
 silently publish an unverified file.
 
-## Release evidence
+## Additional shipping evidence
 
-The final recovery lane requires two independent archived-executable captures
-covering all locked fault scenarios. Green source tests do not replace that
-candidate-bound evidence.
+M7 is complete through simulator candidate selection and does not require an
+archived-executable recovery lane. If the owner later undertakes shipping
+qualification, independent archived-executable recovery captures may be useful
+additional evidence. Green source tests or the M7 simulator result would not
+substitute for that separately scoped evaluation.
 
 See [Testing and Verification](Testing-and-Verification) and
 [Troubleshooting](Troubleshooting).

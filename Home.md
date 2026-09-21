@@ -22,21 +22,36 @@ media-preservation policy, and failure boundaries visible.
 
 ## Qualification status
 
-A signed universal Developer ID archive for source commit
-[`36b749d20b173eb324385cdae552a9698d5d74b9`](https://github.com/flynn33/Mirmir/commit/36b749d20b173eb324385cdae552a9698d5d74b9)
-has been prepared and audited as version 1.3.0 (build 3). It is **not** a public
-release. Notarization and distribution are owner-deferred.
+M7 is complete under its simulator-only qualification scope. At source commit
+[`ce780af87107d90142d860f328dca4a72fea3047`](https://github.com/flynn33/Mirmir/commit/ce780af87107d90142d860f328dca4a72fea3047),
+the locked five-candidate comparison selected `candidate_v4`:
 
-The final frozen-candidate M7 result is also still open. The archive has not
-yet proved, as one complete eight-lane evidence set:
+| Gate | Selected-candidate result |
+| --- | ---: |
+| Quality index | 122.792052 |
+| Paired 95% bootstrap lower bound | 122.312761 |
+| Total processing-time ratio | 0.025213 |
+| Median processing-time ratio | 0.026859 |
+| p95 processing-time ratio | 0.030117 |
+| Total processing-time reduction | 97.478689% |
 
-- at least 5% higher quality than the locked P05 baseline;
-- at least 20% lower processing time on the locked benchmark matrix;
-- the notarized-and-stapled application smoke lane; or
-- the aggregate release decision.
+The quality results exceed the 105 minimum, and all three processing-time
+ratios are below the 0.80 maximum. The
+[sealed evidence set](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/m7-simulation-selection-2026-09-21)
+contains the candidate captures, evaluator output, selection report, identity
+bindings, and a manifest sealing 1,372 artifacts.
 
-Implementation tests and historical measurements do not substitute for those
-candidate-bound gates.
+This result is intentionally limited to simulator candidate selection. M7 does
+not require physical hardware, notarization, shipping, or distribution, and it
+does not assert that version 1.3.0 has been publicly released. A previously
+prepared signed archive remains historical release-tooling evidence only.
+
+## Live roadmap tracker
+
+[![Deterministic Engine v4 roadmap status](https://github.com/flynn33/Mirmir/blob/main/docs/v4/roadmap-status.svg?raw=true)](https://github.com/flynn33/Mirmir/blob/main/DETERMINISTIC_ENGINE_V4_ROADMAP.md)
+
+The tracker is regenerated and checked on every source-repository push. Select
+it to open the authoritative roadmap.
 
 ## Start here
 
@@ -48,7 +63,7 @@ candidate-bound gates.
 - [Troubleshooting](Troubleshooting)
 
 The repository documents remain authoritative:
-[README](https://github.com/flynn33/Mirmir/blob/f02dd2266ce6819316619d6f49737103c053cad1/README.md),
-[Product Support](https://github.com/flynn33/Mirmir/blob/f02dd2266ce6819316619d6f49737103c053cad1/PRODUCT_SUPPORT.md),
-[v4 Roadmap](https://github.com/flynn33/Mirmir/blob/f02dd2266ce6819316619d6f49737103c053cad1/DETERMINISTIC_ENGINE_V4_ROADMAP.md), and
-[Changelog](https://github.com/flynn33/Mirmir/blob/f02dd2266ce6819316619d6f49737103c053cad1/CHANGELOG.md).
+[README](https://github.com/flynn33/Mirmir/blob/main/README.md),
+[Product Support](https://github.com/flynn33/Mirmir/blob/main/PRODUCT_SUPPORT.md),
+[v4 Roadmap](https://github.com/flynn33/Mirmir/blob/main/DETERMINISTIC_ENGINE_V4_ROADMAP.md), and
+[Changelog](https://github.com/flynn33/Mirmir/blob/main/CHANGELOG.md).

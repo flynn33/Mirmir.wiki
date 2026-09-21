@@ -36,8 +36,16 @@ declared reset or spatial-fallback behavior.
 
 ## Qualification status
 
-Implementation and source-level conformance are landed in 1.3.0. The final
-frozen-candidate 5% quality result, 20% processing-time result, candidate-bound
-CPU/Metal parity matrix, and aggregate M7 decision remain open.
+Implementation and source-level conformance are landed in 1.3.0. M7 is complete
+under its simulator-only scope: the run at source commit
+`ce780af87107d90142d860f328dca4a72fea3047` selected `candidate_v4`, with a
+quality index of 122.792052, a paired 95% lower bound of 122.312761, and
+total/median/p95 processing-time ratios of 0.025213/0.026859/0.030117. The
+total processing-time reduction was 97.478689%, and the evidence manifest
+seals 1,372 artifacts.
 
-Source: [P06 engine files](https://github.com/flynn33/Mirmir/tree/f02dd2266ce6819316619d6f49737103c053cad1/Mirmir/Modules/UpscalerEngine/ASH).
+Those measurements satisfy the M7 quality and processing-time targets in the
+simulator. They do not claim physical CPU/Metal behavior, notarization,
+shipping, or distribution.
+
+Source: [P06 engine files](https://github.com/flynn33/Mirmir/tree/ce780af87107d90142d860f328dca4a72fea3047/Mirmir/Modules/UpscalerEngine/ASH).

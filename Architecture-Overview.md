@@ -51,8 +51,17 @@ writes non-semantic data; semantic media equality remains mandatory.
 
 ## Current qualification boundary
 
-The implementation is in version 1.3.0. A signed universal Developer ID
-archive for commit `36b749d` is prepared and audited, but notarization,
-distribution, and the complete frozen-candidate M7 evidence set remain open.
+The implementation is in version 1.3.0. M7 is complete under its simulator-only
+scope: the five-candidate run for source commit
+`ce780af87107d90142d860f328dca4a72fea3047` selected `candidate_v4`, with a
+quality index of 122.792052, a paired 95% lower bound of 122.312761, and
+total/median/p95 processing-time ratios of 0.025213/0.026859/0.030117. The
+total processing-time reduction was 97.478689%.
 
-Source: [v4 roadmap](https://github.com/flynn33/Mirmir/blob/f02dd2266ce6819316619d6f49737103c053cad1/DETERMINISTIC_ENGINE_V4_ROADMAP.md).
+The [sealed simulator evidence](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/m7-simulation-selection-2026-09-21)
+is the 1,372-artifact qualification record. M7 does not require or establish
+physical-device behavior, notarization, shipping, or distribution. The signed
+Developer ID archive for commit `36b749d` remains separate historical
+release-tooling evidence.
+
+Source: [v4 roadmap](https://github.com/flynn33/Mirmir/blob/main/DETERMINISTIC_ENGINE_V4_ROADMAP.md).

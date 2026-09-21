@@ -33,13 +33,17 @@ When documentation disagrees, evaluate it in this order:
 4. observed runtime behavior and candidate-bound evidence;
 5. planning or historical material.
 
-The v4 roadmap marks M0–M6 implementation as landed and M7 frozen-candidate
-qualification as open. That status must not be upgraded because source tests
-are green or because an archive exists.
+The v4 roadmap marks M0–M7 complete. M7 was closed by the sealed
+simulator-only five-candidate comparison for source commit
+`ce780af87107d90142d860f328dca4a72fea3047`, which selected `candidate_v4`.
+That result is bounded to the simulator contract and must not be expanded into
+a physical-device, notarization, shipping, distribution, or public-release
+claim.
 
 ## Stable source snapshot
 
-- [Xcode project](https://github.com/flynn33/Mirmir/blob/f02dd2266ce6819316619d6f49737103c053cad1/Mirmir.xcodeproj/project.pbxproj)
-- [Application source](https://github.com/flynn33/Mirmir/tree/f02dd2266ce6819316619d6f49737103c053cad1/Mirmir)
-- [Tests](https://github.com/flynn33/Mirmir/tree/f02dd2266ce6819316619d6f49737103c053cad1/MirmirTests)
-- [Qualification contracts](https://github.com/flynn33/Mirmir/tree/f02dd2266ce6819316619d6f49737103c053cad1/docs/v4)
+- [Xcode project](https://github.com/flynn33/Mirmir/blob/ce780af87107d90142d860f328dca4a72fea3047/Mirmir.xcodeproj/project.pbxproj)
+- [Application source](https://github.com/flynn33/Mirmir/tree/ce780af87107d90142d860f328dca4a72fea3047/Mirmir)
+- [Tests](https://github.com/flynn33/Mirmir/tree/ce780af87107d90142d860f328dca4a72fea3047/MirmirTests)
+- [Qualification contracts](https://github.com/flynn33/Mirmir/tree/ce780af87107d90142d860f328dca4a72fea3047/docs/v4)
+- [Completed M7 evidence](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/m7-simulation-selection-2026-09-21)
