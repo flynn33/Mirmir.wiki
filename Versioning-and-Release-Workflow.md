@@ -66,6 +66,6 @@ operator should change it. Version automation also does not finalize release
 notes, build an archive, choose a signing identity, notarize, staple, tag,
 upload, publish, or certify the P06 release gates.
 
-Sources: [VERSION](https://github.com/flynn33/Mirmir/blob/b5a5261d4b1b30b383cb7733f6d1fe2ffa7e5315/VERSION),
-[BUILD_NUMBER](https://github.com/flynn33/Mirmir/blob/b5a5261d4b1b30b383cb7733f6d1fe2ffa7e5315/BUILD_NUMBER), and
-[version script](https://github.com/flynn33/Mirmir/blob/b5a5261d4b1b30b383cb7733f6d1fe2ffa7e5315/script/update_version.py).
+Sources: [VERSION](https://github.com/flynn33/Mirmir/blob/f02dd2266ce6819316619d6f49737103c053cad1/VERSION),
+[BUILD_NUMBER](https://github.com/flynn33/Mirmir/blob/f02dd2266ce6819316619d6f49737103c053cad1/BUILD_NUMBER), and
+[version script](https://github.com/flynn33/Mirmir/blob/f02dd2266ce6819316619d6f49737103c053cad1/script/update_version.py).

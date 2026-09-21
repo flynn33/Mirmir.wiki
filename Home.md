@@ -48,7 +48,7 @@ candidate-bound gates.
 - [Troubleshooting](Troubleshooting)
 
 The repository documents remain authoritative:
-[README](https://github.com/flynn33/Mirmir/blob/b5a5261d4b1b30b383cb7733f6d1fe2ffa7e5315/README.md),
-[Product Support](https://github.com/flynn33/Mirmir/blob/b5a5261d4b1b30b383cb7733f6d1fe2ffa7e5315/PRODUCT_SUPPORT.md),
-[v4 Roadmap](https://github.com/flynn33/Mirmir/blob/b5a5261d4b1b30b383cb7733f6d1fe2ffa7e5315/DETERMINISTIC_ENGINE_V4_ROADMAP.md), and
-[Changelog](https://github.com/flynn33/Mirmir/blob/b5a5261d4b1b30b383cb7733f6d1fe2ffa7e5315/CHANGELOG.md).
+[README](https://github.com/flynn33/Mirmir/blob/f02dd2266ce6819316619d6f49737103c053cad1/README.md),
+[Product Support](https://github.com/flynn33/Mirmir/blob/f02dd2266ce6819316619d6f49737103c053cad1/PRODUCT_SUPPORT.md),
+[v4 Roadmap](https://github.com/flynn33/Mirmir/blob/f02dd2266ce6819316619d6f49737103c053cad1/DETERMINISTIC_ENGINE_V4_ROADMAP.md), and
+[Changelog](https://github.com/flynn33/Mirmir/blob/f02dd2266ce6819316619d6f49737103c053cad1/CHANGELOG.md).

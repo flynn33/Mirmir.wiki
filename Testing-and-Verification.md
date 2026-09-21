@@ -16,6 +16,23 @@ number 3, and both `arm64` and `x86_64` executable slices. This verifies the
 current project and documentation alignment; it is not the signed archive and
 does not replace candidate-bound qualification.
 
+## Hosted control replay
+
+At source commit `f02dd2266ce6819316619d6f49737103c053cad1`, the
+[deterministic v4 identity workflow](https://github.com/flynn33/Mirmir/actions/runs/35593266160)
+completed successfully in 15 minutes 58 seconds on the `macos-15` runner with
+Xcode 26.2 build 17C52 selected explicitly. It passed 18 identity tests and
+326 release-qualification control tests, then replayed the checked-in
+repository identities, reproduced the trust root, built and loaded a fresh P06
+runtime, loaded the production P06 bundle, and replayed the ASH algebra
+certificate. The separate
+[attribution-policy workflow](https://github.com/flynn33/Mirmir/actions/runs/35593252258)
+also passed for the same source commit.
+
+This hosted replay proves that the qualification controls and checked-in
+identities execute under the frozen toolchain. It does not substitute for the
+eight sealed candidate evidence lanes or their aggregate M7 decision.
+
 ## Prepared-candidate control snapshot
 
 For source commit `36b749d20b173eb324385cdae552a9698d5d74b9`, the focused
@@ -75,4 +92,4 @@ decision.
 Notarization and distribution are owner-deferred, so the notarized-smoke lane
 and aggregate result are currently open.
 
-Contracts: [docs/v4](https://github.com/flynn33/Mirmir/tree/b5a5261d4b1b30b383cb7733f6d1fe2ffa7e5315/docs/v4).
+Contracts: [docs/v4](https://github.com/flynn33/Mirmir/tree/f02dd2266ce6819316619d6f49737103c053cad1/docs/v4).

@@ -39,7 +39,7 @@ are green or because an archive exists.
 
 ## Stable source snapshot
 
-- [Xcode project](https://github.com/flynn33/Mirmir/blob/b5a5261d4b1b30b383cb7733f6d1fe2ffa7e5315/Mirmir.xcodeproj/project.pbxproj)
-- [Application source](https://github.com/flynn33/Mirmir/tree/b5a5261d4b1b30b383cb7733f6d1fe2ffa7e5315/Mirmir)
-- [Tests](https://github.com/flynn33/Mirmir/tree/b5a5261d4b1b30b383cb7733f6d1fe2ffa7e5315/MirmirTests)
-- [Qualification contracts](https://github.com/flynn33/Mirmir/tree/b5a5261d4b1b30b383cb7733f6d1fe2ffa7e5315/docs/v4)
+- [Xcode project](https://github.com/flynn33/Mirmir/blob/f02dd2266ce6819316619d6f49737103c053cad1/Mirmir.xcodeproj/project.pbxproj)
+- [Application source](https://github.com/flynn33/Mirmir/tree/f02dd2266ce6819316619d6f49737103c053cad1/Mirmir)
+- [Tests](https://github.com/flynn33/Mirmir/tree/f02dd2266ce6819316619d6f49737103c053cad1/MirmirTests)
+- [Qualification contracts](https://github.com/flynn33/Mirmir/tree/f02dd2266ce6819316619d6f49737103c053cad1/docs/v4)

@@ -30,4 +30,4 @@ archived-executable parity lane has not yet been assembled with the other seven
 M7 lanes. No final quality, speed, notarization, or release claim follows from
 the route being available.
 
-Source: [fixed-point Metal executor](https://github.com/flynn33/Mirmir/blob/b5a5261d4b1b30b383cb7733f6d1fe2ffa7e5315/Mirmir/Modules/UpscalerEngine/FixedPointMetalExecutorV4.swift).
+Source: [fixed-point Metal executor](https://github.com/flynn33/Mirmir/blob/f02dd2266ce6819316619d6f49737103c053cad1/Mirmir/Modules/UpscalerEngine/FixedPointMetalExecutorV4.swift).

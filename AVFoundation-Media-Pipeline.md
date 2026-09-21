@@ -48,4 +48,4 @@ The verifier then reopens the output and checks planned raster, timing, tracks,
 metadata, and content obligations. Only a successful verification permits the
 atomic destination update.
 
-Source: [media implementation](https://github.com/flynn33/Mirmir/tree/b5a5261d4b1b30b383cb7733f6d1fe2ffa7e5315/Mirmir/MediaIO).
+Source: [media implementation](https://github.com/flynn33/Mirmir/tree/f02dd2266ce6819316619d6f49737103c053cad1/Mirmir/MediaIO).

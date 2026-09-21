@@ -55,4 +55,4 @@ The implementation is in version 1.3.0. A signed universal Developer ID
 archive for commit `36b749d` is prepared and audited, but notarization,
 distribution, and the complete frozen-candidate M7 evidence set remain open.
 
-Source: [v4 roadmap](https://github.com/flynn33/Mirmir/blob/b5a5261d4b1b30b383cb7733f6d1fe2ffa7e5315/DETERMINISTIC_ENGINE_V4_ROADMAP.md).
+Source: [v4 roadmap](https://github.com/flynn33/Mirmir/blob/f02dd2266ce6819316619d6f49737103c053cad1/DETERMINISTIC_ENGINE_V4_ROADMAP.md).

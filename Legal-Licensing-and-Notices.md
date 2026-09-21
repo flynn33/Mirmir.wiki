@@ -34,4 +34,4 @@ constitute a public release. Notarization, stapling, and distribution are
 owner-deferred. The final frozen-candidate quality, performance, notarized
 smoke, and aggregate M7 gates are not yet proved.
 
-Source: [bundled legal notice](https://github.com/flynn33/Mirmir/blob/b5a5261d4b1b30b383cb7733f6d1fe2ffa7e5315/Mirmir/Resources/Legal/ASH-Model-LICENSE.txt).
+Source: [bundled legal notice](https://github.com/flynn33/Mirmir/blob/f02dd2266ce6819316619d6f49737103c053cad1/Mirmir/Resources/Legal/ASH-Model-LICENSE.txt).

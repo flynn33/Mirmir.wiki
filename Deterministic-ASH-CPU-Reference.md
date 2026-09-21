@@ -40,4 +40,4 @@ Implementation and source-level conformance are landed in 1.3.0. The final
 frozen-candidate 5% quality result, 20% processing-time result, candidate-bound
 CPU/Metal parity matrix, and aggregate M7 decision remain open.
 
-Source: [P06 engine files](https://github.com/flynn33/Mirmir/tree/b5a5261d4b1b30b383cb7733f6d1fe2ffa7e5315/Mirmir/Modules/UpscalerEngine/ASH).
+Source: [P06 engine files](https://github.com/flynn33/Mirmir/tree/f02dd2266ce6819316619d6f49737103c053cad1/Mirmir/Modules/UpscalerEngine/ASH).
