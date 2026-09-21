@@ -51,8 +51,9 @@ writes non-semantic data; semantic media equality remains mandatory.
 
 ## Current qualification boundary
 
-The implementation is in version 1.3.0. M7 is complete under its simulator-only
-scope: the five-candidate run for source commit
+The engine implementation originally landed in version 1.3.0; the current
+repository identity is version 1.3.1 build 4. M7 is complete under its headless
+XCTest frame-simulator scope: the five-candidate run for source commit
 `ce780af87107d90142d860f328dca4a72fea3047` selected `candidate_v4`, with a
 quality index of 122.792052, a paired 95% lower bound of 122.312761, and
 total/median/p95 processing-time ratios of 0.025213/0.026859/0.030117. The

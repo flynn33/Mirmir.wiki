@@ -50,16 +50,16 @@ planes are byte-identical across the admitted deterministic conformance matrix.
 
 ### M7
 
-The simulator-only selection milestone. It runs five locked candidates, applies
-the quality-index minimum of 105 and processing-time ratio maximum of 0.80,
-then deterministically selects the best eligible candidate from sealed
-evidence. Physical hardware, notarization, shipping, and distribution are not
-part of M7.
+The headless XCTest frame-simulator selection milestone. It runs five locked
+candidates, applies the quality-index minimum of 105 and processing-time ratio
+maximum of 0.80, then deterministically selects the best eligible candidate
+from sealed evidence. Physical hardware, notarization, shipping, and
+distribution are not part of M7.
 
 ### P05
 
 The frozen prior deterministic engine used as the quality and performance
-baseline. It is not the current 1.3.0 product route.
+baseline. It is not the current 1.3.1 product route.
 
 ### P06
 

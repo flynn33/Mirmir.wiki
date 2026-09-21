@@ -6,15 +6,17 @@ satisfy another.
 
 ## Current-project verification
 
-At repository commit `d5ee344681776973a2197de49c0f7cb612298302`, the
-shared Xcode project suite completed **472 passed, 0 failed, and 3 skipped**.
-The three skips are expected opt-in evidence-capture cases, not product-test
-failures. The independent version-tool suite completed **9 of 9 tests**.
+At source commit `b9ec43e86a5697d75abf10cd7ff7d962b0bb192a`, a fresh
+Debug scheme run for version 1.3.1 build 4 completed **475 tests: 472 passed,
+0 failed, and 3 skipped**. The three skips are expected opt-in evidence-capture
+cases, not product-test failures. The built application read back marketing
+version 1.3.1 and build number 4. The independent version-tool suite completed
+**9 of 9 tests**.
 
-A clean unsigned Release build also read back marketing version 1.3.0, build
-number 3, and both `arm64` and `x86_64` executable slices. This verifies the
-project and documentation alignment at that checkpoint; it is not the signed
-archive and did not substitute for the later simulator-selection evidence.
+An earlier clean unsigned Release build for version 1.3.0 build 3 also read
+back both `arm64` and `x86_64` executable slices. This remains historical
+project-alignment evidence; it is not the signed archive and did not substitute
+for the later simulator-selection evidence.
 
 ## Hosted control replay
 

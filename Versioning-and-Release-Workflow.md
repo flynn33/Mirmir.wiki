@@ -8,10 +8,10 @@ it has been published.
 
 | Field | Value |
 | --- | --- |
-| Canonical marketing version | 1.3.0 |
-| Canonical build number (`BUILD_NUMBER`) | 3 |
-| Xcode `MARKETING_VERSION` | 1.3.0 |
-| Xcode `CURRENT_PROJECT_VERSION` | 3 |
+| Canonical marketing version | 1.3.1 |
+| Canonical build number (`BUILD_NUMBER`) | 4 |
+| Xcode `MARKETING_VERSION` | 1.3.1 |
+| Xcode `CURRENT_PROJECT_VERSION` | 4 |
 | Application bundle identifier | `com.mirmir.app` |
 | M7-qualified source commit | `ce780af87107d90142d860f328dca4a72fea3047` |
 | M7-selected simulator candidate | `candidate_v4` |
@@ -42,19 +42,23 @@ is idempotent. Fork pull requests receive no write authority.
 ```bash
 python3 script/update_version.py --check
 python3 script/test_update_version.py
-python3 script/update_version.py --set-build 3
+python3 script/update_version.py --set-version 1.3.1
+python3 script/update_version.py --set-build 4
 ```
 
 `--check` validates both version authorities without changing files.
-`--set-build N` requires a positive integer and updates `BUILD_NUMBER` plus
-every Xcode `CURRENT_PROJECT_VERSION` setting to that exact value.
+`--set-version X.Y.Z` updates `VERSION` plus every Xcode
+`MARKETING_VERSION` setting. `--set-build N` requires a positive integer and
+updates `BUILD_NUMBER` plus every Xcode `CURRENT_PROJECT_VERSION` setting to
+that exact value.
 
-## Current archive boundary
+## Historical archive boundary
 
-A universal arm64/x86_64 Developer ID archive for the checkpoint above has
-been built and audited. Its bundle version, source/build receipt, signatures,
-Hardened Runtime, entitlements, and packaged P06 assets passed the archive
-audit. The expected state is still pre-notarization.
+A universal arm64/x86_64 Developer ID archive for version 1.3.0 build 3 and
+source checkpoint `36b749d20b173eb324385cdae552a9698d5d74b9` has been built
+and audited. Its bundle version, source/build receipt, signatures, Hardened
+Runtime, entitlements, and packaged P06 assets passed the archive audit. The
+expected state is still pre-notarization. No 1.3.1 archive is asserted.
 
 The owner retains responsibility for any future notarization, stapling,
 distribution, download verification, tagging, and publication record. Those
@@ -64,7 +68,8 @@ shipping activities are separate from M7.
 
 M7 was completed at source commit
 `ce780af87107d90142d860f328dca4a72fea3047` by running the five locked
-candidates in the simulator and selecting `candidate_v4`. Its quality index was
+candidates in the headless XCTest frame simulator and selecting
+the best eligible candidate, `candidate_v4`. Its quality index was
 122.792052 with a paired 95% lower bound of 122.312761; its total, median, and
 p95 processing-time ratios were 0.025213, 0.026859, and 0.030117, for a
 97.478689% total processing-time reduction. The

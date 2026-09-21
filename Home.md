@@ -1,9 +1,10 @@
 # Mirmir
 
 Mirmir is a native macOS video upscaler built for explicit, local processing.
-Version **1.3.0 (build 3)** adds the deterministic ASH P06 CPU and Metal
-engine beside the supported Apple-native routes while keeping backend choice,
-media-preservation policy, and failure boundaries visible.
+Version **1.3.1 (build 4)** includes the deterministic ASH P06 CPU and Metal
+engine beside the supported Apple-native routes and records the completed
+simulator-only M7 decision while keeping backend choice, media-preservation
+policy, and failure boundaries visible.
 
 ![Mirmir Dashboard](images/dashboard-dark.png)
 
@@ -22,9 +23,10 @@ media-preservation policy, and failure boundaries visible.
 
 ## Qualification status
 
-M7 is complete under its simulator-only qualification scope. At source commit
+M7 is complete under its headless XCTest frame-simulator qualification scope.
+At source commit
 [`ce780af87107d90142d860f328dca4a72fea3047`](https://github.com/flynn33/Mirmir/commit/ce780af87107d90142d860f328dca4a72fea3047),
-the locked five-candidate comparison selected `candidate_v4`:
+the locked five-candidate comparison ranked `candidate_v4` first:
 
 | Gate | Selected-candidate result |
 | --- | ---: |
@@ -43,7 +45,7 @@ bindings, and a manifest sealing 1,372 artifacts.
 
 This result is intentionally limited to simulator candidate selection. M7 does
 not require physical hardware, notarization, shipping, or distribution, and it
-does not assert that version 1.3.0 has been publicly released. A previously
+does not assert that version 1.3.1 has been publicly released. A previously
 prepared signed archive remains historical release-tooling evidence only.
 
 ## Live roadmap tracker

@@ -1,15 +1,17 @@
 # Frequently Asked Questions
 
-## Is version 1.3.0 publicly released?
+## Is version 1.3.1 publicly released?
 
-No release or publication is asserted here. A signed universal Developer ID
-archive for build 3 and source commit `36b749d` is prepared and audited.
+No release or publication is asserted here. The current source identity is
+1.3.1 build 4. A historical signed universal Developer ID archive for version
+1.3.0 build 3 and source commit `36b749d` is prepared and audited.
 Notarization, shipping, and distribution are outside the completed M7 scope and
 remain separate owner decisions.
 
 ## Have the 5% quality and 20% processing-time targets passed?
 
-Yes, for the revised simulator-only M7 contract. The run for source commit
+Yes, for the revised headless XCTest frame-simulator M7 contract. The run for
+source commit
 `ce780af87107d90142d860f328dca4a72fea3047` selected `candidate_v4`. It
 recorded a quality index of 122.792052 with a paired 95% lower bound of
 122.312761, plus total/median/p95 processing-time ratios of
