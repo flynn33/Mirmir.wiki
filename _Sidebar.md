@@ -24,7 +24,7 @@
 
 - [Apple-Native Backends](Apple-Native-Backends)
 - [Deterministic ASH CPU Reference](Deterministic-ASH-CPU-Reference)
-- [Deterministic ASH Metal Preview](Deterministic-ASH-Metal-Preview)
+- [Deterministic ASH Metal Accelerated](Deterministic-ASH-Metal-Accelerated)
 
 ### Reference
 

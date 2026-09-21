@@ -1,5 +1,5 @@
 ---
 
-Mirmir 1.2.0 documentation · Last verified August 2, 2026 · Raven Forge Software · Developed by James Daley
+Mirmir 1.3.0 (build 3) documentation · Verified September 21, 2026 · Not a distribution notice
 
 [Home](Home) · [Getting Started](Getting-Started) · [Troubleshooting](Troubleshooting) · [Source](https://github.com/flynn33/Mirmir)
