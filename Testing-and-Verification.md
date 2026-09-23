@@ -38,20 +38,20 @@ artifact mutation was rejected. See the
 
 ## Hosted control replay
 
-At source commit `f02dd2266ce6819316619d6f49737103c053cad1`, the
-[deterministic v4 identity workflow](https://github.com/flynn33/Mirmir/actions/runs/35593266160)
-completed successfully in 15 minutes 58 seconds on the `macos-15` runner with
-Xcode 26.2 build 17C52 selected explicitly. It passed 18 identity tests and
-326 release-qualification control tests, then replayed the checked-in
+At source commit `5addbee99674c08869ab010dec3d4c6988c40549`, the
+[deterministic v4 identity workflow](https://github.com/flynn33/Mirmir/actions/runs/35897082546)
+completed successfully in 16 minutes 12 seconds on the `macos-15` runner with
+Xcode 26.2 build 17C52 selected explicitly. It passed 35 identity tests and
+331 release-qualification control tests, then replayed the checked-in
 repository identities, reproduced the trust root, built and loaded a fresh P06
 runtime, loaded the production P06 bundle, and replayed the ASH algebra
 certificate. The separate
-[attribution-policy workflow](https://github.com/flynn33/Mirmir/actions/runs/35593252258)
+[attribution-policy workflow](https://github.com/flynn33/Mirmir/actions/runs/35897072214)
 also passed for the same source commit.
 
-This hosted replay proves that the qualification controls and checked-in
-identities execute under the frozen toolchain. It predates, and does not
-substitute for, the completed simulator candidate-selection evidence below.
+This hosted replay proves that the current qualification controls and
+checked-in identities execute under the frozen toolchain. It does not replace
+the completed simulator candidate-selection evidence below.
 
 ## Prepared-candidate control snapshot
 
