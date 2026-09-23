@@ -36,6 +36,11 @@ consent-bound drop action. Compatible audio and non-video samples pass through;
 incompatible audio can transcode to AAC. Alternate audio, subtitles, captions,
 chapters, timecode, timed metadata, and auxiliary tracks remain represented.
 
+Compatible AAC may pass from an MP4 source into MOV output when the ISO and
+QuickTime sample-entry wrappers describe the same codec and independently
+bound configuration. Wrapper normalization does not weaken checks for codec
+configuration, timing, or encoded sample-stream identity.
+
 Verification checks track type/order, enabled state, language, role and
 associations, edit lists, timing, format transitions, asset metadata, creation
 date, compatible selection groups, and required HDR metadata after reopening

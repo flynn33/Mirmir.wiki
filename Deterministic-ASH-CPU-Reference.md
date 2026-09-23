@@ -48,4 +48,9 @@ Those measurements satisfy the M7 quality and processing-time targets in the
 simulator. They do not claim physical CPU/Metal behavior, notarization,
 shipping, or distribution.
 
+Version 1.3.2 retains legal video-range footroom and headroom through spatial
+reconstruction while clamping only the bounded analysis inputs required by the
+ASH contract. Malformed P010 storage with nonzero low packing bits remains a
+hard failure.
+
 Source: [P06 engine files](https://github.com/flynn33/Mirmir/tree/ce780af87107d90142d860f328dca4a72fea3047/Mirmir/Modules/UpscalerEngine/ASH).

@@ -6,6 +6,8 @@ processing is local and access is scoped to user-selected files.
 ## File access
 
 - Security-scoped bookmarks support durable access for queued and paused jobs.
+- Internal source and cache bookmarks are stored as private implementation
+  locations and do not request security scope implicitly.
 - Input and output identity is revalidated at execution and resume boundaries.
 - Existing destinations require explicit replacement consent.
 - Work artifacts are registered and kept beside the intended destination so
@@ -18,6 +20,8 @@ processing is local and access is scoped to user-selected files.
 - Explicit backends never silently substitute another implementation.
 - Unknown or contradictory media semantics are rejected.
 - Resume requires compatible source, plan, runtime, and checkpoint identity.
+- A durable source identity includes the authenticated original basename;
+  legacy snapshots missing it require explicit re-enqueue.
 - Recovery does not adopt unowned or foreign artifacts.
 - Output is semantically verified before atomic publication.
 

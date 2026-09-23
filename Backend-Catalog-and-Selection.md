@@ -51,4 +51,4 @@ Compatibility does not imply equivalent quality, precision, color behavior,
 timing, or determinism. Consult [Media Format Support](Media-Format-Support)
 before selecting a method.
 
-Source: [backend descriptors](https://github.com/flynn33/Mirmir/blob/f02dd2266ce6819316619d6f49737103c053cad1/Mirmir/Domain/BackendDescriptor.swift).
+Source: [backend descriptors](https://github.com/flynn33/Mirmir/blob/5addbee99674c08869ab010dec3d4c6988c40549/Mirmir/Domain/BackendDescriptor.swift).

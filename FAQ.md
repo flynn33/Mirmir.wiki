@@ -1,9 +1,9 @@
 # Frequently Asked Questions
 
-## Is version 1.3.1 publicly released?
+## Is version 1.3.2 publicly released?
 
 No release or publication is asserted here. The current source identity is
-1.3.1 build 4. A historical signed universal Developer ID archive for version
+1.3.2 build 5. A historical signed universal Developer ID archive for version
 1.3.0 build 3 and source commit `36b749d` is prepared and audited.
 Notarization, shipping, and distribution are outside the completed M7 scope and
 remain separate owner decisions.

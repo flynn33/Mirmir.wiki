@@ -52,7 +52,7 @@ writes non-semantic data; semantic media equality remains mandatory.
 ## Current qualification boundary
 
 The engine implementation originally landed in version 1.3.0; the current
-repository identity is version 1.3.1 build 4. M7 is complete under its headless
+repository identity is version 1.3.2 build 5. M7 is complete under its headless
 XCTest frame-simulator scope: the five-candidate run for source commit
 `ce780af87107d90142d860f328dca4a72fea3047` selected `candidate_v4`, with a
 quality index of 122.792052, a paired 95% lower bound of 122.312761, and
@@ -64,5 +64,11 @@ is the 1,372-artifact qualification record. M7 does not require or establish
 physical-device behavior, notarization, shipping, or distribution. The signed
 Developer ID archive for commit `36b749d` remains separate historical
 release-tooling evidence.
+
+Version 1.3.2 adds post-qualification conformance corrections for exact
+processed-video media origins and edit-map timescales, codec-aware AAC wrapper
+normalization, decoded cadence, legal video-range excursions, destination-bound
+temporary artifacts, and durable original-source identity. These corrections
+do not replace or reinterpret the sealed M7 candidate selection.
 
 Source: [v4 roadmap](https://github.com/flynn33/Mirmir/blob/main/DETERMINISTIC_ENGINE_V4_ROADMAP.md).

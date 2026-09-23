@@ -1,6 +1,6 @@
 # Getting Started
 
-Mirmir 1.3.1 requires macOS 15.4 or later. A Metal-capable Mac is required for
+Mirmir 1.3.2 requires macOS 15.4 or later. A Metal-capable Mac is required for
 GPU-backed routes. VideoToolbox enhancement routes require macOS 26 or later
 and may require an Apple-managed model download.
 

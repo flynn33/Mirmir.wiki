@@ -34,12 +34,22 @@ and encoded as AAC under an explicit transcode action. Subtitles, captions,
 chapters, timecode, timed metadata, auxiliary tracks, selection groups, and
 associations remain part of migration and verification.
 
+AAC sample-entry wrappers from ISO and QuickTime containers are compared by
+their codec semantics and independently bound configuration rather than by the
+wrapper spelling alone. Unknown or incomplete compressed-audio descriptions
+still fail closed.
+
 ## Timing and metadata
 
 Track ordering, edit lists, sample timing, format transitions, language, role,
 asset metadata, and compatible groups are rebuilt and checked. HDR mastering,
 content-light, ambient-viewing, static color, and frame-bound dynamic metadata
 are migrated under typed contracts.
+
+Processed replacement video retains its exact source-media origin and the
+movie/edit timescale required to represent the planned mapping. Decoded cadence
+validation uses decoded presentation timestamps and canonical nominal frame
+durations rather than a coarsely rounded container end time.
 
 ## Completion
 
@@ -48,4 +58,4 @@ The verifier then reopens the output and checks planned raster, timing, tracks,
 metadata, and content obligations. Only a successful verification permits the
 atomic destination update.
 
-Source: [media implementation](https://github.com/flynn33/Mirmir/tree/f02dd2266ce6819316619d6f49737103c053cad1/Mirmir/MediaIO).
+Source: [media implementation](https://github.com/flynn33/Mirmir/tree/5addbee99674c08869ab010dec3d4c6988c40549/Mirmir/MediaIO).

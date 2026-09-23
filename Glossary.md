@@ -59,7 +59,7 @@ distribution are not part of M7.
 ### P05
 
 The frozen prior deterministic engine used as the quality and performance
-baseline. It is not the current 1.3.1 product route.
+baseline. It is not the current 1.3.2 product route.
 
 ### P06
 

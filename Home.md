@@ -1,7 +1,7 @@
 # Mirmir
 
 Mirmir is a native macOS video upscaler built for explicit, local processing.
-Version **1.3.1 (build 4)** includes the deterministic ASH P06 CPU and Metal
+Version **1.3.2 (build 5)** includes the deterministic ASH P06 CPU and Metal
 engine beside the supported Apple-native routes and records the completed
 simulator-only M7 decision while keeping backend choice, media-preservation
 policy, and failure boundaries visible.
@@ -45,8 +45,14 @@ bindings, and a manifest sealing 1,372 artifacts.
 
 This result is intentionally limited to simulator candidate selection. M7 does
 not require physical hardware, notarization, shipping, or distribution, and it
-does not assert that version 1.3.1 has been publicly released. A previously
+does not assert that version 1.3.2 has been publicly released. A previously
 prepared signed archive remains historical release-tooling evidence only.
+
+The 1.3.2 conformance checkpoint also closes the reported MP4 migration
+failure: exact track timing, AAC wrapper semantics, decoded cadence,
+video-range samples, destination-bound temporary files, and durable source
+identity now have focused regression coverage. Its clean Debug run completed
+493 tests with 490 passes, zero failures, and three expected capture skips.
 
 ## Live roadmap tracker
 

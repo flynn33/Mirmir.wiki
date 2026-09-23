@@ -6,17 +6,35 @@ satisfy another.
 
 ## Current-project verification
 
-At source commit `b9ec43e86a5697d75abf10cd7ff7d962b0bb192a`, a fresh
-Debug scheme run for version 1.3.1 build 4 completed **475 tests: 472 passed,
+At source commit `5addbee99674c08869ab010dec3d4c6988c40549`, a fresh
+Debug scheme run for version 1.3.2 build 5 completed **493 tests: 490 passed,
 0 failed, and 3 skipped**. The three skips are expected opt-in evidence-capture
 cases, not product-test failures. The built application read back marketing
-version 1.3.1 and build number 4. The independent version-tool suite completed
-**9 of 9 tests**.
+version 1.3.2 and build number 5. The independent version-tool suite completed
+**9 of 9 tests**. A clean unsigned Release build read back both `arm64` and
+`x86_64` executable slices.
 
-An earlier clean unsigned Release build for version 1.3.0 build 3 also read
-back both `arm64` and `x86_64` executable slices. This remains historical
-project-alignment evidence; it is not the signed archive and did not substitute
-for the later simulator-selection evidence.
+All 331 release-control tests also passed locally. The media-preservation
+contract, aggregate release contract, and external trust root were reproduced
+against the current fixture and quality-evaluator sources. Those optional
+release-evidence controls do not assert that an archive was signed, notarized,
+or distributed.
+
+## Version 1.3.2 conformance remediation
+
+Real-file validation reproduced the reported MP4 failure and verified the
+corrected output with 241 H.264 packets, 470 AAC packets, and one MJPEG
+auxiliary-video packet retained at their original durations and time bases.
+Focused regression coverage now binds exact processed-video media origins and
+edit-map timescales, AAC MP4-to-MOV wrapper semantics, decoded cadence, legal
+video-range excursions, P010 packing, destination-directory temporary-file
+identity, durable original basenames, and immediate paused-job resume.
+
+The canonical P06 builder reproduced its 12-artifact bundle twice. Repository
+identity replay verified 304 evidence references, the production loader
+accepted the current manifest/source/builder identities, and a same-length
+artifact mutation was rejected. See the
+[source evidence](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/1.3.2-conformance-remediation-2026-09-23).
 
 ## Hosted control replay
 

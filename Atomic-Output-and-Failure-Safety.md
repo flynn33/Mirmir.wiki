@@ -16,6 +16,9 @@ semantically verified before publication.
 
 An existing destination is never overwritten without explicit replacement
 intent. The source and destination may not resolve to the same file.
+Temporary output must also resolve within the destination directory's
+filesystem identity. Safe directory aliases are accepted, while path or
+filesystem escapes fail before migration.
 
 ## Pause and resume
 
@@ -23,6 +26,9 @@ Pause closes a supported segment boundary and persists media progress, ASH
 measurement/hysteresis state, temporal history, alpha state, and track
 checkpoints. Resume revalidates input, plan, runtime, and artifact ownership.
 The final result must be semantically identical to uninterrupted execution.
+Durable snapshots retain the authenticated original source basename. A
+verified legacy snapshot that cannot prove that name fails before dispatch and
+requires explicit re-enqueue; its checkpoint is not reused.
 
 ## Crash recovery
 

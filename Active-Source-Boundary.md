@@ -5,7 +5,7 @@ the resources copied into that target, and the code reached by the shared
 `Mirmir` scheme. A tracked file is not product evidence unless the project
 includes it or a compiled source reaches it.
 
-## Version 1.3.1 boundary
+## Version 1.3.2 boundary
 
 The active project includes the v4 application bootstrap, deterministic CPU
 and Metal engine, P06 runtime loader and bundled assets, media/track planning,
@@ -14,7 +14,7 @@ semantic output verification, and supporting Apple-native adapters.
 
 Important current settings are:
 
-- canonical `VERSION` 1.3.1 and `BUILD_NUMBER` 4, synchronized with the Xcode
+- canonical `VERSION` 1.3.2 and `BUILD_NUMBER` 5, synchronized with the Xcode
   marketing and current-project versions;
 - macOS deployment target 15.4;
 - application bundle identifier `com.mirmir.app`;
@@ -40,10 +40,15 @@ That result is bounded to the simulator contract and must not be expanded into
 a physical-device, notarization, shipping, distribution, or public-release
 claim.
 
+The current conformance source checkpoint is
+`5addbee99674c08869ab010dec3d4c6988c40549`. Its source and test corrections
+are newer than the sealed M7 evidence commit, but do not alter that evidence's
+candidate ranking or measured thresholds.
+
 ## Stable source snapshot
 
-- [Xcode project](https://github.com/flynn33/Mirmir/blob/ce780af87107d90142d860f328dca4a72fea3047/Mirmir.xcodeproj/project.pbxproj)
-- [Application source](https://github.com/flynn33/Mirmir/tree/ce780af87107d90142d860f328dca4a72fea3047/Mirmir)
-- [Tests](https://github.com/flynn33/Mirmir/tree/ce780af87107d90142d860f328dca4a72fea3047/MirmirTests)
-- [Qualification contracts](https://github.com/flynn33/Mirmir/tree/ce780af87107d90142d860f328dca4a72fea3047/docs/v4)
+- [Xcode project](https://github.com/flynn33/Mirmir/blob/5addbee99674c08869ab010dec3d4c6988c40549/Mirmir.xcodeproj/project.pbxproj)
+- [Application source](https://github.com/flynn33/Mirmir/tree/5addbee99674c08869ab010dec3d4c6988c40549/Mirmir)
+- [Tests](https://github.com/flynn33/Mirmir/tree/5addbee99674c08869ab010dec3d4c6988c40549/MirmirTests)
+- [Qualification contracts](https://github.com/flynn33/Mirmir/tree/5addbee99674c08869ab010dec3d4c6988c40549/docs/v4)
 - [Completed M7 evidence](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/m7-simulation-selection-2026-09-21)
