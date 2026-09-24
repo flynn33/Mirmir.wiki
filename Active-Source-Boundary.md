@@ -5,22 +5,25 @@ the resources copied into that target, and the code reached by the shared
 `Mirmir` scheme. A tracked file is not product evidence unless the project
 includes it or a compiled source reaches it.
 
-## Version 1.3.2 boundary
+## Version 1.4.0 boundary
 
 The active project includes the v4 application bootstrap, deterministic CPU
 and Metal engine, P06 runtime loader and bundled assets, media/track planning,
 AVFoundation migration and assembly, durable queue and recovery workflow,
-semantic output verification, and supporting Apple-native adapters.
+semantic output verification, live/completed comparison, persistent diagnostic
+export, deterministic resource budgets, and supporting Apple-native adapters.
 
 Important current settings are:
 
-- canonical `VERSION` 1.3.2 and `BUILD_NUMBER` 5, synchronized with the Xcode
+- canonical `VERSION` 1.4.0 and `BUILD_NUMBER` 6, synchronized with the Xcode
   marketing and current-project versions;
 - macOS deployment target 15.4;
 - application bundle identifier `com.mirmir.app`;
 - App Sandbox and Hardened Runtime;
 - user-selected file read/write access;
-- Debug and Release targets for the app and `MirmirTests`.
+- Debug and Release configurations for the app, `MirmirTests`, and
+  `MirmirUITests`; the shared `Mirmir` scheme covers the app/unit target, while
+  the shared `MirmirCorrectiveUI` scheme is the explicit UI-test entry point.
 
 ## Evidence order
 
@@ -40,15 +43,17 @@ That result is bounded to the simulator contract and must not be expanded into
 a physical-device, notarization, shipping, distribution, or public-release
 claim.
 
-The current conformance source checkpoint is
-`5addbee99674c08869ab010dec3d4c6988c40549`. Its source and test corrections
-are newer than the sealed M7 evidence commit, but do not alter that evidence's
-candidate ranking or measured thresholds.
+The 1.4.0 conformance source checkpoint is
+`PENDING_FINAL_EVIDENCE_SOURCE_COMMIT`. Its source and test corrections are
+newer than the sealed M7 evidence commit, but do not alter that evidence's
+candidate ranking or measured thresholds. The post-M7 functional state remains
+**In progress** until the final evidence receipt replaces its pending fields.
 
-## Stable source snapshot
+## Published source boundary
 
-- [Xcode project](https://github.com/flynn33/Mirmir/blob/5addbee99674c08869ab010dec3d4c6988c40549/Mirmir.xcodeproj/project.pbxproj)
-- [Application source](https://github.com/flynn33/Mirmir/tree/5addbee99674c08869ab010dec3d4c6988c40549/Mirmir)
-- [Tests](https://github.com/flynn33/Mirmir/tree/5addbee99674c08869ab010dec3d4c6988c40549/MirmirTests)
-- [Qualification contracts](https://github.com/flynn33/Mirmir/tree/5addbee99674c08869ab010dec3d4c6988c40549/docs/v4)
+- [Xcode project](https://github.com/flynn33/Mirmir/blob/main/Mirmir.xcodeproj/project.pbxproj)
+- [Application source](https://github.com/flynn33/Mirmir/tree/main/Mirmir)
+- [Tests](https://github.com/flynn33/Mirmir/tree/main/MirmirTests)
+- [UI tests](https://github.com/flynn33/Mirmir/tree/main/MirmirUITests)
+- [Qualification contracts](https://github.com/flynn33/Mirmir/tree/main/docs/v4)
 - [Completed M7 evidence](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/m7-simulation-selection-2026-09-21)

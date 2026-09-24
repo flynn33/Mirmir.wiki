@@ -26,6 +26,9 @@ flowchart TD
 - Alpha paths use typed straight or premultiplied layouts and alpha-capable
   output such as ProRes 4444 or 4444 XQ.
 - CPU and Metal consume the same canonical fixed-point semantics.
+- The processing comparison mailbox may copy a bounded matched source/output
+  pair after production processing. It is rate-limited and does not create a
+  second writer or executor path.
 
 ## Other media
 
@@ -51,11 +54,23 @@ movie/edit timescale required to represent the planned mapping. Decoded cadence
 validation uses decoded presentation timestamps and canonical nominal frame
 durations rather than a coarsely rounded container end time.
 
+For every source with scaled edits, Mirmir supplies the AVMutableMovie
+media-table reader through an anonymous, already-unlinked file held by
+descriptor for the full read lifetime. Authenticated bytes are source-hash
+checked; ordinary files are copied from one held inode. The bridge validates
+self-contained movie data references before AVFoundation is invoked, cannot be
+redirected by replacing a pathname, is bounded to 128 GiB per source and 256
+GiB across concurrent leases, and preserves at least 1 GiB of staging-volume
+free space.
+
 ## Completion
 
 The assembler closes segments and reconstructs the planned media timeline.
-The verifier then reopens the output and checks planned raster, timing, tracks,
-metadata, and content obligations. Only a successful verification permits the
-atomic destination update.
+After writer completion, the migration boundary creates a fresh AVFoundation
+asset for each attempt in a short bounded reopen schedule. This tolerates only
+a transient file-visibility delay; persistent required-key or container failure
+is returned as a typed migration error. The verifier then checks planned
+raster, timing, tracks, metadata, and content obligations. Only a successful
+verification permits the atomic destination update.
 
-Source: [media implementation](https://github.com/flynn33/Mirmir/tree/5addbee99674c08869ab010dec3d4c6988c40549/Mirmir/MediaIO).
+Source: [media implementation](https://github.com/flynn33/Mirmir/tree/main/Mirmir/MediaIO).

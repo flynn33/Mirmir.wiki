@@ -1,9 +1,9 @@
 # Frequently Asked Questions
 
-## Is version 1.3.2 publicly released?
+## Is version 1.4.0 publicly released?
 
 No release or publication is asserted here. The current source identity is
-1.3.2 build 5. A historical signed universal Developer ID archive for version
+1.4.0 build 6. A historical signed universal Developer ID archive for version
 1.3.0 build 3 and source commit `36b749d` is prepared and audited.
 Notarization, shipping, and distribution are outside the completed M7 scope and
 remain separate owner decisions.
@@ -38,8 +38,39 @@ job reports that condition under the same identity.
 
 ## Does Automatic include deterministic or Smooth Motion routes?
 
-No. Automatic considers a fixed order of spatial-only Apple backends. It does
-not choose either deterministic route or Smooth Motion.
+Automatic never chooses Smooth Motion. For opaque sources it considers the
+fixed order of spatial-only Apple backends. For alpha-bearing sources, where
+those opaque routes cannot preserve alpha, Automatic tries Deterministic —
+Metal Accelerated and then Deterministic — CPU Reference. Once a route is
+selected, a later preparation or processing failure stops the job instead of
+silently choosing another route.
+
+## Does the resource slider really change performance resources?
+
+Yes for new deterministic jobs. Efficient, Balanced, High, and Maximum resolve
+different CPU worker/lane, Metal in-flight, decoder queue, pixel-buffer-pool,
+and memory budgets. Diagnostics records requested/effective levels, clamps, and
+measured high-water counters. Running and already queued jobs keep their
+captured level; Apple-native scheduling remains framework-controlled.
+
+The final 1.4.0 counterbalanced timing and identical-output receipt is
+`PENDING_FINAL_EVIDENCE_RESOURCE_BENCHMARK`; configuration labels alone are
+not treated as performance proof.
+
+## Is the processing split view live video?
+
+It is live but intentionally sampled. Mirmir periodically captures a matched
+source/processed pair from the production frame path, rate-limited to avoid
+turning preview work into a second processing pipeline. After successful
+completion, the view changes to synchronized continuous playback with play,
+pause, replay, scrubbing, drift correction, and an adjustable split.
+
+## Can I export diagnostics?
+
+Yes. Diagnostics exposes recent privacy-filtered events and persistence health
+and exports JSON or Markdown through the native save panel. Paths, localized
+error prose, credentials, and media content are not part of the diagnostic
+contract. See [Settings and Diagnostics](Settings-and-Diagnostics).
 
 ## What media does deterministic v4 handle?
 

@@ -10,8 +10,9 @@ semantically verified before publication.
 2. Register every work artifact before it may be used.
 3. Write deterministic segments and checkpoint their media and engine state.
 4. Assemble the complete planned asset.
-5. Reopen and verify video, tracks, timing, geometry, metadata, and required
-   content.
+5. Reopen with fresh AVFoundation asset instances across the bounded transient
+   retry schedule, then verify video, tracks, timing, geometry, metadata, and
+   required content.
 6. Link or replace atomically in the destination directory.
 
 An existing destination is never overwritten without explicit replacement
@@ -19,6 +20,11 @@ intent. The source and destination may not resolve to the same file.
 Temporary output must also resolve within the destination directory's
 filesystem identity. Safe directory aliases are accepted, while path or
 filesystem escapes fail before migration.
+
+The reopen retry is deliberately narrow: it handles a just-finished file that
+is not immediately readable, but it does not convert persistent corruption or
+semantic mismatch into success. The typed failure includes privacy-safe file
+state and attempt information for Diagnostics.
 
 ## Pause and resume
 

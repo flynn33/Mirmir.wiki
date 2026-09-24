@@ -50,10 +50,19 @@ the output.
 
 Apple-native backends generally retain progressive SDR 8-bit NV12 contracts.
 VideoToolbox enhancement needs macOS 26+; MetalFX additionally requires
-video-range NV12 and explicit BT.709. See [Apple-Native Backends](Apple-Native-Backends).
+video-range NV12 and explicit BT.709. VideoToolbox Super Resolution source and
+destination buffers are created or staged through pools reconciled with the
+active configuration's native pixel-buffer attributes; ordinary reader/writer
+buffers are not assumed to satisfy that execution contract. See
+[Apple-Native Backends](Apple-Native-Backends).
 
 ## Publication
 
 Existing destinations require explicit replacement. Mirmir writes registered
 sibling artifacts, assembles and verifies them, then performs an atomic link or
 replacement. A successful writer close alone is not completion.
+
+After writer completion, final-output admission uses fresh AVFoundation assets
+across a short bounded reopen sequence to tolerate a transient visibility
+delay. If required keys or the container remain unreadable, the job fails with
+a typed migration error and the destination is not published.

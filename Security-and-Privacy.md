@@ -32,12 +32,29 @@ Cloud-backed or network-mounted file providers may transfer data under their
 own behavior. VideoToolbox Quality may request an Apple-managed model through
 the operating system.
 
+## Diagnostic privacy
+
+Diagnostics stores a bounded local JSONL journal under Mirmir's Application
+Support container. Stable identifiers, numeric measurements, typed failure
+chains, and source-code locations may be recorded. User filesystem paths,
+filenames, localized error prose, media bytes, credentials, and other denied
+semantic fields are rejected before persistence and checked again before JSON
+or Markdown export.
+
+If a journal write fails, Diagnostics reports the persistence failure and uses
+a bounded in-memory fallback for the remainder of that app session. This keeps
+the failure inspectable and exportable without silently claiming it was saved
+across relaunch.
+
 ## Release trust
 
 The prepared 1.3.0 build 3 archive is signed with a Developer ID Application
 identity and contains a universal arm64/x86_64 app. Notarization and stapling
 have not been completed in the documented workflow, so Gatekeeper acceptance
 must not be inferred from the signature audit alone.
+
+No signed, notarized, shipped, or distributed 1.4.0 artifact is asserted by
+this wiki.
 
 ## Reporting security issues
 

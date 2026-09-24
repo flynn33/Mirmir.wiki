@@ -25,14 +25,24 @@ utilization percentage.
 
 ## Comparison viewer
 
-The completed-job viewer helps compare representative source and result frames.
-It is not the media verifier and does not prove quality-gate success. The
-authoritative result is the reopened, semantically validated output; the
+During processing, the viewer presents a rate-limited matched pair captured
+from the production source and processed frame path. After verified completion,
+it presents synchronized dual playback with play, pause, replay, scrub, drift
+correction, and an adjustable split. Neither mode is the media verifier or
+quality-gate evidence. The authoritative result is the reopened, semantically
+validated output; the
 authoritative M7 simulator-selection result is the
 [sealed evidence set](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/m7-simulation-selection-2026-09-21).
 That qualification result is distinct from any future shipping or distribution
 decision.
 
-![Upscale comparison](images/upscale-split-light.png)
+The previous `images/upscale-split-light.png` capture showed the obsolete
+“Building After View” placeholder and is intentionally not embedded as current
+1.4.0 evidence. Current UI smoke/capture receipt:
+`PENDING_FINAL_EVIDENCE_COMPARISON_UI`.
 
-Repository source: [UI files](https://github.com/flynn33/Mirmir/tree/ce780af87107d90142d860f328dca4a72fea3047/Mirmir/Modules/UI).
+The unembedded `images/about-dark.png` and `images/about-light.png` also retain
+an older version label. They are archival visual references, not current
+version/build evidence.
+
+Repository source: [UI files](https://github.com/flynn33/Mirmir/tree/main/Mirmir/Modules/UI).

@@ -11,6 +11,8 @@ flowchart LR
   B --> C["Pure v4 planner"]
   R["Verified P06 RuntimeManifest"] --> C
   C --> P["Hashed ASHExecutionPlan"]
+  B --> Q["Requested + effective resource budget"]
+  Q --> X
   P --> J["Durable job reducer"]
   J --> X{"Declared executor"}
   K["Shared fixed-point kernel IR"] --> X
@@ -18,6 +20,7 @@ flowchart LR
   X --> V["Pixel + semantic verifier"]
   V --> O["Atomic segment assembly + commit"]
   J <--> D["Events + checkpoints + artifacts"]
+  J --> L["Privacy-filtered diagnostic journal"]
 ```
 
 ## Core boundaries
@@ -37,6 +40,15 @@ flowchart LR
    an atomic destination update.
 7. **Recover.** Relaunch reconciles the durable ledger and owned artifacts,
    resuming only identity-compatible work.
+8. **Observe.** A separate bounded diagnostic journal records stable typed
+   lifecycle, failure, and actual resource measurements without storing media,
+   user paths, credentials, or localized error prose.
+
+The requested resource level is captured with a new deterministic job. Current
+host limits resolve one fixed execution budget when the run starts. That budget
+changes CPU/Metal/decoder/pool/memory scheduling, never the canonical ASH plan,
+media semantics, output order, or fallback policy. Apple-native routes retain
+their framework-controlled scheduling.
 
 ## Determinism boundary
 
@@ -52,7 +64,7 @@ writes non-semantic data; semantic media equality remains mandatory.
 ## Current qualification boundary
 
 The engine implementation originally landed in version 1.3.0; the current
-repository identity is version 1.3.2 build 5. M7 is complete under its headless
+repository identity is version 1.4.0 build 6. M7 is complete under its headless
 XCTest frame-simulator scope: the five-candidate run for source commit
 `ce780af87107d90142d860f328dca4a72fea3047` selected `candidate_v4`, with a
 quality index of 122.792052, a paired 95% lower bound of 122.312761, and
@@ -70,5 +82,11 @@ processed-video media origins and edit-map timescales, codec-aware AAC wrapper
 normalization, decoded cadence, legal video-range excursions, destination-bound
 temporary artifacts, and durable original-source identity. These corrections
 do not replace or reinterpret the sealed M7 candidate selection.
+
+Version 1.4.0 adds live production-frame sampling, synchronized completed
+playback, persistent/exportable diagnostics, real deterministic resource
+budgets, bounded final-output reopening, and native VideoToolbox buffer
+contracts. Their separate post-M7 qualification remains **In progress**;
+current receipt: `PENDING_FINAL_EVIDENCE_RECEIPT`.
 
 Source: [v4 roadmap](https://github.com/flynn33/Mirmir/blob/main/DETERMINISTIC_ENGINE_V4_ROADMAP.md).

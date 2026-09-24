@@ -1,6 +1,6 @@
 # Getting Started
 
-Mirmir 1.3.2 requires macOS 15.4 or later. A Metal-capable Mac is required for
+Mirmir 1.4.0 requires macOS 15.4 or later. A Metal-capable Mac is required for
 GPU-backed routes. VideoToolbox enhancement routes require macOS 26 or later
 and may require an Apple-managed model download.
 
@@ -29,16 +29,22 @@ xcodebuild \
 1. Choose a local source and allow sandbox access.
 2. Review the probed raster, timing, color, field, alpha, geometry, and track
    facts.
-3. Set integral target dimensions. Deterministic v4 upscales only; neither axis
+3. For a deterministic job, choose the future-job resource level in Settings:
+   Efficient, Balanced, High, or Maximum. The app may clamp it for processor,
+   memory, Metal, or thermal safety. Apple routes are framework-scheduled.
+4. Set integral target dimensions. Deterministic v4 upscales only; neither axis
    may be smaller than its source raster.
-4. Choose a backend deliberately. Read any unavailable or model-download
+5. Choose a backend deliberately. Read any unavailable or model-download
    reason rather than assuming every method supports the same media.
-5. Select an output codec and destination. Existing files require explicit
+6. Select an output codec and destination. Existing files require explicit
    replacement consent.
-6. Start the job. You may pause at a supported segment boundary, resume from a
+7. Start the job. The split view displays bounded matched production-frame
+   samples as they become available; it is a live sampled view, not continuous
+   playback. You may pause at a supported segment boundary, resume from a
    verified checkpoint, or cancel.
-7. Open the result only after Mirmir reports completion. Completion means the
-   output passed semantic validation and was atomically published.
+8. Open the result only after Mirmir reports completion. Completion means the
+   output passed semantic validation and was atomically published. The split
+   view then provides synchronized source/output playback and scrubbing.
 
 ## Important limits
 
@@ -51,4 +57,5 @@ xcodebuild \
 
 See [Media Format Support](Media-Format-Support) and
 [Backend Catalog and Selection](Backend-Catalog-and-Selection) before choosing
-a production route.
+a production route. See [Settings and Diagnostics](Settings-and-Diagnostics)
+for resource-level and diagnostic-export behavior.
