@@ -22,13 +22,6 @@ resources, plan, and device requirements. Reusable buffers and tiled schedules
 are bounded by the plan. Reductions and temporal state transitions remain
 ordering-independent and deterministic.
 
-Version 1.4.0 resolves each new job's resource level into a real Metal
-in-flight limit plus CPU preparation lanes, decoder depth, pool prewarming, and
-memory limits. Diagnostics records the requested/effective levels, clamp
-reasons, submissions, and observed in-flight high water. A higher label alone
-is not evidence; final timing and identical-output qualification is
-`PENDING_FINAL_EVIDENCE_RESOURCE_BENCHMARK`.
-
 ## Qualification status
 
 The implementation and qualification tooling are present. The completed
@@ -42,4 +35,4 @@ historical release-tooling evidence. Any future physical-device parity or
 shipping evaluation would need its own contemporaneous evidence and is not an
 M7 requirement.
 
-Source: [fixed-point Metal executor](https://github.com/flynn33/Mirmir/blob/main/Mirmir/Modules/UpscalerEngine/FixedPointMetalExecutorV4.swift).
+Source: [fixed-point Metal executor](https://github.com/flynn33/Mirmir/blob/ce780af87107d90142d860f328dca4a72fea3047/Mirmir/Modules/UpscalerEngine/FixedPointMetalExecutorV4.swift).

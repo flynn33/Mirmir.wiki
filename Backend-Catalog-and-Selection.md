@@ -10,8 +10,8 @@ and model state.
 | Group | Backends | Contract summary |
 | --- | --- | --- |
 | Mirmir | Deterministic — CPU Reference; Deterministic — Metal Accelerated | Explicit P06 fixed-point spatial/temporal routes; no Apple or CPU/Metal substitution. |
-| Apple Super Resolution | VideoToolbox Quality; Low Latency | macOS 26+ machine-learning routes with API-reported dimension, factor, format, model, and native source/destination pixel-buffer constraints. |
-| Smooth Motion + Upscale | VideoToolbox Smooth Motion + Spatial Upscale | Explicit-only 2× spatial and 2× cadence route with normal playback duration retained. |
+| Apple Super Resolution | VideoToolbox Quality; Low Latency | macOS 26+ machine-learning routes with API-reported dimension, factor, format, and model constraints. |
+| Smooth Motion + Upscale | VideoToolbox Smooth Motion + Spatial Upscale | Explicit-only 2× spatial and 2× cadence route, admitted only when the Mac's VideoToolbox 2× source-frame geometry limits allow the input. Those processor limits are independent of display resolution. |
 | Apple GPU and Filter Scaling | MetalFX Spatial; MPS Lanczos/Bilinear; Core Image Lanczos/Bicubic | Progressive SDR NV12 routes with method-specific range/color constraints. |
 | Apple CPU and System Scaling | vImage High Quality/Standard; VideoToolbox Pixel Transfer | Progressive SDR NV12 CPU/system routes. |
 | Policy | Automatic | Fixed, transparent selection among eligible available spatial routes. |
@@ -29,8 +29,8 @@ the job.
 
 ## Automatic
 
-For opaque sources, Automatic tries the first available method in this fixed
-order:
+For its ordinary spatial policy, Automatic tries the first available method in
+this fixed order:
 
 1. VideoToolbox Super Resolution — Quality
 2. VideoToolbox Super Resolution — Low Latency
@@ -40,31 +40,18 @@ order:
 6. Accelerate/vImage High Quality
 7. VideoToolbox Pixel Transfer
 
-For alpha-bearing sources, Automatic uses a separate alpha-preserving order:
+Smooth Motion and the deterministic routes are explicit product choices, not
+silent fallbacks. A model-download state is not Available. Once Automatic has
+resolved a route, preparation or processing failure does not continue down the
+list.
 
-1. Deterministic — Metal Accelerated
-2. Deterministic — CPU Reference
-
-Smooth Motion remains explicit-only and is never selected by Automatic. A
-model-download state is not Available. Once Automatic has resolved a route,
-preparation or processing failure does not continue down either list.
+Automatic therefore does not select deterministic v4 for opaque H.264 input.
+The resource-allocation control is deferred and is not part of version 1.3.3.
 
 ## Availability is not a quality ranking
 
 Compatibility does not imply equivalent quality, precision, color behavior,
 timing, or determinism. Consult [Media Format Support](Media-Format-Support)
 before selecting a method.
-
-## Resource setting boundary
-
-Efficient, Balanced, High, and Maximum change real scheduling and memory
-budgets for new deterministic CPU and Metal jobs. They do not alter Automatic
-selection and do not claim control over Apple-native framework scheduling.
-Running and queued jobs retain the requested level captured at submission;
-host safety limits resolve the fixed effective budget only when execution
-starts.
-
-The final 1.4.0 explicit/Automatic qualification-matrix result is
-`PENDING_FINAL_EVIDENCE_BACKEND_MATRIX`.
 
 Source: [backend descriptors](https://github.com/flynn33/Mirmir/blob/main/Mirmir/Domain/BackendDescriptor.swift).

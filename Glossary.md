@@ -56,16 +56,10 @@ maximum of 0.80, then deterministically selects the best eligible candidate
 from sealed evidence. Physical hardware, notarization, shipping, and
 distribution are not part of M7.
 
-### Live processing sample
-
-A rate-limited matched source/processed frame pair captured from the production
-processing path. It updates during a job but is not continuous playback or
-semantic-verification evidence.
-
 ### P05
 
 The frozen prior deterministic engine used as the quality and performance
-baseline. It is not the current 1.4.0 product route.
+baseline. It is not the current 1.3.3 product route.
 
 ### P06
 
@@ -77,17 +71,6 @@ expanded media preservation.
 
 Reopening an output and checking planned tracks, timing, geometry, metadata,
 and content obligations rather than accepting a successful writer close alone.
-
-### Resource budget
-
-The immutable CPU, Metal, decoder, pixel-buffer-pool, and memory limits captured
-by a new deterministic job from the user's requested level and current host
-safety conditions. It changes scheduling resources, not output semantics.
-
-### Diagnostic journal
-
-The bounded local privacy-filtered JSONL record of stable lifecycle, failure,
-and resource events. It can be exported as JSON or Markdown.
 
 ### Spatial fallback
 

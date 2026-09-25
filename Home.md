@@ -1,16 +1,12 @@
 # Mirmir
 
 Mirmir is a native macOS video upscaler built for explicit, local processing.
-Version **1.4.0 (build 6)** includes the deterministic ASH P06 CPU and Metal
-engine beside the supported Apple-native routes, real deterministic resource
-budgets, live/completed comparison, and exportable privacy-filtered diagnostics.
-It preserves the completed simulator-only M7 decision while keeping backend,
-media-preservation, resource-clamp, and failure boundaries visible.
+Version **1.3.3 (build 6)** includes the deterministic ASH P06 CPU and Metal
+engine beside the supported Apple-native routes and records the completed
+simulator-only M7 decision while keeping backend choice, media-preservation
+policy, and failure boundaries visible.
 
 ![Mirmir Dashboard](images/dashboard-dark.png)
-
-_Historical dashboard capture. It does not show the 1.4.0 Settings,
-Diagnostics, or comparison surfaces and is not current feature evidence._
 
 ## Product status
 
@@ -24,12 +20,11 @@ Diagnostics, or comparison surfaces and is not current feature evidence._
 - Jobs are bookmark-backed and durable. Segment and temporal checkpoints
   support pause/resume, while launch recovery contains corrupt or foreign work.
 - Output is reopened and semantically verified before atomic publication.
-- Processing shows bounded matched source/output production-frame samples;
-  verified completion switches to synchronized dual playback.
-- Settings offers four real resource levels for new deterministic jobs, with
-  explicit host-safety clamps. Apple-native scheduling remains framework-owned.
-- Diagnostics retains a bounded local journal and exports privacy-filtered JSON
-  or Markdown, including typed failures and measured resource counters.
+- User-selected regular sources may have multiple hard links; queue-owned
+  private snapshots retain their single-link invariant.
+- Smooth Motion + Spatial Upscale is gated by the Mac's VideoToolbox 2×
+  source-frame geometry limits, which are independent of display resolution.
+- The resource-allocation control is deferred and is not included.
 
 ## Qualification status
 
@@ -55,29 +50,33 @@ bindings, and a manifest sealing 1,372 artifacts.
 
 This result is intentionally limited to simulator candidate selection. M7 does
 not require physical hardware, notarization, shipping, or distribution, and it
-does not assert that version 1.4.0 has been publicly released. A previously
+does not assert that version 1.3.3 has been publicly released. A previously
 prepared signed archive remains historical release-tooling evidence only.
 
-The 1.4.0 post-M7 corrective qualification is separate and remains **In
-progress** until its full Debug scheme, complete backend matrix, original
-attached-picture MP4/final-output recovery, comparison UI, diagnostic export,
-resource benchmark, P06 identity replay, and non-distribution universal
-Release-build evidence are checked in. Current receipt:
-`PENDING_FINAL_EVIDENCE_RECEIPT`.
+The 1.3.2 conformance checkpoint also closes the reported MP4 migration
+failure: exact track timing, AAC wrapper semantics, decoded cadence,
+video-range samples, destination-bound temporary files, and durable source
+identity now have focused regression coverage. Its clean Debug run completed
+493 tests with 490 passes, zero failures, and three expected capture skips.
+
+The 1.3.3 rollback qualification retained the pre-resource-control tree and
+added only hard-link source admission plus Smooth Motion source-geometry
+preflight. Real-file deterministic CPU and Metal outputs retained 241 frames,
+audio, and attached picture with identical decoded frames. Attached-picture
+preservation remains specific to deterministic v4, and Automatic does not
+select deterministic v4 for opaque H.264 input.
 
 ## Live roadmap tracker
 
 [![Deterministic Engine v4 roadmap status](https://github.com/flynn33/Mirmir/blob/main/docs/v4/roadmap-status.svg?raw=true)](https://github.com/flynn33/Mirmir/blob/main/DETERMINISTIC_ENGINE_V4_ROADMAP.md)
 
-The tracker is regenerated and checked on every source-repository push. It
-shows the recorded passing-receipt count across the authoritative eight-gate
-post-M7 map; select it to open the authoritative roadmap.
+The tracker is regenerated and checked on every source-repository push. Select
+it to open the authoritative roadmap.
 
 ## Start here
 
 - [Getting Started](Getting-Started)
 - [User Workflow and Interface](User-Workflow-and-Interface)
-- [Settings and Diagnostics](Settings-and-Diagnostics)
 - [Backend Catalog and Selection](Backend-Catalog-and-Selection)
 - [Media Format Support](Media-Format-Support)
 - [Testing and Verification](Testing-and-Verification)

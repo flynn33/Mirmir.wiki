@@ -6,9 +6,6 @@ hardware utilization as a measured fact.
 
 ![Dashboard](images/dashboard-light.png)
 
-_Historical dashboard capture. It does not show the 1.4.0 Settings or
-Diagnostics surfaces._
-
 ## Cards
 
 - **Mirmir CPU:** process CPU observations derived from local counters.
@@ -37,6 +34,3 @@ not Dashboard observations.
 Telemetry is collected from the local Mirmir process and current job state.
 Source content is not sampled for analytics. Apple-managed model acquisition
 for eligible VideoToolbox routes remains a platform operation.
-
-For job-correlated failures, persistence health, actual resource high-water
-counters, and export, use [Settings and Diagnostics](Settings-and-Diagnostics).

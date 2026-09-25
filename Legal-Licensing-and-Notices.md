@@ -29,7 +29,7 @@ processing do not establish rights to the underlying content.
 
 ## Release status
 
-Current repository version 1.4.0 build 6 and the historical signed 1.3.0 build
+Current repository version 1.3.3 build 6 and the historical signed 1.3.0 build
 3 archive do not by themselves constitute a public release. Notarization,
 stapling, and distribution are separate owner decisions. M7 is complete under
 its headless XCTest frame-simulator scope: source

@@ -8,12 +8,12 @@ it has been published.
 
 | Field | Value |
 | --- | --- |
-| Canonical marketing version | 1.4.0 |
+| Canonical marketing version | 1.3.3 |
 | Canonical build number (`BUILD_NUMBER`) | 6 |
-| Xcode `MARKETING_VERSION` | 1.4.0 |
+| Xcode `MARKETING_VERSION` | 1.3.3 |
 | Xcode `CURRENT_PROJECT_VERSION` | 6 |
 | Application bundle identifier | `com.mirmir.app` |
-| Current conformance source checkpoint | `PENDING_FINAL_EVIDENCE_SOURCE_COMMIT` |
+| Current source checkpoint | GitHub `main`, version 1.3.3 build 6 |
 | M7-qualified source commit | `ce780af87107d90142d860f328dca4a72fea3047` |
 | M7-selected simulator candidate | `candidate_v4` |
 | Prepared archive source checkpoint | `36b749d20b173eb324385cdae552a9698d5d74b9` |
@@ -43,7 +43,7 @@ is idempotent. Fork pull requests receive no write authority.
 ```bash
 python3 script/update_version.py --check
 python3 script/test_update_version.py
-python3 script/update_version.py --set-version 1.4.0
+python3 script/update_version.py --set-version 1.3.3
 python3 script/update_version.py --set-build 6
 ```
 
@@ -59,18 +59,17 @@ A universal arm64/x86_64 Developer ID archive for version 1.3.0 build 3 and
 source checkpoint `36b749d20b173eb324385cdae552a9698d5d74b9` has been built
 and audited. Its bundle version, source/build receipt, signatures, Hardened
 Runtime, entitlements, and packaged P06 assets passed the archive audit. The
-expected state is still pre-notarization. No 1.4.0 archive is asserted.
+expected state is still pre-notarization. No 1.3.3 archive is asserted.
 
 Version 1.3.2 build 5 is a source and test conformance checkpoint. Its clean
 Debug scheme completed 493 tests with 490 passes, zero failures, and three
-expected opt-in skips; its non-distribution Release build contained both `arm64` and
+expected opt-in skips; its unsigned Release build contained both `arm64` and
 `x86_64` slices. These results do not create a signed release archive.
 
-Version 1.4.0 build 6 is the current corrective source/test target. Its final
-full-suite, backend-matrix, original-fixture, diagnostics, comparison,
-resource-benchmark, identity, and Release-build receipt is
-`PENDING_FINAL_EVIDENCE_RECEIPT`. The post-M7 state remains **In progress**
-until that evidence is checked in.
+Version 1.3.3 build 6 is the rollback qualification of the tree immediately
+before the deferred resource-allocation control, plus hard-link source
+admission and VideoToolbox Smooth Motion source-geometry preflight. It is a
+source-and-test publication, not an application archive or distribution.
 
 The owner retains responsibility for any future notarization, stapling,
 distribution, download verification, tagging, and publication record. Those
