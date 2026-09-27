@@ -36,6 +36,12 @@ consent-bound drop action. Compatible audio and non-video samples pass through;
 incompatible audio can transcode to AAC. Alternate audio, subtitles, captions,
 chapters, timecode, timed metadata, and auxiliary tracks remain represented.
 
+When audio preservation is enabled, every source audio track receives a
+non-drop action in conventional and Deterministic v4 jobs. Conventional audio
+drain is serialized, and output validation checks count, language,
+enabled/default state, and alternate-group membership rather than merely
+checking that some audio exists.
+
 Attached-picture preservation is specific to the deterministic v4 whole-asset
 path. Conventional backends do not preserve attached pictures.
 

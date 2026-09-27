@@ -35,6 +35,14 @@ temporal history, alpha state, and track checkpoints. A changed input or stale
 runtime is intentionally incompatible. Preserve the diagnostic and restart as
 a new job if the underlying media or configuration changed.
 
+## Deterministic processing reports error 16
+
+Error 16 currently bridges from `invalidSampleTiming`. In build 7, each throw
+includes a stable site identifier; include that identifier with the source
+timing facts when reporting the failure. Legal 90 kHz NTSC quantization is
+accepted, but the original 1:43 beta asset has not been rerun and its reported
+large-file failure remains open.
+
 ## Recovery reports quarantined work
 
 Recovery adopts only registered, identity-compatible artifacts. Corrupt,

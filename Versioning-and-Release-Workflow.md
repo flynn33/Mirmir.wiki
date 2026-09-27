@@ -9,11 +9,11 @@ it has been published.
 | Field | Value |
 | --- | --- |
 | Canonical marketing version | 1.3.3 |
-| Canonical build number (`BUILD_NUMBER`) | 6 |
+| Canonical build number (`BUILD_NUMBER`) | 7 |
 | Xcode `MARKETING_VERSION` | 1.3.3 |
-| Xcode `CURRENT_PROJECT_VERSION` | 6 |
+| Xcode `CURRENT_PROJECT_VERSION` | 7 |
 | Application bundle identifier | `com.mirmir.app` |
-| Current source checkpoint | GitHub `main`, version 1.3.3 build 6 |
+| Current source checkpoint | GitHub `rollback/pre-resource-bar`, version 1.3.3 build 7 |
 | M7-qualified source commit | `ce780af87107d90142d860f328dca4a72fea3047` |
 | M7-selected simulator candidate | `candidate_v4` |
 | Prepared archive source checkpoint | `36b749d20b173eb324385cdae552a9698d5d74b9` |
@@ -44,7 +44,7 @@ is idempotent. Fork pull requests receive no write authority.
 python3 script/update_version.py --check
 python3 script/test_update_version.py
 python3 script/update_version.py --set-version 1.3.3
-python3 script/update_version.py --set-build 6
+python3 script/update_version.py --set-build 7
 ```
 
 `--check` validates both version authorities without changing files.
@@ -59,17 +59,22 @@ A universal arm64/x86_64 Developer ID archive for version 1.3.0 build 3 and
 source checkpoint `36b749d20b173eb324385cdae552a9698d5d74b9` has been built
 and audited. Its bundle version, source/build receipt, signatures, Hardened
 Runtime, entitlements, and packaged P06 assets passed the archive audit. The
-expected state is still pre-notarization. No 1.3.3 archive is asserted.
+expected state is still pre-notarization.
 
 Version 1.3.2 build 5 is a source and test conformance checkpoint. Its clean
 Debug scheme completed 493 tests with 490 passes, zero failures, and three
 expected opt-in skips; its unsigned Release build contained both `arm64` and
 `x86_64` slices. These results do not create a signed release archive.
 
-Version 1.3.3 build 6 is the rollback qualification of the tree immediately
+Version 1.3.3 build 7 is the rollback qualification of the tree immediately
 before the deferred resource-allocation control, plus hard-link source
-admission and VideoToolbox Smooth Motion source-geometry preflight. It is a
-source-and-test publication, not an application archive or distribution.
+admission, VideoToolbox Smooth Motion source-geometry preflight, multi-audio
+preservation, legal 90 kHz NTSC cadence acceptance, and stable timing-error
+site identifiers. The original 1:43 Deterministic v4 failure remains open.
+
+A local TestFlight handoff archive exists at
+`/Users/jimdaley/Desktop/Mirmir-Beta-1.3.3-7.xcarchive`. It is excluded from
+Git and has not been uploaded; upload remains an owner action.
 
 The owner retains responsibility for any future notarization, stapling,
 distribution, download verification, tagging, and publication record. Those

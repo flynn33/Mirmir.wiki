@@ -1,7 +1,7 @@
 # Mirmir
 
 Mirmir is a native macOS video upscaler built for explicit, local processing.
-Version **1.3.3 (build 6)** includes the deterministic ASH P06 CPU and Metal
+Version **1.3.3 (build 7)** includes the deterministic ASH P06 CPU and Metal
 engine beside the supported Apple-native routes and records the completed
 simulator-only M7 decision while keeping backend choice, media-preservation
 policy, and failure boundaries visible.
@@ -17,6 +17,9 @@ policy, and failure boundaries visible.
   target dimensions, bounded temporal history, and ProRes 4444 alpha output.
 - The whole-asset plan accounts for every enabled video, audio, subtitle,
   caption, chapter, timecode, timed-metadata, and auxiliary track.
+- With audio preservation enabled, conventional and Deterministic v4 jobs keep
+  every source audio track and validate its language, enabled/default state,
+  and alternate-group topology.
 - Jobs are bookmark-backed and durable. Segment and temporal checkpoints
   support pause/resume, while launch recovery contains corrupt or foreign work.
 - Output is reopened and semantically verified before atomic publication.
@@ -65,6 +68,13 @@ preflight. Real-file deterministic CPU and Metal outputs retained 241 frames,
 audio, and attached picture with identical decoded frames. Attached-picture
 preservation remains specific to deterministic v4, and Automatic does not
 select deterministic v4 for opaque H.264 input.
+
+Build 7 also accepts legal 90 kHz NTSC timestamp quantization, and every
+error-16 (`invalidSampleTiming`) throw carries a stable site identifier. The
+original 1:43 Deterministic v4 beta asset has not been rerun, so that reported
+large-file failure remains open. The local TestFlight handoff archive is at
+`/Users/jimdaley/Desktop/Mirmir-Beta-1.3.3-7.xcarchive`; it is not in Git, and
+upload remains an owner action.
 
 ## Live roadmap tracker
 

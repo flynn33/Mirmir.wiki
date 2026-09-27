@@ -14,7 +14,7 @@ semantic output verification, and supporting Apple-native adapters.
 
 Important current settings are:
 
-- canonical `VERSION` 1.3.3 and `BUILD_NUMBER` 6, synchronized with the Xcode
+- canonical `VERSION` 1.3.3 and `BUILD_NUMBER` 7, synchronized with the Xcode
   marketing and current-project versions;
 - macOS deployment target 15.4;
 - application bundle identifier `com.mirmir.app`;
@@ -44,7 +44,11 @@ Version 1.3.3 starts from source checkpoint
 `5addbee99674c08869ab010dec3d4c6988c40549` and adds the qualified hard-link
 source admission and Smooth Motion source-geometry preflight. These corrections
 are newer than the sealed M7 evidence commit but do not alter its candidate
-ranking or measured thresholds. The resource-allocation control is deferred.
+ranking or measured thresholds. Build 7 additionally preserves every source
+audio track when requested, accepts legal 90 kHz NTSC timestamp quantization,
+and gives every error-16 timing throw a stable site identifier. The original
+1:43 beta asset has not been rerun, so its reported failure remains open. The
+resource-allocation control is deferred.
 
 ## Stable source snapshot
 

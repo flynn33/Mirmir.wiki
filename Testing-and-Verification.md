@@ -6,10 +6,20 @@ satisfy another.
 
 ## Current-project verification
 
-Version 1.3.3 build 6 retains the qualified source tree from
-`5addbee99674c08869ab010dec3d4c6988c40549` and adds only hard-link source
-admission plus VideoToolbox Smooth Motion source-geometry preflight. The
+Version 1.3.3 build 7 retains the qualified source tree from
+`5addbee99674c08869ab010dec3d4c6988c40549`, adds hard-link source admission and
+VideoToolbox Smooth Motion source-geometry preflight, and includes the bounded
+multi-audio and deterministic timing corrections described below. The
 resource-allocation control is deferred and is not included.
+
+The build 7 macOS Debug scheme completed **500 tests: 497 passed, 0 failed,
+and 3 skipped**. It includes conventional and Deterministic v4
+second-audio-track retention, alternate-audio topology, and a legal 90 kHz
+NTSC cadence lattice through approximately the original 1:43 source's frame
+range. That timing test is candidate regression coverage only: the original
+beta asset has not been rerun, and its reported error-16 failure remains open.
+Every `invalidSampleTiming` throw now includes a stable site identifier for a
+future reproduction.
 
 On that base checkpoint, a fresh Debug scheme run for version 1.3.2 build 5
 completed **493 tests: 490 passed,
@@ -34,6 +44,10 @@ contract, aggregate release contract, and external trust root were reproduced
 against the current fixture and quality-evaluator sources. Those optional
 release-evidence controls do not assert that an archive was signed, notarized,
 or distributed.
+
+A local TestFlight handoff archive exists at
+`/Users/jimdaley/Desktop/Mirmir-Beta-1.3.3-7.xcarchive`. It is excluded from
+Git and has not been uploaded; upload remains an owner action.
 
 ## Version 1.3.2 conformance remediation
 

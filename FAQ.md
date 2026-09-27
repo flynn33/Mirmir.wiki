@@ -3,10 +3,12 @@
 ## Is version 1.3.3 publicly released?
 
 No release or publication is asserted here. The current source identity is
-1.3.3 build 6. A historical signed universal Developer ID archive for version
+1.3.3 build 7. A historical signed universal Developer ID archive for version
 1.3.0 build 3 and source commit `36b749d` is prepared and audited.
-Notarization, shipping, and distribution are outside the completed M7 scope and
-remain separate owner decisions.
+A local build 7 TestFlight handoff archive also exists on the owner's Desktop
+and is excluded from Git. It has not been uploaded. Notarization, shipping, and
+distribution are outside the completed M7 scope and remain separate owner
+decisions.
 
 ## Have the 5% quality and 20% processing-time targets passed?
 
@@ -60,7 +62,17 @@ See [Media Format Support](Media-Format-Support) for exact boundaries.
 
 The whole-asset planner represents every enabled video and associated media
 track with an explicit process, transcode, pass-through, or consent-bound drop
-action. Unsupported loss cannot be reported as successful preservation.
+action. When audio preservation is enabled, every source audio track receives
+a non-drop action in conventional and Deterministic v4 jobs. Output validation
+checks audio identity-bearing topology, not only track count. Unsupported loss
+cannot be reported as successful preservation.
+
+## Is the original 1:43 Deterministic v4 beta failure fixed?
+
+It is not verified closed. Build 7 accepts legal 90 kHz NTSC quantization and
+adds a stable site identifier to every error-16 timing throw, but the original
+asset has not been rerun. A long-lattice regression does not substitute for
+that reproduction.
 
 ## Are jobs durable?
 
