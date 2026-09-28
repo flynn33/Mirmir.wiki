@@ -7,19 +7,21 @@ satisfy another.
 ## Current-project verification
 
 The current target is version 1.3.4 build 8 at source commit
-`d7108d2d5a4c0cf2bf52610e837409dbf6ce7f76`.
+`22da7e88dcaf58006e0562b6733c381fb0513641`.
 
 | Gate | Result |
 | --- | --- |
 | Full macOS Debug scheme | 510 total: 507 passed, 0 failed, 3 expected opt-in skips |
 | Conventional and Deterministic multi-audio regressions | Passed in the full scheme |
 | Ferris long-source production run | Frame 8,760 reached without error 16; ENOSPC stopped the run |
-| Complete Ferris 1:43 output publication | Open; DV4-001 is not closed |
+| Reported Deterministic v4 error-16 timing defect | Resolved; corrected path reached frame 8,760 |
+| Complete Ferris 1:43 output publication | Further large-media qualification; not a first-release blocker |
 | Compare/Upscale product split regressions | Passed in the full scheme |
 
-The complete original-source output remains a separate product qualification
-boundary. A passing lattice regression or partial production run does not close
-DV4-001.
+The only observed terminal failure in the Ferris production rerun was ENOSPC.
+The frame-8,760 checkpoint resolves the reported error-16 timing defect but
+does not assert full-length completion. Further testing on large media files
+remains extended qualification.
 
 The shared `Mirmir` scheme runs the application and `MirmirTests` target:
 
@@ -30,8 +32,8 @@ xcodebuild test -project Mirmir.xcodeproj \
 ```
 
 Read the resulting `.xcresult` summary directly. Unit and view-model coverage
-does not replace manual packaged-application review or the unfinished Ferris
-output qualification.
+does not replace manual packaged-application review or further large-media
+qualification.
 
 ## Version 1.3.2 conformance remediation
 

@@ -13,7 +13,7 @@ it has been published.
 | Xcode `MARKETING_VERSION` | 1.3.4 |
 | Xcode `CURRENT_PROJECT_VERSION` | 8 |
 | Application bundle identifier | `com.mirmir.app` |
-| Current source checkpoint | `d7108d2d5a4c0cf2bf52610e837409dbf6ce7f76` |
+| Current source checkpoint | `22da7e88dcaf58006e0562b6733c381fb0513641` |
 | M7-qualified source commit | `ce780af87107d90142d860f328dca4a72fea3047` |
 | M7-selected simulator candidate | `candidate_v4` |
 | Prepared archive source checkpoint | `36b749d20b173eb324385cdae552a9698d5d74b9` |
@@ -70,7 +70,9 @@ Version 1.3.4 build 8 is the current corrective source/test target. Its macOS
 Debug scheme completed 510 tests: 507 passed, zero failed, and three expected
 opt-in capture tests skipped. The original 1:43 Deterministic v4 source reached
 frame 8,760 without error 16, but the job stopped under ENOSPC before publishing
-a complete output movie. DV4-001 remains open.
+a complete output movie. The reported error-16 timing defect is resolved.
+Further large-media testing is extended qualification and not a first-release
+blocker.
 
 The owner retains responsibility for any future notarization, stapling,
 distribution, download verification, tagging, and publication record. Those

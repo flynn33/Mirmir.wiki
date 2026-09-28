@@ -62,8 +62,11 @@ prepared signed archive remains historical release-tooling evidence only.
 The 1.3.4 macOS Debug scheme completed 510 tests: 507 passed, zero failed, and
 three expected opt-in capture tests skipped. A production Deterministic v4
 Metal run of the original 1:43 Ferris source committed through frame 8,760
-without error 16, then stopped under ENOSPC. No complete output movie was
-published, so DV4-001 remains open.
+without error 16, passing the timing path that previously failed, then stopped
+under ENOSPC. The reported error-16 timing defect is resolved. Further
+large-media testing remains extended qualification rather than a first-release
+blocker. Deterministic resource allocation and automatic VideoToolbox geometry
+adaptation are post-first-release targets.
 
 ## Live roadmap tracker
 

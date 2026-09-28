@@ -6,9 +6,10 @@ particular job completed correctly.
 
 ## Resource utilization
 
-The deterministic resource-allocation control is deferred and is not part of
-version 1.3.4. Apple-native routes keep framework-controlled scheduling, and
-an explicit backend is never silently replaced to change utilization.
+Deterministic resource allocation is a post-first-release target and is not
+part of version 1.3.4. Apple-native routes keep framework-controlled
+scheduling, and an explicit backend is never silently replaced to change
+utilization.
 
 ## Diagnostic journal
 

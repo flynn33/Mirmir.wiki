@@ -22,9 +22,9 @@ resources, plan, and device requirements. Reusable buffers and tiled schedules
 are bounded by the plan. Reductions and temporal state transitions remain
 ordering-independent and deterministic.
 
-Version 1.3.4 does not include the deferred deterministic resource-allocation
-control. The active Metal route executes the same canonical fixed-point plan
-without silently switching to another backend.
+Deterministic resource allocation is a post-first-release target. The active
+Metal route executes the same canonical fixed-point plan without silently
+switching to another backend.
 
 ## Qualification status
 

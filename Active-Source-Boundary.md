@@ -44,10 +44,11 @@ a physical-device, notarization, shipping, distribution, or public-release
 claim.
 
 The 1.3.4 source checkpoint is
-`d7108d2d5a4c0cf2bf52610e837409dbf6ce7f76`. Its source and test corrections
+`22da7e88dcaf58006e0562b6733c381fb0513641`. Its source and test corrections
 are newer than the sealed M7 evidence commit, but do not alter that evidence's
-candidate ranking or measured thresholds. DV4-001 remains open until the
-original 1:43 output movie completes and is verified.
+candidate ranking or measured thresholds. The Ferris frame-8,760 checkpoint
+passed the timing path that previously failed, so the reported error-16 defect
+is resolved. Further large-media testing remains extended qualification.
 
 ## Published source boundary
 

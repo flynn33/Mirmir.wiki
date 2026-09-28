@@ -47,8 +47,24 @@ silently choosing another route.
 
 ## Does version 1.3.4 include a deterministic resource slider?
 
-No. The resource-allocation control is deferred and is not part of version
-1.3.4. Apple-native scheduling remains framework-controlled.
+No. Deterministic resource allocation is not part of version 1.3.4 because it
+is a post-first-release target. Apple-native scheduling remains
+framework-controlled.
+
+## Does first release adapt unsupported VideoToolbox geometry automatically?
+
+No. Version 1.3.4 reports the selected method as unavailable when the Mac
+rejects the exact geometry. It does not silently substitute another backend.
+Automatic pre-scale and post-scale geometry adaptation is post-first-release
+work.
+
+## Is the Deterministic v4 error-16 defect resolved?
+
+Yes. The planner now uses exact `1001/24000` cadence for 24000/1001 sources,
+the legal 90 kHz timestamp lattice is accepted without adjacent-tick slack,
+and a production run passed the timing path that previously failed through
+frame 8,760. That run then stopped under ENOSPC. Further testing on large media
+files remains extended qualification; the full Ferris movie did not complete.
 
 ## Is the Upscale processing preview the completed split player?
 

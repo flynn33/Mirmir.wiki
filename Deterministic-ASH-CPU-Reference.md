@@ -53,8 +53,8 @@ reconstruction while clamping only the bounded analysis inputs required by the
 ASH contract. Malformed P010 storage with nonzero low packing bits remains a
 hard failure.
 
-Version 1.3.4 does not include the deferred deterministic resource-allocation
-control. The active CPU route retains the fixed P06 plan, coefficients,
-ordering, and output contract.
+Deterministic resource allocation is a post-first-release target. The active
+CPU route retains the fixed P06 plan, coefficients, ordering, and output
+contract.
 
 Source: [P06 engine files](https://github.com/flynn33/Mirmir/tree/main/Mirmir/Modules/UpscalerEngine/ASH).

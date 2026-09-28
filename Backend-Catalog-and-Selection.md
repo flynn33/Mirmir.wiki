@@ -59,6 +59,6 @@ before selecting a method.
 
 Apple-native framework scheduling remains framework-managed. Mirmir does not
 claim that a user-facing label changes those processors' internal scheduling.
-The deterministic resource-allocation control is deferred in version 1.3.4.
+Deterministic resource allocation is a post-first-release target.
 
 Source: [backend descriptors](https://github.com/flynn33/Mirmir/blob/main/Mirmir/Domain/BackendDescriptor.swift).

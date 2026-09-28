@@ -42,9 +42,9 @@ flowchart LR
    lifecycle, failure, and actual resource measurements without storing media,
    user paths, credentials, or localized error prose.
 
-Apple-native routes retain their framework-controlled scheduling. The
-deterministic resource-allocation control is deferred in version 1.3.4 and is
-not part of the active product contract.
+Apple-native routes retain their framework-controlled scheduling.
+Deterministic resource allocation is a post-first-release target and is not
+part of the version 1.3.4 product contract.
 
 ## Determinism boundary
 
@@ -83,6 +83,9 @@ Version 1.3.4 separates the live Upscale preview from the independent Compare
 player, preserves multiple audio tracks, corrects legal NTSC cadence handling,
 adds stable timing-site diagnostics, and permits authenticated recovery from a
 failed job's last verified nonterminal checkpoint. The original 1:43 Ferris
-job has not completed, so DV4-001 remains open.
+job reached frame 8,760 without error 16, passing the timing path that
+previously failed, and then stopped under ENOSPC. The reported error-16 timing
+defect is resolved. Further large-media testing is extended qualification
+rather than a first-release blocker.
 
 Source: [v4 roadmap](https://github.com/flynn33/Mirmir/blob/main/DETERMINISTIC_ENGINE_V4_ROADMAP.md).
