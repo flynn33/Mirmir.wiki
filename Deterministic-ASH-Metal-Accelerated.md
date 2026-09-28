@@ -22,12 +22,9 @@ resources, plan, and device requirements. Reusable buffers and tiled schedules
 are bounded by the plan. Reductions and temporal state transitions remain
 ordering-independent and deterministic.
 
-Version 1.4.0 resolves each new job's resource level into a real Metal
-in-flight limit plus CPU preparation lanes, decoder depth, pool prewarming, and
-memory limits. Diagnostics records the requested/effective levels, clamp
-reasons, submissions, and observed in-flight high water. A higher label alone
-is not evidence; final timing and identical-output qualification is
-`PENDING_FINAL_EVIDENCE_RESOURCE_BENCHMARK`.
+Version 1.3.4 does not include the deferred deterministic resource-allocation
+control. The active Metal route executes the same canonical fixed-point plan
+without silently switching to another backend.
 
 ## Qualification status
 

@@ -1,9 +1,9 @@
 # Frequently Asked Questions
 
-## Is version 1.4.0 publicly released?
+## Is version 1.3.4 publicly released?
 
 No release or publication is asserted here. The current source identity is
-1.4.0 build 6. A historical signed universal Developer ID archive for version
+1.3.4 build 8. A historical signed universal Developer ID archive for version
 1.3.0 build 3 and source commit `36b749d` is prepared and audited.
 Notarization, shipping, and distribution are outside the completed M7 scope and
 remain separate owner decisions.
@@ -45,25 +45,16 @@ Metal Accelerated and then Deterministic — CPU Reference. Once a route is
 selected, a later preparation or processing failure stops the job instead of
 silently choosing another route.
 
-## Does the resource slider really change performance resources?
+## Does version 1.3.4 include a deterministic resource slider?
 
-Yes for new deterministic jobs. Efficient, Balanced, High, and Maximum resolve
-different CPU worker/lane, Metal in-flight, decoder queue, pixel-buffer-pool,
-and memory budgets. Diagnostics records requested/effective levels, clamps, and
-measured high-water counters. Running and already queued jobs keep their
-captured level; Apple-native scheduling remains framework-controlled.
+No. The resource-allocation control is deferred and is not part of version
+1.3.4. Apple-native scheduling remains framework-controlled.
 
-The final 1.4.0 counterbalanced timing and identical-output receipt is
-`PENDING_FINAL_EVIDENCE_RESOURCE_BENCHMARK`; configuration labels alone are
-not treated as performance proof.
+## Is the Upscale processing preview the completed split player?
 
-## Is the processing split view live video?
-
-It is live but intentionally sampled. Mirmir periodically captures a matched
-source/processed pair from the production frame path, rate-limited to avoid
-turning preview work into a second processing pipeline. After successful
-completion, the view changes to synchronized continuous playback with play,
-pause, replay, scrubbing, drift correction, and an adjustable split.
+No. Upscale displays one rate-limited sampled processing preview. Compare is a
+separate primary destination that opens any two selected movies, or the last
+completed job, for synchronized playback, scrubbing, replay, and split review.
 
 ## Can I export diagnostics?
 

@@ -53,7 +53,7 @@ identity and contains a universal arm64/x86_64 app. Notarization and stapling
 have not been completed in the documented workflow, so Gatekeeper acceptance
 must not be inferred from the signature audit alone.
 
-No signed, notarized, shipped, or distributed 1.4.0 artifact is asserted by
+No signed, notarized, shipped, or distributed 1.3.4 artifact is asserted by
 this wiki.
 
 ## Reporting security issues

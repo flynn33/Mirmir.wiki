@@ -53,13 +53,8 @@ reconstruction while clamping only the bounded analysis inputs required by the
 ASH contract. Malformed P010 storage with nonzero low packing bits remains a
 hard failure.
 
-Version 1.4.0 adds real per-job resource budgets. Higher requested levels can
-increase CPU worker count and deterministic spatial-lane parallelism, decoder
-prefetch, pixel-buffer-pool prewarming, and the memory ceiling. Each job retains
-its requested level and resolves one fixed execution budget at run start;
-processor, memory, and thermal safety may clamp it. The budget does not change
-the fixed-point plan, coefficients, ordering, or output.
-Final counterbalanced performance evidence:
-`PENDING_FINAL_EVIDENCE_RESOURCE_BENCHMARK`.
+Version 1.3.4 does not include the deferred deterministic resource-allocation
+control. The active CPU route retains the fixed P06 plan, coefficients,
+ordering, and output contract.
 
 Source: [P06 engine files](https://github.com/flynn33/Mirmir/tree/main/Mirmir/Modules/UpscalerEngine/ASH).

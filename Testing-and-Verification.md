@@ -6,51 +6,32 @@ satisfy another.
 
 ## Current-project verification
 
-The current target is version 1.4.0 build 6 at source commit
-`PENDING_FINAL_EVIDENCE_SOURCE_COMMIT`. Its post-M7 qualification remains
-**In progress** until every row below is backed by a checked-in receipt:
+The current target is version 1.3.4 build 8 at source commit
+`d7108d2d5a4c0cf2bf52610e837409dbf6ce7f76`.
 
 | Gate | Result |
 | --- | --- |
-| Full Debug scheme with warnings as errors | `PENDING_FINAL_EVIDENCE_FULL_SCHEME` |
-| Complete explicit/Automatic backend matrix | `PENDING_FINAL_EVIDENCE_BACKEND_MATRIX` |
-| Original attached-picture MP4 through verified publication | `PENDING_FINAL_EVIDENCE_ORIGINAL_FIXTURE` |
-| Live/completed comparison tests and UI smoke | `PENDING_FINAL_EVIDENCE_COMPARISON_UI` |
-| Persistent journal and native JSON/Markdown export | `PENDING_FINAL_EVIDENCE_DIAGNOSTIC_EXPORT` |
-| Counterbalanced identical-output resource benchmark | `PENDING_FINAL_EVIDENCE_RESOURCE_BENCHMARK` |
-| P06 and repository identity replay | `PENDING_FINAL_EVIDENCE_P06_IDENTITY` |
-| Non-distribution universal Release build | `PENDING_FINAL_EVIDENCE_RELEASE_BUILD` |
+| Full macOS Debug scheme | 510 total: 507 passed, 0 failed, 3 expected opt-in skips |
+| Conventional and Deterministic multi-audio regressions | Passed in the full scheme |
+| Ferris long-source production run | Frame 8,760 reached without error 16; ENOSPC stopped the run |
+| Complete Ferris 1:43 output publication | Open; DV4-001 is not closed |
+| Compare/Upscale product split regressions | Passed in the full scheme |
 
-The resource result must include raw repeated timing samples and actual
-CPU-lane, Metal-in-flight, decoder-depth, pool-prewarming, and memory counters;
-requested settings alone do not prove utilization or speed.
+The complete original-source output remains a separate product qualification
+boundary. A passing lattice regression or partial production run does not close
+DV4-001.
 
-## Corrective test entry points
-
-The shared `Mirmir` scheme runs the application and `MirmirTests` unit target;
-it does not include `MirmirUITests`. Run the shared corrective scheme
-explicitly when validating the user-visible comparison, Diagnostics, export,
-and resource-control surfaces:
+The shared `Mirmir` scheme runs the application and `MirmirTests` target:
 
 ```sh
-xcodebuild -project Mirmir.xcodeproj \
-  -scheme MirmirCorrectiveUI \
-  -destination 'platform=macOS' \
-  test
+xcodebuild test -project Mirmir.xcodeproj \
+  -scheme Mirmir \
+  -destination 'platform=macOS'
 ```
 
-For a source-bound corrective receipt, use the qualification runner from a
-clean, signed `main` implementation commit and provide an evidence directory:
-
-```sh
-python3 script/v4/run_corrective_ui_qualification_v4.py run \
-  --repository /path/to/Mirmir \
-  --evidence /path/to/evidence
-```
-
-The runner records the exact application and UI-test identities and fails
-closed unless both the comparison and diagnostic-export gates pass. Its output
-does not satisfy any of the other six corrective gates.
+Read the resulting `.xcresult` summary directly. Unit and view-model coverage
+does not replace manual packaged-application review or the unfinished Ferris
+output qualification.
 
 ## Version 1.3.2 conformance remediation
 
@@ -69,7 +50,7 @@ artifact mutation was rejected. See the
 [source evidence](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/1.3.2-conformance-remediation-2026-09-23).
 
 That 493-test source run, non-distribution universal build, and P06 identity are a
-historical 1.3.2 baseline. They must not be reported as the final 1.4.0 result.
+historical 1.3.2 baseline. They must not be reported as the 1.3.4 result.
 
 ## Hosted control replay
 
@@ -86,8 +67,8 @@ also passed for the same source commit.
 
 This hosted replay proved that the 1.3.2 qualification controls and checked-in
 identities executed under the frozen toolchain. It does not replace either the
-completed simulator candidate-selection evidence below or the pending 1.4.0
-corrective evidence above.
+completed simulator candidate-selection evidence below or the current 1.3.4
+source qualification above.
 
 ## Prepared-candidate control snapshot
 

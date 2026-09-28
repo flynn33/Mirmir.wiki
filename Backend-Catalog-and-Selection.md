@@ -55,16 +55,10 @@ Compatibility does not imply equivalent quality, precision, color behavior,
 timing, or determinism. Consult [Media Format Support](Media-Format-Support)
 before selecting a method.
 
-## Resource setting boundary
+## Scheduling boundary
 
-Efficient, Balanced, High, and Maximum change real scheduling and memory
-budgets for new deterministic CPU and Metal jobs. They do not alter Automatic
-selection and do not claim control over Apple-native framework scheduling.
-Running and queued jobs retain the requested level captured at submission;
-host safety limits resolve the fixed effective budget only when execution
-starts.
-
-The final 1.4.0 explicit/Automatic qualification-matrix result is
-`PENDING_FINAL_EVIDENCE_BACKEND_MATRIX`.
+Apple-native framework scheduling remains framework-managed. Mirmir does not
+claim that a user-facing label changes those processors' internal scheduling.
+The deterministic resource-allocation control is deferred in version 1.3.4.
 
 Source: [backend descriptors](https://github.com/flynn33/Mirmir/blob/main/Mirmir/Domain/BackendDescriptor.swift).

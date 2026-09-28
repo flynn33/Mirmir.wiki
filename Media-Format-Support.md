@@ -32,9 +32,11 @@ route.
 ## Whole-asset preservation
 
 Every enabled video track has a planned process, transcode, pass-through, or
-consent-bound drop action. Compatible audio and non-video samples pass through;
-incompatible audio can transcode to AAC. Alternate audio, subtitles, captions,
-chapters, timecode, timed metadata, and auxiliary tracks remain represented.
+consent-bound drop action. When audio preservation is enabled, every source
+audio track receives a non-drop action in both conventional and Deterministic
+v4 jobs. Compatible audio passes through; incompatible audio can transcode to
+AAC. Alternate audio, subtitles, captions, chapters, timecode, timed metadata,
+and auxiliary tracks remain represented.
 
 Compatible AAC may pass from an MP4 source into MOV output when the ISO and
 QuickTime sample-entry wrappers describe the same codec and independently
@@ -45,6 +47,10 @@ Verification checks track type/order, enabled state, language, role and
 associations, edit lists, timing, format transitions, asset metadata, creation
 date, compatible selection groups, and required HDR metadata after reopening
 the output.
+
+Conventional audio tracks are drained serially from their shared asset reader.
+Output verification checks audio count, language, enabled/default state, and
+alternate-group membership rather than merely confirming that audio exists.
 
 ## Apple-route limits
 

@@ -38,8 +38,8 @@ decision.
 
 The previous `images/upscale-split-light.png` capture showed the obsolete
 “Building After View” placeholder and is intentionally not embedded as current
-1.4.0 evidence. Current UI smoke/capture receipt:
-`PENDING_FINAL_EVIDENCE_COMPARISON_UI`.
+1.3.4 evidence. Upscale now owns only the sampled processing preview, while
+Compare owns synchronized completed-video review.
 
 The unembedded `images/about-dark.png` and `images/about-light.png` also retain
 an older version label. They are archival visual references, not current

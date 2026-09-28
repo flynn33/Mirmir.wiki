@@ -11,8 +11,6 @@ flowchart LR
   B --> C["Pure v4 planner"]
   R["Verified P06 RuntimeManifest"] --> C
   C --> P["Hashed ASHExecutionPlan"]
-  B --> Q["Requested + effective resource budget"]
-  Q --> X
   P --> J["Durable job reducer"]
   J --> X{"Declared executor"}
   K["Shared fixed-point kernel IR"] --> X
@@ -44,11 +42,9 @@ flowchart LR
    lifecycle, failure, and actual resource measurements without storing media,
    user paths, credentials, or localized error prose.
 
-The requested resource level is captured with a new deterministic job. Current
-host limits resolve one fixed execution budget when the run starts. That budget
-changes CPU/Metal/decoder/pool/memory scheduling, never the canonical ASH plan,
-media semantics, output order, or fallback policy. Apple-native routes retain
-their framework-controlled scheduling.
+Apple-native routes retain their framework-controlled scheduling. The
+deterministic resource-allocation control is deferred in version 1.3.4 and is
+not part of the active product contract.
 
 ## Determinism boundary
 
@@ -64,7 +60,7 @@ writes non-semantic data; semantic media equality remains mandatory.
 ## Current qualification boundary
 
 The engine implementation originally landed in version 1.3.0; the current
-repository identity is version 1.4.0 build 6. M7 is complete under its headless
+repository identity is version 1.3.4 build 8. M7 is complete under its headless
 XCTest frame-simulator scope: the five-candidate run for source commit
 `ce780af87107d90142d860f328dca4a72fea3047` selected `candidate_v4`, with a
 quality index of 122.792052, a paired 95% lower bound of 122.312761, and
@@ -83,10 +79,10 @@ normalization, decoded cadence, legal video-range excursions, destination-bound
 temporary artifacts, and durable original-source identity. These corrections
 do not replace or reinterpret the sealed M7 candidate selection.
 
-Version 1.4.0 adds live production-frame sampling, synchronized completed
-playback, persistent/exportable diagnostics, real deterministic resource
-budgets, bounded final-output reopening, and native VideoToolbox buffer
-contracts. Their separate post-M7 qualification remains **In progress**;
-current receipt: `PENDING_FINAL_EVIDENCE_RECEIPT`.
+Version 1.3.4 separates the live Upscale preview from the independent Compare
+player, preserves multiple audio tracks, corrects legal NTSC cadence handling,
+adds stable timing-site diagnostics, and permits authenticated recovery from a
+failed job's last verified nonterminal checkpoint. The original 1:43 Ferris
+job has not completed, so DV4-001 remains open.
 
 Source: [v4 roadmap](https://github.com/flynn33/Mirmir/blob/main/DETERMINISTIC_ENGINE_V4_ROADMAP.md).

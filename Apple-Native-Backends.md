@@ -36,9 +36,8 @@ Every explicit Apple route remains under its own identity. A preparation,
 pixel-buffer, API, writer, or verification failure stops that job; Mirmir does
 not silently rerun it through a deterministic or different Apple backend.
 
-The Settings resource slider does not claim control over these Apple-native
-processors; their internal scheduling remains framework-managed. The final
-1.4.0 backend-matrix result is `PENDING_FINAL_EVIDENCE_BACKEND_MATRIX`.
+Their internal scheduling remains framework-managed. Version 1.3.4 does not
+include the deferred deterministic resource-allocation control.
 
 See [Backend Catalog and Selection](Backend-Catalog-and-Selection) and
 [Media Format Support](Media-Format-Support).

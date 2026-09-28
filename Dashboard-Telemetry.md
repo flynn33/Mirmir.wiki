@@ -6,8 +6,8 @@ hardware utilization as a measured fact.
 
 ![Dashboard](images/dashboard-light.png)
 
-_Historical dashboard capture. It does not show the 1.4.0 Settings or
-Diagnostics surfaces._
+_Historical dashboard capture. It does not show the current Settings,
+Diagnostics, Upscale, or Compare surfaces._
 
 ## Cards
 

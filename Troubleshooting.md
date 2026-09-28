@@ -42,24 +42,14 @@ the narrow transient reopen boundary with fresh AVFoundation assets. A
 persistent unreadable or semantically invalid output remains failed and is not
 published.
 
-## Resource level does not increase utilization
-
-- Confirm the job is deterministic CPU or Metal; Apple-native scheduling is
-  framework-controlled.
-- Start a new job after changing Settings. Running and already queued jobs keep
-  their captured level.
-- Export Diagnostics and inspect requested/effective level, clamp reasons,
-  CPU lane high water, Metal in-flight high water, decoder queue depth, pool
-  prewarming, and transient memory.
-- Thermal pressure, memory pressure, processor count, estimated frame memory,
-  and Metal capacity can legitimately clamp the effective budget.
-
 ## Pause or resume is refused
 
 Resume checks source identity, request, plan, runtime, segment progress,
 temporal history, alpha state, and track checkpoints. A changed input or stale
-runtime is intentionally incompatible. Preserve the diagnostic and restart as
-a new job if the underlying media or configuration changed.
+runtime is intentionally incompatible. A failed job additionally requires an
+authenticated nonterminal checkpoint with incomplete video progress. Preserve
+the diagnostic and restart as a new job if the underlying media or
+configuration changed.
 
 ## Recovery reports quarantined work
 
@@ -77,11 +67,11 @@ requested destination.
 
 ## Visual comparison differs from validation
 
-During processing, the before/after viewer updates with rate-limited matched
-production-frame samples rather than continuous playback. After completion it
-uses synchronized source/output players. Both are review surfaces: the output
-verifier independently reopens the movie and checks planned tracks, timing,
-geometry, metadata, and media semantics.
+During processing, Upscale shows one rate-limited sampled preview rather than
+continuous playback or final before/after review. Compare separately opens two
+selected movies in synchronized players. Both are review surfaces: the output
+verifier independently reopens a completed movie and checks planned tracks,
+timing, geometry, metadata, and media semantics.
 
 ## Diagnostics will not persist or export
 

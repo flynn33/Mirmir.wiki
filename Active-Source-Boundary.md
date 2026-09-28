@@ -5,17 +5,17 @@ the resources copied into that target, and the code reached by the shared
 `Mirmir` scheme. A tracked file is not product evidence unless the project
 includes it or a compiled source reaches it.
 
-## Version 1.4.0 boundary
+## Version 1.3.4 boundary
 
 The active project includes the v4 application bootstrap, deterministic CPU
 and Metal engine, P06 runtime loader and bundled assets, media/track planning,
 AVFoundation migration and assembly, durable queue and recovery workflow,
-semantic output verification, live/completed comparison, persistent diagnostic
-export, deterministic resource budgets, and supporting Apple-native adapters.
+semantic output verification, separate Upscale and Compare surfaces,
+persistent diagnostic export, and supporting Apple-native adapters.
 
 Important current settings are:
 
-- canonical `VERSION` 1.4.0 and `BUILD_NUMBER` 6, synchronized with the Xcode
+- canonical `VERSION` 1.3.4 and `BUILD_NUMBER` 8, synchronized with the Xcode
   marketing and current-project versions;
 - macOS deployment target 15.4;
 - application bundle identifier `com.mirmir.app`;
@@ -43,11 +43,11 @@ That result is bounded to the simulator contract and must not be expanded into
 a physical-device, notarization, shipping, distribution, or public-release
 claim.
 
-The 1.4.0 conformance source checkpoint is
-`PENDING_FINAL_EVIDENCE_SOURCE_COMMIT`. Its source and test corrections are
-newer than the sealed M7 evidence commit, but do not alter that evidence's
-candidate ranking or measured thresholds. The post-M7 functional state remains
-**In progress** until the final evidence receipt replaces its pending fields.
+The 1.3.4 source checkpoint is
+`d7108d2d5a4c0cf2bf52610e837409dbf6ce7f76`. Its source and test corrections
+are newer than the sealed M7 evidence commit, but do not alter that evidence's
+candidate ranking or measured thresholds. DV4-001 remains open until the
+original 1:43 output movie completes and is verified.
 
 ## Published source boundary
 
