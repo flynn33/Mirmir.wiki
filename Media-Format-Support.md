@@ -38,6 +38,15 @@ v4 jobs. Compatible audio passes through; incompatible audio can transcode to
 AAC. Alternate audio, subtitles, captions, chapters, timecode, timed metadata,
 and auxiliary tracks remain represented.
 
+When audio preservation is enabled, every source audio track receives a
+non-drop action in conventional and Deterministic v4 jobs. Conventional audio
+drain is serialized, and output validation checks count, language,
+enabled/default state, and alternate-group membership rather than merely
+checking that some audio exists.
+
+Attached-picture preservation is specific to the deterministic v4 whole-asset
+path. Conventional backends do not preserve attached pictures.
+
 Compatible AAC may pass from an MP4 source into MOV output when the ISO and
 QuickTime sample-entry wrappers describe the same codec and independently
 bound configuration. Wrapper normalization does not weaken checks for codec
@@ -56,19 +65,10 @@ alternate-group membership rather than merely confirming that audio exists.
 
 Apple-native backends generally retain progressive SDR 8-bit NV12 contracts.
 VideoToolbox enhancement needs macOS 26+; MetalFX additionally requires
-video-range NV12 and explicit BT.709. VideoToolbox Super Resolution source and
-destination buffers are created or staged through pools reconciled with the
-active configuration's native pixel-buffer attributes; ordinary reader/writer
-buffers are not assumed to satisfy that execution contract. See
-[Apple-Native Backends](Apple-Native-Backends).
+video-range NV12 and explicit BT.709. See [Apple-Native Backends](Apple-Native-Backends).
 
 ## Publication
 
 Existing destinations require explicit replacement. Mirmir writes registered
 sibling artifacts, assembles and verifies them, then performs an atomic link or
 replacement. A successful writer close alone is not completion.
-
-After writer completion, final-output admission uses fresh AVFoundation assets
-across a short bounded reopen sequence to tolerate a transient visibility
-delay. If required keys or the container remain unreadable, the job fails with
-a typed migration error and the destination is not published.
