@@ -57,17 +57,24 @@ decision.
 ## Production emission and verification
 
 The production cadence validator records the exact off-lattice failure before
-throwing error 16. Conventional and Deterministic v4 processing, atomic output
-publication, checkpoint publication/commit, and coordinator progress/finalize
-boundaries submit to the same store.
+throwing error 16, even when task-local processing context is absent. In that
+case, the timing site, exact rationals, sample index, source location, and nested
+error persist while unavailable job/workflow/queue fields remain absent.
+Conventional and Deterministic v4 processing, atomic output publication,
+checkpoint publication/commit, and coordinator progress/finalize boundaries
+submit to the same store. Finalize records use the durable job's actual
+checkpoint-head path on both success and failure.
 
 The diagnostic XCTest suite includes integration tests that invoke the
 production cadence validator and `AtomicOutputFile.publish()` under an isolated
 binding of the production recorder, then snapshot and export the existing
 store. They do not construct the asserted diagnostic events by hand.
+The suite also invokes the context-free production cadence path and the
+production finalize recorder, verifying the timing site and durable checkpoint
+path in the existing store and export.
 
-The current development tree completed the full macOS Debug scheme with 520
-tests: 517 passed, zero failed, and three expected opt-in capture tests skipped.
+The current development tree completed the full macOS Debug scheme with 522
+tests: 519 passed, zero failed, and three expected opt-in capture tests skipped.
 This does not replace extended large-media qualification.
 
 ## Screenshot status
