@@ -1,8 +1,9 @@
 # Settings and Diagnostics
 
-Version 1.3.4 exposes a persistent, exportable diagnostic journal. Diagnostic
-records are support evidence; they are not by themselves proof that a
-particular job completed correctly.
+Version 1.3.4 exposes the existing persistent, exportable diagnostic journal.
+The current development instrumentation is deliberately detailed and will be
+reviewed before shipping. Diagnostic records are support evidence; they are
+not by themselves proof that a particular job completed correctly.
 
 ## Resource utilization
 
@@ -13,18 +14,25 @@ utilization.
 
 ## Diagnostic journal
 
-Diagnostics records stable typed events for job start/progress/completion,
-queue submission, pause/resume/cancel, backend preparation and processing,
-final migration, verification, publication, and failure. Session and
-correlation identifiers connect related events. Records retain bounded typed
-operation, stage, code, progress, and failure facts without storing media.
+The single journal is `diagnostics-v1.jsonl`, owned by
+`Mirmir/Modules/Diagnostics`. It records stable typed events for processing,
+durable checkpoint commits, final migration, verification, publication, and
+failure. Session, job, workflow, queue-item, and correlation identifiers
+connect related events. It does not store media bytes.
+
+Development failure records include the requested and actual backend,
+fallback state, source/requested/effective geometry, pixel format, color/HDR,
+exact sample timing, `dv4_timing_*` site, durable checkpoint state, disk and
+volume facts, opened audio topology, nested `NSError` frames, raw local paths,
+and file/function/line. Cancellation, ENOSPC, geometry rejection, timing
+failure, and atomic-publication failure remain distinct codes.
 
 The production JSONL journal is bounded to:
 
-- 30 days;
-- 10,000 records;
-- 10 MiB total; and
-- 32 KiB per record.
+- 90 days;
+- 50,000 records;
+- 128 MiB total; and
+- 128 KiB per record.
 
 The Diagnostics health panel reports storage mode, retained bytes/records,
 pruning, rejected records, corrupt-tail recovery, and persistence failures.
@@ -35,14 +43,32 @@ fallback does not survive relaunch and is labeled honestly.
 ## Export
 
 Use **Export JSON** for machine-readable support and test analysis, or
-**Export Markdown** for a human-readable report. Both use the native save
-panel, deterministic ordering, the same privacy validator, and a 32 MiB output
-limit. An invalid or oversized export fails explicitly.
+**Export Markdown** for a human-readable report. Both use the same existing
+Diagnostics component, native save panel, deterministic ordering, privacy
+validator, and a 256 MiB output limit. An invalid or oversized export fails
+explicitly.
 
-The diagnostic contract denies user filesystem paths, filenames, localized
-error messages, credentials, media content, and semantically sensitive fields.
-It retains stable operation/stage/code identifiers, numeric facts, bounded
-typed error chains, and source-code locations needed to diagnose the product.
+The development contract intentionally retains local source, output, and
+checkpoint paths and ordinary forensic error strings. It rejects
+credential-shaped values, authorization fields, passwords, secrets, tokens,
+and security bookmarks. Shipping redaction remains a separate pre-release
+decision.
+
+## Production emission and verification
+
+The production cadence validator records the exact off-lattice failure before
+throwing error 16. Conventional and Deterministic v4 processing, atomic output
+publication, checkpoint publication/commit, and coordinator progress/finalize
+boundaries submit to the same store.
+
+The diagnostic XCTest suite includes an integration test that invokes the
+production cadence validator under an isolated binding of the production
+recorder, then snapshots and exports the existing store. It does not construct
+the asserted diagnostic event by hand.
+
+The current development tree completed the full macOS Debug scheme with 519
+tests: 516 passed, zero failed, and three expected opt-in capture tests skipped.
+This does not replace extended large-media qualification.
 
 ## Screenshot status
 

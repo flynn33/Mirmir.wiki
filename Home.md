@@ -25,6 +25,9 @@ Compare surfaces and is not current feature evidence._
 - Jobs are bookmark-backed and durable. Segment and temporal checkpoints
   support pause/resume, while launch recovery contains corrupt or foreign work.
 - Output is reopened and semantically verified before atomic publication.
+- One persistent development diagnostic journal captures processing,
+  checkpoint, timing, disk, audio-topology, and nested-error evidence and
+  exports the same records as JSON or Markdown.
 - Upscale shows a live sampled processing preview without presenting it as a
   completed before/after review.
 - Compare accepts any two readable movies, or the last completed job, for

@@ -8,6 +8,7 @@
 - [User Workflow and Interface](User-Workflow-and-Interface)
 - [Brand and Visual System](Brand-and-Visual-System)
 - [Dashboard Telemetry](Dashboard-Telemetry)
+- [Settings and Diagnostics](Settings-and-Diagnostics)
 - [FAQ](FAQ)
 - [Troubleshooting](Troubleshooting)
 
