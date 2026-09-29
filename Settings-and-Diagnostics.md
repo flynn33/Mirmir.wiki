@@ -61,13 +61,13 @@ throwing error 16. Conventional and Deterministic v4 processing, atomic output
 publication, checkpoint publication/commit, and coordinator progress/finalize
 boundaries submit to the same store.
 
-The diagnostic XCTest suite includes an integration test that invokes the
-production cadence validator under an isolated binding of the production
-recorder, then snapshots and exports the existing store. It does not construct
-the asserted diagnostic event by hand.
+The diagnostic XCTest suite includes integration tests that invoke the
+production cadence validator and `AtomicOutputFile.publish()` under an isolated
+binding of the production recorder, then snapshot and export the existing
+store. They do not construct the asserted diagnostic events by hand.
 
-The current development tree completed the full macOS Debug scheme with 519
-tests: 516 passed, zero failed, and three expected opt-in capture tests skipped.
+The current development tree completed the full macOS Debug scheme with 520
+tests: 517 passed, zero failed, and three expected opt-in capture tests skipped.
 This does not replace extended large-media qualification.
 
 ## Screenshot status
