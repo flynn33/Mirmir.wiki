@@ -13,10 +13,11 @@ it has been published.
 | Xcode `MARKETING_VERSION` | 1.4.1 |
 | Xcode `CURRENT_PROJECT_VERSION` | 10 |
 | Application bundle identifier | `com.mirmir.app` |
-| Current source checkpoint | `888085816b22bb2624e8b45a45d9a4f15adeba85` |
+| Current product-repository head | `bccf212974d1fab8149978b648674b7051d80de0` |
+| Clock-policy source repair checkpoint | `888085816b22bb2624e8b45a45d9a4f15adeba85` |
 | M7-qualified source commit | `ce780af87107d90142d860f328dca4a72fea3047` |
 | M7-selected simulator candidate | `candidate_v4` |
-| Prepared archive source checkpoint | `36b749d20b173eb324385cdae552a9698d5d74b9` |
+| Historical Developer ID archive source checkpoint | `36b749d20b173eb324385cdae552a9698d5d74b9` |
 
 `VERSION` is the marketing-version authority and `BUILD_NUMBER` is the build
 authority. `CFBundleShortVersionString` uses `MARKETING_VERSION`, while
@@ -71,14 +72,17 @@ shared exact-or-admitted-adjacent media-clock policy for terminal and
 nonterminal deterministic segment boundaries and reconstructs exact nominal
 frame starts from frame ordinal. The preserved Ferris job has 148,140 committed
 frames and a 36-frame remainder; it has not been resumed, finalized, or used as
-completion evidence. The installed app remains 1.3.4 build 8.
+completion evidence. Its checkpoint and 2,469 committed segment files have not
+advanced, and its zero-byte `recovery-v4/decision.lock` is intentionally
+retained. The installed app remains 1.3.4 build 8.
 
 A local universal archive at
-`/Users/jimdaley/Desktop/Mirmir-1.4.1-10-TestFlight.xcarchive` is signed with
-Apple Distribution for team `9AQ2C2838M` and passes strict signature
-verification. Its executable and dSYM UUIDs match for both `arm64` and
-`x86_64`. It has not been uploaded, notarized, or installed over
-`/Applications`, and does not establish shipping.
+`/Users/jimdaley/Library/Developer/Xcode/Archives/2026-09-30/Mirmir-1.4.1-10-TestFlight.xcarchive`
+is signed with Apple Distribution for team `9AQ2C2838M` and passes strict
+signature verification. Its executable and dSYM UUIDs match for both `arm64`
+and `x86_64`. It has not been uploaded, notarized, or installed over
+`/Volumes/DockCase/Apps/Mirmir.app`, and does not establish shipping. The
+previously documented Desktop path is not present.
 
 The owner retains responsibility for any future notarization, stapling,
 distribution, download verification, tagging, and publication record. Those

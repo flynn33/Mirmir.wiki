@@ -66,17 +66,20 @@ This result is intentionally limited to simulator candidate selection. M7 does
 not require physical hardware, notarization, shipping, or distribution, and it
 does not assert that version 1.4.1 has been publicly released. A local Apple
 Distribution archive exists for build 10, but it has not been uploaded,
-notarized, installed over `/Applications`, or shipped.
+notarized, installed over `/Volumes/DockCase/Apps/Mirmir.app`, or shipped. The
+installed DockCase app remains version 1.3.4 build 8.
 
 Version 1.4.1 reconstructs exact nominal frame starts and uses one shared
 exact-or-admitted-adjacent source-clock policy for nonterminal and terminal
 boundaries. The preserved Ferris job has 2,469 committed 60-frame segments,
 `nextInputSampleIndex` 148,140, and a 36-frame remainder from its 148,176-frame
 source. The installed 1.3.4 (8) app failed that remainder at timing site 054.
-The approximately 91 GB job remains untouched; source/fixture tests and a
-signed archive do not assert a completed large-media output. Deterministic
-resource allocation and automatic VideoToolbox geometry adaptation remain
-post-first-release targets.
+The approximately 91 GB job has not been resumed; its checkpoint and 2,469
+committed segment files have not advanced. A zero-byte
+`recovery-v4/decision.lock` first observed at 15:32:46 is intentionally retained
+and is not completion evidence. Source/fixture tests and a signed archive do not
+assert a completed large-media output. Deterministic resource allocation and
+automatic VideoToolbox geometry adaptation remain post-first-release targets.
 
 ## Live roadmap tracker
 

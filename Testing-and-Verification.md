@@ -6,16 +6,19 @@ satisfy another.
 
 ## Current-project verification
 
-The current target is version 1.4.1 build 10 at source commit
+The current target is version 1.4.1 build 10. The current product-repository head
+is documentation commit `bccf212974d1fab8149978b648674b7051d80de0`; the
+clock-policy source repair and accepted regression declarations are at
 `888085816b22bb2624e8b45a45d9a4f15adeba85`.
 
 | Gate | Result |
 | --- | --- |
 | Full serial macOS Debug scheme | 540 total: 537 passed, 0 failed, 3 expected opt-in skips |
 | Focused timing and conventional-media run | 23 passed, 0 failed, 0 skipped |
+| Published timing declarations plus the three initially failing cases | 10 passed, 0 failed, 0 skipped; source-level evidence only |
 | Exact media-clock policy | Ferris quarter-tick rational, frame-148175 start, exact terminal boundary, nonterminal lookahead, two-tick rejection, and missing-frame rejection passed |
 | Conventional and Deterministic multi-audio regressions | Passed in the full scheme |
-| Preserved Ferris job | Approximately 91 GB, 148,140 committed frames, and 36-frame terminal remainder; not resumed or modified |
+| Preserved Ferris job | Approximately 91 GB, 148,140 committed frames, and 36-frame terminal remainder; not resumed; checkpoint and 2,469 segment files did not advance; zero-byte recovery lock retained |
 | Reported Deterministic v4 error-16 timing defect | Source and production-path fixtures repaired; installed-product/full-job qualification remains open |
 | Complete Ferris 1:43 output publication | Not performed; further large-media qualification remains required |
 | Compare/Upscale product split regressions | Passed in the full scheme |
@@ -100,12 +103,13 @@ the later simulator run below supplies the final M7 candidate metrics.
 ## Archive audit
 
 The local 1.4.1 build 10 archive at
-`/Users/jimdaley/Desktop/Mirmir-1.4.1-10-TestFlight.xcarchive` packages
-`com.mirmir.app` with `arm64` and `x86_64` slices. It is signed by Apple
-Distribution for team `9AQ2C2838M`, retains the sandbox, app-scoped bookmark,
-and user-selected read/write entitlements, and passes strict signature
-verification. It has not been uploaded, notarized, installed over
-`/Applications`, or asserted as shipped.
+`/Users/jimdaley/Library/Developer/Xcode/Archives/2026-09-30/Mirmir-1.4.1-10-TestFlight.xcarchive`
+packages `com.mirmir.app` with `arm64` and `x86_64` slices. It is signed by
+Apple Distribution for team `9AQ2C2838M`, retains the sandbox, app-scoped
+bookmark, and user-selected read/write entitlements, and passes strict
+signature verification. It has not been uploaded, notarized, installed over
+`/Volumes/DockCase/Apps/Mirmir.app`, or asserted as shipped. The previously
+documented Desktop path is not present.
 
 The 1.3.0 build 3 archive is universal arm64/x86_64, Developer ID signed,
 Hardened Runtime enabled, sandboxed, and bound specifically to source commit
