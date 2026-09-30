@@ -24,6 +24,19 @@ job state, and output verification as one explicit workflow.
 9. **Verify and publish.** Completion appears only after deterministic
    assembly, reopen, semantic validation, and atomic publication.
 
+## Job and cache cleanup
+
+An inactive queue row exposes a confirmed Delete action. Finished and
+unfinished inactive jobs can also be deleted in bulk from Settings, and Clear
+Cache removes all inactive jobs plus recognized queue-owned working artifacts.
+Active probing, planning, processing, pausing, verification, commit, and
+recovery states reject deletion until paused or cancelled.
+
+The cache location can change only when its queue is empty; existing jobs are
+never migrated silently. Completed output movies live at their selected
+destinations, outside the cache deletion namespace. See
+[Cache Management](Cache-Management).
+
 ## Relaunch behavior
 
 Launch recovery reconciles jobs and registered/legacy partial artifacts.

@@ -6,17 +6,20 @@ satisfy another.
 
 ## Current-project verification
 
-The current target is version 1.3.4 build 8 at source commit
-`22da7e88dcaf58006e0562b6733c381fb0513641`.
+The current target is version 1.4.0 build 9 at source commit
+`a47424ea2851926894550d44383e8c53d305d67b`.
 
 | Gate | Result |
 | --- | --- |
-| Full macOS Debug scheme | 510 total: 507 passed, 0 failed, 3 expected opt-in skips |
+| Full serial macOS Debug scheme | 532 total: 529 passed, 0 failed, 3 expected opt-in skips |
+| Focused cache/queue suites | 51 passed, 0 failed, 0 skipped |
+| Cache controls | Location selection/bookmark persistence, unavailable-root recovery, individual and bulk deletion, clear-cache ownership, and active-job rejection passed |
 | Conventional and Deterministic multi-audio regressions | Passed in the full scheme |
 | Ferris long-source production run | Frame 8,760 reached without error 16; ENOSPC stopped the run |
 | Reported Deterministic v4 error-16 timing defect | Resolved; corrected path reached frame 8,760 |
 | Complete Ferris 1:43 output publication | Further large-media qualification; not a first-release blocker |
 | Compare/Upscale product split regressions | Passed in the full scheme |
+| Local build-9 archive | Universal `arm64`/`x86_64`, Apple Distribution signed, strict signature verification passed; not uploaded or notarized |
 
 The only observed terminal failure in the Ferris production rerun was ENOSPC.
 The frame-8,760 checkpoint resolves the reported error-16 timing defect but
@@ -52,7 +55,7 @@ artifact mutation was rejected. See the
 [source evidence](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/1.3.2-conformance-remediation-2026-09-23).
 
 That 493-test source run, non-distribution universal build, and P06 identity are a
-historical 1.3.2 baseline. They must not be reported as the 1.3.4 result.
+historical 1.3.2 baseline. They must not be reported as the current 1.4.0 result.
 
 ## Hosted control replay
 
@@ -69,7 +72,7 @@ also passed for the same source commit.
 
 This hosted replay proved that the 1.3.2 qualification controls and checked-in
 identities executed under the frozen toolchain. It does not replace either the
-completed simulator candidate-selection evidence below or the current 1.3.4
+completed simulator candidate-selection evidence below or the current 1.4.0
 source qualification above.
 
 ## Prepared-candidate control snapshot
@@ -93,6 +96,14 @@ scans also passed. These historical results verify code and evidence machinery;
 the later simulator run below supplies the final M7 candidate metrics.
 
 ## Archive audit
+
+The local 1.4.0 build 9 archive at
+`/Users/jimdaley/Desktop/Mirmir-1.4.0-9-TestFlight.xcarchive` packages
+`com.mirmir.app` with `arm64` and `x86_64` slices. It is signed by Apple
+Distribution for team `9AQ2C2838M`, retains the sandbox, app-scoped bookmark,
+and user-selected read/write entitlements, and passes strict signature
+verification. It has not been uploaded, notarized, installed over
+`/Applications`, or asserted as shipped.
 
 The 1.3.0 build 3 archive is universal arm64/x86_64, Developer ID signed,
 Hardened Runtime enabled, sandboxed, and bound specifically to source commit

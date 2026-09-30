@@ -29,9 +29,10 @@ processing do not establish rights to the underlying content.
 
 ## Release status
 
-Current repository version 1.3.4 build 8 and the historical signed 1.3.0 build
-3 archive do not by themselves constitute a public release. Notarization,
-stapling, and distribution are separate owner decisions. M7 is complete under
+Current repository version 1.4.0 build 9, its local Apple Distribution archive,
+and the historical signed 1.3.0 build 3 archive do not by themselves constitute
+a public release. The 1.4.0 archive has not been uploaded, notarized, or
+installed over `/Applications`. Distribution is a separate action. M7 is complete under
 its headless XCTest frame-simulator scope: source
 commit `ce780af87107d90142d860f328dca4a72fea3047` selected `candidate_v4` after
 passing the quality and processing-time gates. Physical hardware, notarization,

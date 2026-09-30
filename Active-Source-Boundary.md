@@ -5,17 +5,18 @@ the resources copied into that target, and the code reached by the shared
 `Mirmir` scheme. A tracked file is not product evidence unless the project
 includes it or a compiled source reaches it.
 
-## Version 1.3.4 boundary
+## Version 1.4.0 boundary
 
 The active project includes the v4 application bootstrap, deterministic CPU
 and Metal engine, P06 runtime loader and bundled assets, media/track planning,
 AVFoundation migration and assembly, durable queue and recovery workflow,
 semantic output verification, separate Upscale and Compare surfaces,
-persistent diagnostic export, and supporting Apple-native adapters.
+persistent diagnostic export, selectable durable-cache storage, inactive-job
+deletion, owned cache cleanup, and supporting Apple-native adapters.
 
 Important current settings are:
 
-- canonical `VERSION` 1.3.4 and `BUILD_NUMBER` 8, synchronized with the Xcode
+- canonical `VERSION` 1.4.0 and `BUILD_NUMBER` 9, synchronized with the Xcode
   marketing and current-project versions;
 - macOS deployment target 15.4;
 - application bundle identifier `com.mirmir.app`;
@@ -43,12 +44,13 @@ That result is bounded to the simulator contract and must not be expanded into
 a physical-device, notarization, shipping, distribution, or public-release
 claim.
 
-The 1.3.4 source checkpoint is
-`22da7e88dcaf58006e0562b6733c381fb0513641`. Its source and test corrections
-are newer than the sealed M7 evidence commit, but do not alter that evidence's
-candidate ranking or measured thresholds. The Ferris frame-8,760 checkpoint
-passed the timing path that previously failed, so the reported error-16 defect
-is resolved. Further large-media testing remains extended qualification.
+The current source checkpoint is recorded in
+[Versioning and Release Workflow](Versioning-and-Release-Workflow). Its source
+and test corrections are newer than the sealed M7 evidence commit, but do not
+alter that evidence's candidate ranking or measured thresholds. The Ferris
+frame-8,760 checkpoint passed the timing path that previously failed, so the
+reported error-16 defect is resolved. Further large-media testing remains
+extended qualification.
 
 ## Published source boundary
 

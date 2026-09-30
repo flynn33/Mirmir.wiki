@@ -9,6 +9,7 @@
 - [Brand and Visual System](Brand-and-Visual-System)
 - [Dashboard Telemetry](Dashboard-Telemetry)
 - [Settings and Diagnostics](Settings-and-Diagnostics)
+- [Cache Management](Cache-Management)
 - [FAQ](FAQ)
 - [Troubleshooting](Troubleshooting)
 

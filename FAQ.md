@@ -1,12 +1,13 @@
 # Frequently Asked Questions
 
-## Is version 1.3.4 publicly released?
+## Is version 1.4.0 publicly released?
 
 No release or publication is asserted here. The current source identity is
-1.3.4 build 8. A historical signed universal Developer ID archive for version
-1.3.0 build 3 and source commit `36b749d` is prepared and audited.
-Notarization, shipping, and distribution are outside the completed M7 scope and
-remain separate owner decisions.
+1.4.0 build 9. A local universal archive is signed with Apple Distribution and
+passes strict signature verification, but it has not been uploaded, notarized,
+or installed over `/Applications`. Shipping and distribution remain separate
+actions. A historical signed universal Developer ID archive also exists for
+version 1.3.0 build 3 and source commit `36b749d`.
 
 ## Have the 5% quality and 20% processing-time targets passed?
 
@@ -45,15 +46,15 @@ Metal Accelerated and then Deterministic — CPU Reference. Once a route is
 selected, a later preparation or processing failure stops the job instead of
 silently choosing another route.
 
-## Does version 1.3.4 include a deterministic resource slider?
+## Does version 1.4.0 include a deterministic resource slider?
 
-No. Deterministic resource allocation is not part of version 1.3.4 because it
+No. Deterministic resource allocation is not part of version 1.4.0 because it
 is a post-first-release target. Apple-native scheduling remains
 framework-controlled.
 
 ## Does first release adapt unsupported VideoToolbox geometry automatically?
 
-No. Version 1.3.4 reports the selected method as unavailable when the Mac
+No. Version 1.4.0 reports the selected method as unavailable when the Mac
 rejects the exact geometry. It does not silently substitute another backend.
 Automatic pre-scale and post-scale geometry adaptation is post-first-release
 work.
@@ -98,6 +99,15 @@ Yes. Requests, plan/runtime identities, bookmarks, attempts, history,
 checkpoints, and registered artifacts are persisted. Resume revalidates input
 and runtime compatibility; recovery quarantines or reports foreign/corrupt
 work rather than adopting it.
+
+## Can I move or clear the workflow cache?
+
+Yes. Settings selects one bookmark-backed cache root and can return to internal
+storage. The queue must be empty before changing locations; existing jobs are
+never migrated silently. Inactive jobs may be deleted individually or in
+finished/unfinished groups, while active jobs reject deletion. Clear Cache
+removes only inactive durable jobs and Mirmir-owned working artifacts, never a
+completed destination movie. See [Cache Management](Cache-Management).
 
 ## Does Mirmir upload telemetry or media?
 

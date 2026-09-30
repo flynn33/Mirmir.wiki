@@ -1,14 +1,34 @@
 # Settings and Diagnostics
 
-Version 1.3.4 exposes the existing persistent, exportable diagnostic journal.
+Version 1.4.0 exposes cache management and the existing persistent, exportable
+diagnostic journal.
 The current development instrumentation is deliberately detailed and will be
 reviewed before shipping. Diagnostic records are support evidence; they are
 not by themselves proof that a particular job completed correctly.
 
+## Workflow cache
+
+Settings shows the current workflow-cache path, availability, and finished and
+unfinished job counts. **Choose Location…** stores a security-scoped bookmark
+for a local folder, mounted drive, or mounted share. **Use Internal Storage**
+returns to Application Support.
+
+Mirmir uses one cache root at a time and does not migrate jobs silently. If any
+jobs exist, the UI states **Delete the jobs in this cache before changing its
+location.** If the custom location is unavailable, the UI preserves the path
+and offers both recovery choices without deleting data on that root.
+
+Confirmed **Delete Finished Jobs…**, **Delete Unfinished Jobs…**, and **Clear
+Cache…** actions remove only inactive durable jobs and recognized queue-owned
+temporary files. Active processing, committing, verifying, and recovery states
+are rejected until paused or cancelled. Completed output movies are outside
+the cache ownership filters and are not deleted. See
+[Cache Management](Cache-Management) for the exact lifecycle and path rules.
+
 ## Resource utilization
 
 Deterministic resource allocation is a post-first-release target and is not
-part of version 1.3.4. Apple-native routes keep framework-controlled
+part of version 1.4.0. Apple-native routes keep framework-controlled
 scheduling, and an explicit backend is never silently replaced to change
 utilization.
 
@@ -73,14 +93,14 @@ The suite also invokes the context-free production cadence path and the
 production finalize recorder, verifying the timing site and durable checkpoint
 path in the existing store and export.
 
-The current development tree completed the full macOS Debug scheme with 522
-tests: 519 passed, zero failed, and three expected opt-in capture tests skipped.
+The build-9 development tree completed the full serial macOS Debug scheme with
+532 tests: 529 passed, zero failed, and three expected opt-in capture tests skipped.
 This does not replace extended large-media qualification.
 
 ## Screenshot status
 
 The repository's older `images/settings-light.png` and
-`images/diagnostics-light.png` files predate the 1.3.4 interface. They are not
+`images/diagnostics-light.png` files predate the 1.4.0 interface. They are not
 embedded here and must not be treated as current UI evidence.
 
 See [Troubleshooting](Troubleshooting),

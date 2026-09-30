@@ -6,6 +6,9 @@ processing is local and access is scoped to user-selected files.
 ## File access
 
 - Security-scoped bookmarks support durable access for queued and paused jobs.
+- The selected workflow-cache root uses an app-scoped security-scoped bookmark;
+  an unavailable custom root can be abandoned for internal storage without
+  migrating or deleting the unavailable data.
 - Internal source and cache bookmarks are stored as private implementation
   locations and do not request security scope implicitly.
 - Input and output identity is revalidated at execution and resume boundaries.
@@ -53,8 +56,9 @@ identity and contains a universal arm64/x86_64 app. Notarization and stapling
 have not been completed in the documented workflow, so Gatekeeper acceptance
 must not be inferred from the signature audit alone.
 
-No signed, notarized, shipped, or distributed 1.3.4 artifact is asserted by
-this wiki.
+The local 1.4.0 build 9 archive is Apple Distribution signed and passes strict
+signature verification. It is not notarized, uploaded, installed over
+`/Applications`, shipped, or distributed.
 
 ## Reporting security issues
 

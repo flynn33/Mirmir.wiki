@@ -36,10 +36,10 @@ Every explicit Apple route remains under its own identity. A preparation,
 pixel-buffer, API, writer, or verification failure stops that job; Mirmir does
 not silently rerun it through a deterministic or different Apple backend.
 
-Their internal scheduling remains framework-managed. Version 1.3.4 reports a
+Their internal scheduling remains framework-managed. Version 1.4.0 reports a
 method unavailable when the Mac rejects the exact requested geometry.
 Automatic pre-scale and post-scale geometry adaptation is post-first-release
-work, not a version 1.3.4 requirement.
+work, not a version 1.4.0 requirement.
 
 See [Backend Catalog and Selection](Backend-Catalog-and-Selection) and
 [Media Format Support](Media-Format-Support).

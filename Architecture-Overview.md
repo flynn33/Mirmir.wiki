@@ -44,7 +44,7 @@ flowchart LR
 
 Apple-native routes retain their framework-controlled scheduling.
 Deterministic resource allocation is a post-first-release target and is not
-part of the version 1.3.4 product contract.
+part of the version 1.4.0 product contract.
 
 ## Determinism boundary
 
@@ -60,7 +60,7 @@ writes non-semantic data; semantic media equality remains mandatory.
 ## Current qualification boundary
 
 The engine implementation originally landed in version 1.3.0; the current
-repository identity is version 1.3.4 build 8. M7 is complete under its headless
+repository identity is version 1.4.0 build 9. M7 is complete under its headless
 XCTest frame-simulator scope: the five-candidate run for source commit
 `ce780af87107d90142d860f328dca4a72fea3047` selected `candidate_v4`, with a
 quality index of 122.792052, a paired 95% lower bound of 122.312761, and
@@ -87,5 +87,10 @@ job reached frame 8,760 without error 16, passing the timing path that
 previously failed, and then stopped under ENOSPC. The reported error-16 timing
 defect is resolved. Further large-media testing is extended qualification
 rather than a first-release blocker.
+
+Version 1.4.0 adds one selectable bookmark-backed durable-cache root, return to
+internal storage, inactive individual and bulk job deletion, and owned cache
+cleanup. Cache moves require an empty queue, active lifecycles reject deletion,
+and completed destination movies are outside every deletion namespace.
 
 Source: [v4 roadmap](https://github.com/flynn33/Mirmir/blob/main/DETERMINISTIC_ENGINE_V4_ROADMAP.md).

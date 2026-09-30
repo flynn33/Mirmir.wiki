@@ -8,12 +8,12 @@ it has been published.
 
 | Field | Value |
 | --- | --- |
-| Canonical marketing version | 1.3.4 |
-| Canonical build number (`BUILD_NUMBER`) | 8 |
-| Xcode `MARKETING_VERSION` | 1.3.4 |
-| Xcode `CURRENT_PROJECT_VERSION` | 8 |
+| Canonical marketing version | 1.4.0 |
+| Canonical build number (`BUILD_NUMBER`) | 9 |
+| Xcode `MARKETING_VERSION` | 1.4.0 |
+| Xcode `CURRENT_PROJECT_VERSION` | 9 |
 | Application bundle identifier | `com.mirmir.app` |
-| Current source checkpoint | `22da7e88dcaf58006e0562b6733c381fb0513641` |
+| Current source checkpoint | `a47424ea2851926894550d44383e8c53d305d67b` |
 | M7-qualified source commit | `ce780af87107d90142d860f328dca4a72fea3047` |
 | M7-selected simulator candidate | `candidate_v4` |
 | Prepared archive source checkpoint | `36b749d20b173eb324385cdae552a9698d5d74b9` |
@@ -43,8 +43,8 @@ is idempotent. Fork pull requests receive no write authority.
 ```bash
 python3 script/update_version.py --check
 python3 script/test_update_version.py
-python3 script/update_version.py --set-version 1.3.4
-python3 script/update_version.py --set-build 8
+python3 script/update_version.py --set-version 1.4.0
+python3 script/update_version.py --set-build 9
 ```
 
 `--check` validates both version authorities without changing files.
@@ -59,20 +59,26 @@ A universal arm64/x86_64 Developer ID archive for version 1.3.0 build 3 and
 source checkpoint `36b749d20b173eb324385cdae552a9698d5d74b9` has been built
 and audited. Its bundle version, source/build receipt, signatures, Hardened
 Runtime, entitlements, and packaged P06 assets passed the archive audit. The
-expected state is still pre-notarization. No 1.3.4 archive is asserted.
+expected state is still pre-notarization.
 
 Version 1.3.2 build 5 is a source and test conformance checkpoint. Its clean
 Debug scheme completed 493 tests with 490 passes, zero failures, and three
 expected opt-in skips; its non-distribution Release build contained both `arm64` and
 `x86_64` slices. These results do not create a signed release archive.
 
-Version 1.3.4 build 8 is the current corrective source/test target. Its macOS
-Debug scheme completed 510 tests: 507 passed, zero failed, and three expected
-opt-in capture tests skipped. The original 1:43 Deterministic v4 source reached
+Version 1.4.0 build 9 is the current feature source/test target. Its serial
+macOS Debug scheme completed 532 tests: 529 passed, zero failed, and three
+expected opt-in capture tests skipped. The original 1:43 Deterministic v4 source reached
 frame 8,760 without error 16, but the job stopped under ENOSPC before publishing
 a complete output movie. The reported error-16 timing defect is resolved.
 Further large-media testing is extended qualification and not a first-release
 blocker.
+
+A local universal archive at
+`/Users/jimdaley/Desktop/Mirmir-1.4.0-9-TestFlight.xcarchive` is signed with
+Apple Distribution for team `9AQ2C2838M` and passes strict signature
+verification. It has not been uploaded, notarized, or installed over
+`/Applications`, and does not establish shipping.
 
 The owner retains responsibility for any future notarization, stapling,
 distribution, download verification, tagging, and publication record. Those

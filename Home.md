@@ -1,10 +1,12 @@
 # Mirmir
 
 Mirmir is a native macOS video upscaler built for explicit, local processing.
-Version **1.3.4 (build 8)** includes the deterministic ASH P06 CPU and Metal
+Version **1.4.0 (build 9)** includes the deterministic ASH P06 CPU and Metal
 engine beside the supported Apple-native routes, multi-audio preservation,
 stable timing diagnostics, authenticated durable recovery, and an independent
-completed-video Compare player. It preserves the completed simulator-only M7
+completed-video Compare player. Settings can move the durable cache to selected
+storage and remove inactive jobs or owned cache artifacts without deleting
+completed destination movies. It preserves the completed simulator-only M7
 decision while keeping backend, media-preservation, and failure boundaries
 visible.
 
@@ -34,6 +36,9 @@ Compare surfaces and is not current feature evidence._
   synchronized dual playback with shared scrubbing and a draggable split.
 - A failed durable job may resume only from its last authenticated compatible
   nonterminal checkpoint; uncommitted next-boundary work is discarded.
+- The workflow cache has one explicit active root. Location changes require an
+  empty queue, active jobs reject deletion, and unavailable custom roots can
+  return to internal storage without silent migration.
 
 ## Qualification status
 
@@ -59,11 +64,12 @@ bindings, and a manifest sealing 1,372 artifacts.
 
 This result is intentionally limited to simulator candidate selection. M7 does
 not require physical hardware, notarization, shipping, or distribution, and it
-does not assert that version 1.3.4 has been publicly released. A previously
-prepared signed archive remains historical release-tooling evidence only.
+does not assert that version 1.4.0 has been publicly released. A local Apple
+Distribution archive exists for build 9, but it has not been uploaded,
+notarized, installed over `/Applications`, or shipped.
 
-The 1.3.4 macOS Debug scheme completed 510 tests: 507 passed, zero failed, and
-three expected opt-in capture tests skipped. A production Deterministic v4
+The 1.4.0 build-9 serial macOS Debug scheme completed 532 tests: 529 passed,
+zero failed, and three expected opt-in capture tests skipped. A production Deterministic v4
 Metal run of the original 1:43 Ferris source committed through frame 8,760
 without error 16, passing the timing path that previously failed, then stopped
 under ENOSPC. The reported error-16 timing defect is resolved. Further
@@ -84,6 +90,7 @@ post-M7 map; select it to open the authoritative roadmap.
 - [Getting Started](Getting-Started)
 - [User Workflow and Interface](User-Workflow-and-Interface)
 - [Settings and Diagnostics](Settings-and-Diagnostics)
+- [Cache Management](Cache-Management)
 - [Backend Catalog and Selection](Backend-Catalog-and-Selection)
 - [Media Format Support](Media-Format-Support)
 - [Testing and Verification](Testing-and-Verification)
