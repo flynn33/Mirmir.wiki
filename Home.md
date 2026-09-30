@@ -1,7 +1,7 @@
 # Mirmir
 
 Mirmir is a native macOS video upscaler built for explicit, local processing.
-Version **1.4.0 (build 9)** includes the deterministic ASH P06 CPU and Metal
+Version **1.4.1 (build 10)** includes the deterministic ASH P06 CPU and Metal
 engine beside the supported Apple-native routes, multi-audio preservation,
 stable timing diagnostics, authenticated durable recovery, and an independent
 completed-video Compare player. Settings can move the durable cache to selected
@@ -64,18 +64,19 @@ bindings, and a manifest sealing 1,372 artifacts.
 
 This result is intentionally limited to simulator candidate selection. M7 does
 not require physical hardware, notarization, shipping, or distribution, and it
-does not assert that version 1.4.0 has been publicly released. A local Apple
-Distribution archive exists for build 9, but it has not been uploaded,
+does not assert that version 1.4.1 has been publicly released. A local Apple
+Distribution archive exists for build 10, but it has not been uploaded,
 notarized, installed over `/Applications`, or shipped.
 
-The 1.4.0 build-9 serial macOS Debug scheme completed 532 tests: 529 passed,
-zero failed, and three expected opt-in capture tests skipped. A production Deterministic v4
-Metal run of the original 1:43 Ferris source committed through frame 8,760
-without error 16, passing the timing path that previously failed, then stopped
-under ENOSPC. The reported error-16 timing defect is resolved. Further
-large-media testing remains extended qualification rather than a first-release
-blocker. Deterministic resource allocation and automatic VideoToolbox geometry
-adaptation are post-first-release targets.
+Version 1.4.1 reconstructs exact nominal frame starts and uses one shared
+exact-or-admitted-adjacent source-clock policy for nonterminal and terminal
+boundaries. The preserved Ferris job has 2,469 committed 60-frame segments,
+`nextInputSampleIndex` 148,140, and a 36-frame remainder from its 148,176-frame
+source. The installed 1.3.4 (8) app failed that remainder at timing site 054.
+The approximately 91 GB job remains untouched; source/fixture tests and a
+signed archive do not assert a completed large-media output. Deterministic
+resource allocation and automatic VideoToolbox geometry adaptation remain
+post-first-release targets.
 
 ## Live roadmap tracker
 

@@ -60,7 +60,7 @@ writes non-semantic data; semantic media equality remains mandatory.
 ## Current qualification boundary
 
 The engine implementation originally landed in version 1.3.0; the current
-repository identity is version 1.4.0 build 9. M7 is complete under its headless
+repository identity is version 1.4.1 build 10. M7 is complete under its headless
 XCTest frame-simulator scope: the five-candidate run for source commit
 `ce780af87107d90142d860f328dca4a72fea3047` selected `candidate_v4`, with a
 quality index of 122.792052, a paired 95% lower bound of 122.312761, and
@@ -82,15 +82,18 @@ do not replace or reinterpret the sealed M7 candidate selection.
 Version 1.3.4 separates the live Upscale preview from the independent Compare
 player, preserves multiple audio tracks, corrects legal NTSC cadence handling,
 adds stable timing-site diagnostics, and permits authenticated recovery from a
-failed job's last verified nonterminal checkpoint. The original 1:43 Ferris
-job reached frame 8,760 without error 16, passing the timing path that
-previously failed, and then stopped under ENOSPC. The reported error-16 timing
-defect is resolved. Further large-media testing is extended qualification
-rather than a first-release blocker.
+failed job's last verified nonterminal checkpoint.
 
 Version 1.4.0 adds one selectable bookmark-backed durable-cache root, return to
 internal storage, inactive individual and bulk job deletion, and owned cache
 cleanup. Cache moves require an empty queue, active lifecycles reject deletion,
 and completed destination movies are outside every deletion namespace.
+
+Version 1.4.1 reconstructs exact nominal frame starts and centralizes exact or
+explicitly admitted adjacent-tick conversion for source, writer, and assembly
+clocks. Nonterminal and terminal segment boundaries use the same fail-closed
+policy. The preserved Ferris job remains incomplete with 148,140 committed
+frames and a 36-frame terminal remainder; the installed 1.3.4 build 8 app does
+not contain this correction.
 
 Source: [v4 roadmap](https://github.com/flynn33/Mirmir/blob/main/DETERMINISTIC_ENGINE_V4_ROADMAP.md).

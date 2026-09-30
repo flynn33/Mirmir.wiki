@@ -8,12 +8,12 @@ it has been published.
 
 | Field | Value |
 | --- | --- |
-| Canonical marketing version | 1.4.0 |
-| Canonical build number (`BUILD_NUMBER`) | 9 |
-| Xcode `MARKETING_VERSION` | 1.4.0 |
-| Xcode `CURRENT_PROJECT_VERSION` | 9 |
+| Canonical marketing version | 1.4.1 |
+| Canonical build number (`BUILD_NUMBER`) | 10 |
+| Xcode `MARKETING_VERSION` | 1.4.1 |
+| Xcode `CURRENT_PROJECT_VERSION` | 10 |
 | Application bundle identifier | `com.mirmir.app` |
-| Current source checkpoint | `a47424ea2851926894550d44383e8c53d305d67b` |
+| Current source checkpoint | `888085816b22bb2624e8b45a45d9a4f15adeba85` |
 | M7-qualified source commit | `ce780af87107d90142d860f328dca4a72fea3047` |
 | M7-selected simulator candidate | `candidate_v4` |
 | Prepared archive source checkpoint | `36b749d20b173eb324385cdae552a9698d5d74b9` |
@@ -43,8 +43,8 @@ is idempotent. Fork pull requests receive no write authority.
 ```bash
 python3 script/update_version.py --check
 python3 script/test_update_version.py
-python3 script/update_version.py --set-version 1.4.0
-python3 script/update_version.py --set-build 9
+python3 script/update_version.py --set-version 1.4.1
+python3 script/update_version.py --set-build 10
 ```
 
 `--check` validates both version authorities without changing files.
@@ -66,18 +66,18 @@ Debug scheme completed 493 tests with 490 passes, zero failures, and three
 expected opt-in skips; its non-distribution Release build contained both `arm64` and
 `x86_64` slices. These results do not create a signed release archive.
 
-Version 1.4.0 build 9 is the current feature source/test target. Its serial
-macOS Debug scheme completed 532 tests: 529 passed, zero failed, and three
-expected opt-in capture tests skipped. The original 1:43 Deterministic v4 source reached
-frame 8,760 without error 16, but the job stopped under ENOSPC before publishing
-a complete output movie. The reported error-16 timing defect is resolved.
-Further large-media testing is extended qualification and not a first-release
-blocker.
+Version 1.4.1 build 10 is the current corrective source/test target. It uses a
+shared exact-or-admitted-adjacent media-clock policy for terminal and
+nonterminal deterministic segment boundaries and reconstructs exact nominal
+frame starts from frame ordinal. The preserved Ferris job has 148,140 committed
+frames and a 36-frame remainder; it has not been resumed, finalized, or used as
+completion evidence. The installed app remains 1.3.4 build 8.
 
 A local universal archive at
-`/Users/jimdaley/Desktop/Mirmir-1.4.0-9-TestFlight.xcarchive` is signed with
+`/Users/jimdaley/Desktop/Mirmir-1.4.1-10-TestFlight.xcarchive` is signed with
 Apple Distribution for team `9AQ2C2838M` and passes strict signature
-verification. It has not been uploaded, notarized, or installed over
+verification. Its executable and dSYM UUIDs match for both `arm64` and
+`x86_64`. It has not been uploaded, notarized, or installed over
 `/Applications`, and does not establish shipping.
 
 The owner retains responsibility for any future notarization, stapling,

@@ -93,8 +93,9 @@ The suite also invokes the context-free production cadence path and the
 production finalize recorder, verifying the timing site and durable checkpoint
 path in the existing store and export.
 
-The build-9 development tree completed the full serial macOS Debug scheme with
-532 tests: 529 passed, zero failed, and three expected opt-in capture tests skipped.
+The build-10 development tree completed the fresh full serial macOS Debug scheme
+with 540 tests: 537 passed, zero failed, and three expected opt-in capture tests
+skipped.
 This does not replace extended large-media qualification.
 
 ## Screenshot status

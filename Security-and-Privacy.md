@@ -56,7 +56,7 @@ identity and contains a universal arm64/x86_64 app. Notarization and stapling
 have not been completed in the documented workflow, so Gatekeeper acceptance
 must not be inferred from the signature audit alone.
 
-The local 1.4.0 build 9 archive is Apple Distribution signed and passes strict
+The local 1.4.1 build 10 archive is Apple Distribution signed and passes strict
 signature verification. It is not notarized, uploaded, installed over
 `/Applications`, shipped, or distributed.
 

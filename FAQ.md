@@ -1,9 +1,9 @@
 # Frequently Asked Questions
 
-## Is version 1.4.0 publicly released?
+## Is version 1.4.1 publicly released?
 
 No release or publication is asserted here. The current source identity is
-1.4.0 build 9. A local universal archive is signed with Apple Distribution and
+1.4.1 build 10. A local universal archive is signed with Apple Distribution and
 passes strict signature verification, but it has not been uploaded, notarized,
 or installed over `/Applications`. Shipping and distribution remain separate
 actions. A historical signed universal Developer ID archive also exists for
@@ -59,13 +59,14 @@ rejects the exact geometry. It does not silently substitute another backend.
 Automatic pre-scale and post-scale geometry adaptation is post-first-release
 work.
 
-## Is the Deterministic v4 error-16 defect resolved?
+## Is the Deterministic v4 site-054 defect resolved?
 
-Yes. The planner now uses exact `1001/24000` cadence for 24000/1001 sources,
-the legal 90 kHz timestamp lattice is accepted without adjacent-tick slack,
-and a production run passed the timing path that previously failed through
-frame 8,760. That run then stopped under ENOSPC. Further testing on large media
-files remains extended qualification; the full Ferris movie did not complete.
+The 1.4.1 source repair reconstructs exact `1001/24000` frame starts and uses
+one shared exact-or-admitted-adjacent clock policy for both nonterminal and
+terminal boundaries. Named tests accept the Ferris quarter-tick case and reject
+missing frames and non-adjacent gaps. The installed 1.3.4 build 8 app is still
+old, and its preserved Ferris job remains incomplete with 148,140 committed
+frames and a 36-frame remainder. No full-media completion is claimed.
 
 ## Is the Upscale processing preview the completed split player?
 

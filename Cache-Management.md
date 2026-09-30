@@ -1,6 +1,6 @@
 # Cache Management
 
-Mirmir 1.4.0 build 9 provides one explicit durable workflow-cache root and
+Mirmir 1.4.1 build 10 provides one explicit durable workflow-cache root and
 confirmed controls for removing inactive job data. The cache stores queue
 records, private source snapshots, checkpoints, resumable state, and recognized
 working artifacts. It does not own completed output movies.

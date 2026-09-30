@@ -5,7 +5,7 @@ the resources copied into that target, and the code reached by the shared
 `Mirmir` scheme. A tracked file is not product evidence unless the project
 includes it or a compiled source reaches it.
 
-## Version 1.4.0 boundary
+## Version 1.4.1 boundary
 
 The active project includes the v4 application bootstrap, deterministic CPU
 and Metal engine, P06 runtime loader and bundled assets, media/track planning,
@@ -16,7 +16,7 @@ deletion, owned cache cleanup, and supporting Apple-native adapters.
 
 Important current settings are:
 
-- canonical `VERSION` 1.4.0 and `BUILD_NUMBER` 9, synchronized with the Xcode
+- canonical `VERSION` 1.4.1 and `BUILD_NUMBER` 10, synchronized with the Xcode
   marketing and current-project versions;
 - macOS deployment target 15.4;
 - application bundle identifier `com.mirmir.app`;
@@ -47,10 +47,10 @@ claim.
 The current source checkpoint is recorded in
 [Versioning and Release Workflow](Versioning-and-Release-Workflow). Its source
 and test corrections are newer than the sealed M7 evidence commit, but do not
-alter that evidence's candidate ranking or measured thresholds. The Ferris
-frame-8,760 checkpoint passed the timing path that previously failed, so the
-reported error-16 defect is resolved. Further large-media testing remains
-extended qualification.
+alter that evidence's candidate ranking or measured thresholds. Version 1.4.1
+adds shared exact/admitted source-clock conversion. The preserved Ferris job
+records 148,140 committed frames and a 36-frame terminal remainder; it remains
+untouched and is not completion evidence.
 
 ## Published source boundary
 
