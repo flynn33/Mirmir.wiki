@@ -5,7 +5,7 @@ the resources copied into that target, and the code reached by the shared
 `Mirmir` scheme. A tracked file is not product evidence unless the project
 includes it or a compiled source reaches it.
 
-## Version 1.4.1 boundary
+## Version 1.4.2 boundary
 
 The active project includes the v4 application bootstrap, deterministic CPU
 and Metal engine, P06 runtime loader and bundled assets, media/track planning,
@@ -16,15 +16,15 @@ deletion, owned cache cleanup, and supporting Apple-native adapters.
 
 Important current settings are:
 
-- canonical `VERSION` 1.4.1 and `BUILD_NUMBER` 10, synchronized with the Xcode
+- canonical `VERSION` 1.4.2 and `BUILD_NUMBER` 11, synchronized with the Xcode
   marketing and current-project versions;
 - macOS deployment target 15.4;
 - application bundle identifier `com.mirmir.app`;
 - App Sandbox and Hardened Runtime;
 - user-selected file read/write access;
-- Debug and Release configurations for the app, `MirmirTests`, and
-  `MirmirUITests`; the shared `Mirmir` scheme covers the app/unit target, while
-  the shared `MirmirCorrectiveUI` scheme is the explicit UI-test entry point.
+- Debug and Release configurations for the app and `MirmirTests`; the shared
+  `Mirmir` scheme covers the app and unit-test target. There is no separate UI
+  test target in the current project.
 
 ## Evidence order
 
@@ -51,12 +51,13 @@ alter that evidence's candidate ranking or measured thresholds. Version 1.4.1
 adds shared exact/admitted source-clock conversion. The preserved Ferris job
 records 148,140 committed frames and a 36-frame terminal remainder; it remains
 untouched and is not completion evidence.
+Version 1.4.2 repairs cache-confirmation actions without changing that engine
+or its qualified simulator selection.
 
 ## Published source boundary
 
 - [Xcode project](https://github.com/flynn33/Mirmir/blob/main/Mirmir.xcodeproj/project.pbxproj)
 - [Application source](https://github.com/flynn33/Mirmir/tree/main/Mirmir)
 - [Tests](https://github.com/flynn33/Mirmir/tree/main/MirmirTests)
-- [UI tests](https://github.com/flynn33/Mirmir/tree/main/MirmirUITests)
 - [Qualification contracts](https://github.com/flynn33/Mirmir/tree/main/docs/v4)
 - [Completed M7 evidence](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/m7-simulation-selection-2026-09-21)

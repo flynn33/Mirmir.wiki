@@ -1,12 +1,14 @@
 # Mirmir
 
 Mirmir is a native macOS video upscaler built for explicit, local processing.
-Version **1.4.1 (build 10)** includes the deterministic ASH P06 CPU and Metal
+Version **1.4.2 (build 11)** includes the deterministic ASH P06 CPU and Metal
 engine beside the supported Apple-native routes, multi-audio preservation,
 stable timing diagnostics, authenticated durable recovery, and an independent
 completed-video Compare player. Settings can move the durable cache to selected
 storage and remove inactive jobs or owned cache artifacts without deleting
-completed destination movies. It preserves the completed simulator-only M7
+completed destination movies. The 1.4.2 patch repairs the confirmation actions
+and queue readback that unlocks cache-location selection after cleanup. It
+preserves the completed simulator-only M7
 decision while keeping backend, media-preservation, and failure boundaries
 visible.
 
@@ -64,8 +66,8 @@ bindings, and a manifest sealing 1,372 artifacts.
 
 This result is intentionally limited to simulator candidate selection. M7 does
 not require physical hardware, notarization, shipping, or distribution, and it
-does not assert that version 1.4.1 has been publicly released. A local Apple
-Distribution archive exists for build 10, but it has not been uploaded,
+does not assert that version 1.4.2 has been publicly released. A historical
+local Apple Distribution archive exists for 1.4.1 build 10, but it has not been uploaded,
 notarized, installed over `/Volumes/DockCase/Apps/Mirmir.app`, or shipped. The
 installed DockCase app remains version 1.3.4 build 8.
 

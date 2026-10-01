@@ -1,10 +1,11 @@
 # Frequently Asked Questions
 
-## Is version 1.4.1 publicly released?
+## Is version 1.4.2 publicly released?
 
 No release or publication is asserted here. The current source identity is
-1.4.1 build 10. A local universal archive is signed with Apple Distribution and
-passes strict signature verification, but it has not been uploaded, notarized,
+1.4.2 build 11. A historical 1.4.1 build-10 local universal archive is signed
+with Apple Distribution and passes strict signature verification, but it has
+not been uploaded, notarized,
 or installed over `/Applications`. Shipping and distribution remain separate
 actions. A historical signed universal Developer ID archive also exists for
 version 1.3.0 build 3 and source commit `36b749d`.

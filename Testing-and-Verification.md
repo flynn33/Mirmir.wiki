@@ -6,14 +6,16 @@ satisfy another.
 
 ## Current-project verification
 
-The current target is version 1.4.1 build 10. The current product-repository head
-is documentation commit `bccf212974d1fab8149978b648674b7051d80de0`; the
+The current source target is version 1.4.2 build 11. The 1.4.1 documentation
+checkpoint was `bccf212974d1fab8149978b648674b7051d80de0`; the
 clock-policy source repair and accepted regression declarations are at
 `888085816b22bb2624e8b45a45d9a4f15adeba85`.
 
 | Gate | Result |
 | --- | --- |
-| Full serial macOS Debug scheme | 540 total: 537 passed, 0 failed, 3 expected opt-in skips |
+| Full 1.4.2 macOS Debug result bundle | 543 total: 540 passed, 0 failed, 3 expected opt-in skips |
+| 1.4.2 isolated cache fixture | Completed, paused, and contained jobs; finished, unfinished, row, and Clear Cache operations removed journal records and owned files; zero counts enabled the location gate |
+| Historical 1.4.1 full serial macOS Debug scheme | 540 total: 537 passed, 0 failed, 3 expected opt-in skips |
 | Focused timing and conventional-media run | 23 passed, 0 failed, 0 skipped |
 | Published timing declarations plus the three initially failing cases | 10 passed, 0 failed, 0 skipped; source-level evidence only |
 | Exact media-clock policy | Ferris quarter-tick rational, frame-148175 start, exact terminal boundary, nonterminal lookahead, two-tick rejection, and missing-frame rejection passed |
@@ -23,6 +25,11 @@ clock-policy source repair and accepted regression declarations are at
 | Complete Ferris 1:43 output publication | Not performed; further large-media qualification remains required |
 | Compare/Upscale product split regressions | Passed in the full scheme |
 | Local build-10 archive | Universal `arm64`/`x86_64`, Apple Distribution signed, strict signature verification passed; not uploaded or notarized |
+
+The installed `/Applications/Mirmir.app` remains 1.4.1 build 10. The 1.4.2
+fixture used an isolated store and did not clear the live cache or replace the
+installed application. The build-10 archive is historical and does not contain
+the cache-control patch.
 
 The preserved installed-app job failed at
 `dv4_timing_054_cm_time_not_exactly_representable` while processing the final
@@ -60,7 +67,7 @@ artifact mutation was rejected. See the
 [source evidence](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/1.3.2-conformance-remediation-2026-09-23).
 
 That 493-test source run, non-distribution universal build, and P06 identity are a
-historical 1.3.2 baseline. They must not be reported as the current 1.4.1 result.
+historical 1.3.2 baseline. They must not be reported as the current 1.4.2 result.
 
 ## Hosted control replay
 
@@ -77,7 +84,7 @@ also passed for the same source commit.
 
 This hosted replay proved that the 1.3.2 qualification controls and checked-in
 identities executed under the frozen toolchain. It does not replace either the
-completed simulator candidate-selection evidence below or the current 1.4.1
+completed simulator candidate-selection evidence below or the current 1.4.2
 source qualification above.
 
 ## Prepared-candidate control snapshot

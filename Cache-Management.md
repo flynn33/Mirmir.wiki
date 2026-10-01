@@ -1,7 +1,7 @@
 # Cache Management
 
-Mirmir 1.4.1 build 10 provides one explicit durable workflow-cache root and
-confirmed controls for removing inactive job data. The cache stores queue
+Mirmir 1.4.2 build 11 provides one explicit durable workflow-cache root and
+repairs confirmed controls for removing inactive job data. The cache stores queue
 records, private source snapshots, checkpoints, resumable state, and recognized
 working artifacts. It does not own completed output movies.
 
@@ -15,6 +15,7 @@ bookmark and creates or opens `Mirmir/WorkflowV4` beneath the selection.
 Settings always shows the current path. A custom cache can be changed only
 when it contains no jobs. The UI states **Delete the jobs in this cache before
 changing its location.** Mirmir does not migrate or abandon existing jobs.
+The sandbox cache remains on the Mac when the application bundle is reinstalled.
 
 If a saved custom location cannot be reopened, Settings reports the unavailable
 path and keeps **Choose Location…** and **Use Internal Storage** available.
@@ -27,6 +28,9 @@ Queue-row Delete is available for queued, paused, contained, completed, failed,
 safe-halt, and cancelled jobs. Settings provides confirmed **Delete Finished
 Jobs…**, **Delete Unfinished Jobs…**, and **Clear Cache…** actions with live
 counts.
+One workspace presenter handles the confirmations. After confirmation, Mirmir
+awaits cleanup and reads back the queue. **Choose Location…** enables when the
+last job is gone.
 
 Deletion is rejected for probing, planned, running, pausing, verifying,
 committing, and recovering jobs. Pause or cancel active work first. A bulk
@@ -53,4 +57,9 @@ unavailable-root recovery, individual deletion, both bulk selections, clear
 cache, output preservation, replay, and active-job rejection. A real physical
 volume eject was not automated; unavailability is injected at the bookmark
 resolution boundary so the recovery path is deterministic and does not disturb
-mounted user volumes.
+mounted user volumes. Three 1.4.2 isolated-store tests seeded completed,
+paused, and contained jobs and verified finished, unfinished, row, and Clear
+Cache cleanup, owned-file removal, destination preservation, zero counts, and
+the enabled location gate. The full Debug result bundle reports 543 tests:
+540 passed, zero failed, and three expected opt-in skips. The live cache was
+not cleared for this qualification.

@@ -29,7 +29,8 @@ processing do not establish rights to the underlying content.
 
 ## Release status
 
-Current repository version 1.4.1 build 10, its local Apple Distribution archive,
+Current repository version 1.4.2 build 11, the historical 1.4.1 build-10 Apple
+Distribution archive,
 and the historical signed 1.3.0 build 3 archive do not by themselves constitute
 a public release. The 1.4.1 archive has not been uploaded, notarized, or
 installed over `/Applications`. Distribution is a separate action. M7 is complete under

@@ -8,12 +8,12 @@ it has been published.
 
 | Field | Value |
 | --- | --- |
-| Canonical marketing version | 1.4.1 |
-| Canonical build number (`BUILD_NUMBER`) | 10 |
-| Xcode `MARKETING_VERSION` | 1.4.1 |
-| Xcode `CURRENT_PROJECT_VERSION` | 10 |
+| Canonical marketing version | 1.4.2 |
+| Canonical build number (`BUILD_NUMBER`) | 11 |
+| Xcode `MARKETING_VERSION` | 1.4.2 |
+| Xcode `CURRENT_PROJECT_VERSION` | 11 |
 | Application bundle identifier | `com.mirmir.app` |
-| Current product-repository head | `bccf212974d1fab8149978b648674b7051d80de0` |
+| Current product-repository head | `1d604e19de2ca18d35dae4d701fa4039ebb8b2b3` |
 | Clock-policy source repair checkpoint | `888085816b22bb2624e8b45a45d9a4f15adeba85` |
 | M7-qualified source commit | `ce780af87107d90142d860f328dca4a72fea3047` |
 | M7-selected simulator candidate | `candidate_v4` |
@@ -44,8 +44,8 @@ is idempotent. Fork pull requests receive no write authority.
 ```bash
 python3 script/update_version.py --check
 python3 script/test_update_version.py
-python3 script/update_version.py --set-version 1.4.1
-python3 script/update_version.py --set-build 10
+python3 script/update_version.py --set-version 1.4.2
+python3 script/update_version.py --set-build 11
 ```
 
 `--check` validates both version authorities without changing files.
@@ -67,14 +67,21 @@ Debug scheme completed 493 tests with 490 passes, zero failures, and three
 expected opt-in skips; its non-distribution Release build contained both `arm64` and
 `x86_64` slices. These results do not create a signed release archive.
 
-Version 1.4.1 build 10 is the current corrective source/test target. It uses a
+Version 1.4.2 build 11 is the current corrective source/test target. It repairs
+Settings and Queue cache confirmations and reads back durable queue state after
+cleanup. Three isolated-store tests verified completed, paused, and contained
+job deletion; the full Debug result bundle reports 543 tests, with 540 passed,
+zero failed, and three expected skips. The installed `/Applications/Mirmir.app`
+remains 1.4.1 build 10, and no 1.4.2 archive has been created.
+
+Version 1.4.1 build 10 uses a
 shared exact-or-admitted-adjacent media-clock policy for terminal and
 nonterminal deterministic segment boundaries and reconstructs exact nominal
 frame starts from frame ordinal. The preserved Ferris job has 148,140 committed
 frames and a 36-frame remainder; it has not been resumed, finalized, or used as
 completion evidence. Its checkpoint and 2,469 committed segment files have not
 advanced, and its zero-byte `recovery-v4/decision.lock` is intentionally
-retained. The installed app remains 1.3.4 build 8.
+retained. The DockCase app remains 1.3.4 build 8.
 
 A local universal archive at
 `/Users/jimdaley/Library/Developer/Xcode/Archives/2026-09-30/Mirmir-1.4.1-10-TestFlight.xcarchive`
