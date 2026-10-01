@@ -60,6 +60,11 @@ The local 1.4.1 build 10 archive is Apple Distribution signed and passes strict
 signature verification. It is not notarized, uploaded, installed over
 `/Applications`, shipped, or distributed.
 
+The local 1.4.2 build 11 TestFlight archive is also Apple Distribution signed.
+Its universal executable, bundle identity, entitlements, strict signature, and
+matching executable/dSYM UUIDs were verified. It has not been uploaded or
+installed over `/Applications`.
+
 ## Reporting security issues
 
 Report issues privately when disclosure could expose media, credentials,

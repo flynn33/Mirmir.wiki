@@ -14,22 +14,25 @@ clock-policy source repair and accepted regression declarations are at
 | Gate | Result |
 | --- | --- |
 | Full 1.4.2 macOS Debug result bundle | 543 total: 540 passed, 0 failed, 3 expected opt-in skips |
-| 1.4.2 isolated cache fixture | Completed, paused, and contained jobs; finished, unfinished, row, and Clear Cache operations removed journal records and owned files; zero counts enabled the location gate |
+| 1.4.2 isolated cache fixture | Completed, failed, cancelled, paused, and contained jobs; finished, unfinished, row, and Clear Cache operations removed journal records and owned files; zero counts enabled the location gate |
 | Historical 1.4.1 full serial macOS Debug scheme | 540 total: 537 passed, 0 failed, 3 expected opt-in skips |
 | Focused timing and conventional-media run | 23 passed, 0 failed, 0 skipped |
 | Published timing declarations plus the three initially failing cases | 10 passed, 0 failed, 0 skipped; source-level evidence only |
 | Exact media-clock policy | Ferris quarter-tick rational, frame-148175 start, exact terminal boundary, nonterminal lookahead, two-tick rejection, and missing-frame rejection passed |
 | Conventional and Deterministic multi-audio regressions | Passed in the full scheme |
-| Preserved Ferris job | Approximately 91 GB, 148,140 committed frames, and 36-frame terminal remainder; not resumed; checkpoint and 2,469 segment files did not advance; zero-byte recovery lock retained |
+| Historical Ferris job | Before the owner-authorized October 1 cache clear: approximately 91 GB, 148,140 committed frames, and 36-frame terminal remainder; not resumed or completed; cached checkpoint, segments, and recovery lock have since been removed |
 | Reported Deterministic v4 error-16 timing defect | Source and production-path fixtures repaired; installed-product/full-job qualification remains open |
 | Complete Ferris 1:43 output publication | Not performed; further large-media qualification remains required |
 | Compare/Upscale product split regressions | Passed in the full scheme |
 | Local build-10 archive | Universal `arm64`/`x86_64`, Apple Distribution signed, strict signature verification passed; not uploaded or notarized |
+| Local build-11 archive | Universal `arm64`/`x86_64`, Apple Distribution signed, strict signature verification and executable/dSYM UUID checks passed; not uploaded or installed |
 
-The installed `/Applications/Mirmir.app` remains 1.4.1 build 10. The 1.4.2
-fixture used an isolated store and did not clear the live cache or replace the
-installed application. The build-10 archive is historical and does not contain
-the cache-control patch.
+The installed `/Applications/Mirmir.app` remains 1.4.1 build 10. After the
+isolated fixture passed, an owner-authorized maintenance run removed 18
+finished and four unfinished live records and cleared owned cache data through
+the same view-model methods. The installed app reopened the same root with zero
+jobs and **Choose Location…** enabled. It was not replaced. The build-10
+archive remains historical; the build-11 archive contains the source repair.
 
 The preserved installed-app job failed at
 `dv4_timing_054_cm_time_not_exactly_representable` while processing the final

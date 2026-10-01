@@ -58,8 +58,11 @@ cache, output preservation, replay, and active-job rejection. A real physical
 volume eject was not automated; unavailability is injected at the bookmark
 resolution boundary so the recovery path is deterministic and does not disturb
 mounted user volumes. Three 1.4.2 isolated-store tests seeded completed,
-paused, and contained jobs and verified finished, unfinished, row, and Clear
+failed, cancelled, paused, and contained jobs and verified finished, unfinished,
+row, and Clear
 Cache cleanup, owned-file removal, destination preservation, zero counts, and
 the enabled location gate. The full Debug result bundle reports 543 tests:
-540 passed, zero failed, and three expected opt-in skips. The live cache was
-not cleared for this qualification.
+540 passed, zero failed, and three expected opt-in skips. After fixture proof,
+the owner authorized live cleanup through the same view-model methods. The
+installed 1.4.1 app reopened the same root with zero jobs and **Choose
+Location…** enabled; its binary was not replaced.

@@ -92,13 +92,15 @@ and completed destination movies are outside every deletion namespace.
 Version 1.4.1 reconstructs exact nominal frame starts and centralizes exact or
 explicitly admitted adjacent-tick conversion for source, writer, and assembly
 clocks. Nonterminal and terminal segment boundaries use the same fail-closed
-policy. The preserved Ferris job remains incomplete with 148,140 committed
-frames and a 36-frame terminal remainder; the installed 1.3.4 build 8 app does
-not contain this correction.
+policy. Before the October 1 cache clear, the incomplete Ferris job had 148,140
+committed frames and a 36-frame terminal remainder; its cached data was then
+removed with owner authorization. The installed 1.3.4 build 8 app does not
+contain this correction.
 
 Version 1.4.2 repairs the Settings and Queue cache confirmations and reads
 back durable queue state after cleanup. Isolated tests verified completed,
-paused, and contained job removal and the empty-queue location gate. The
-installed `/Applications` app remains 1.4.1 build 10.
+failed, cancelled, paused, and contained job removal and the empty-queue
+location gate. The installed `/Applications` app remains 1.4.1 build 10; its
+live cache was cleared with owner authorization and now has zero jobs.
 
 Source: [v4 roadmap](https://github.com/flynn33/Mirmir/blob/main/DETERMINISTIC_ENGINE_V4_ROADMAP.md).

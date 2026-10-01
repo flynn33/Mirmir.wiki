@@ -29,13 +29,13 @@ At 24000/1001 cadence on a 90 kHz clock:
 - exact nominal duration: `1001/24000`, or `3753.75/90000`;
 - reconstructed exact end and admitted asset end: `556215660/90000`.
 
-The preserved job's authenticated checkpoint ordinal 2,468 contains 2,469
+Before the owner-authorized October 1 cache clear, the job's authenticated
+checkpoint ordinal 2,468 contained 2,469
 committed 60-frame segments and video `nextInputSampleIndex` 148,140. The
 148,176-frame source leaves a 36-frame terminal remainder. The approximately
-91 GB job has not been resumed; its checkpoint and 2,469 committed segment files
-have not advanced. Its zero-byte `recovery-v4/decision.lock` is intentionally
-retained. The installed 1.3.4 build 8 app remains old, and no completed output is
-claimed.
+91 GB job was not resumed; its cached checkpoint, segments, and recovery lock
+were removed in that clear. The installed 1.3.4 build 8 app remains old, and no
+completed output is claimed.
 
 ## Forensic sites
 

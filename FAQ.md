@@ -3,7 +3,9 @@
 ## Is version 1.4.2 publicly released?
 
 No release or publication is asserted here. The current source identity is
-1.4.2 build 11. A historical 1.4.1 build-10 local universal archive is signed
+1.4.2 build 11. A local 1.4.2 build-11 universal Apple Distribution archive is
+signed and verified, but has not been uploaded or installed. A historical 1.4.1
+build-10 local universal archive is signed
 with Apple Distribution and passes strict signature verification, but it has
 not been uploaded, notarized,
 or installed over `/Applications`. Shipping and distribution remain separate
@@ -66,8 +68,9 @@ The 1.4.1 source repair reconstructs exact `1001/24000` frame starts and uses
 one shared exact-or-admitted-adjacent clock policy for both nonterminal and
 terminal boundaries. Named tests accept the Ferris quarter-tick case and reject
 missing frames and non-adjacent gaps. The installed 1.3.4 build 8 app is still
-old, and its preserved Ferris job remains incomplete with 148,140 committed
-frames and a 36-frame remainder. No full-media completion is claimed.
+old. The historical Ferris job had 148,140 committed frames and a 36-frame
+remainder; its cached data was removed in the owner-authorized October 1 clear.
+No full-media completion is claimed.
 
 ## Is the Upscale processing preview the completed split player?
 

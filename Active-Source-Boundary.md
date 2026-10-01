@@ -48,9 +48,9 @@ The current source checkpoint is recorded in
 [Versioning and Release Workflow](Versioning-and-Release-Workflow). Its source
 and test corrections are newer than the sealed M7 evidence commit, but do not
 alter that evidence's candidate ranking or measured thresholds. Version 1.4.1
-adds shared exact/admitted source-clock conversion. The preserved Ferris job
-records 148,140 committed frames and a 36-frame terminal remainder; it remains
-untouched and is not completion evidence.
+adds shared exact/admitted source-clock conversion. Historical Ferris evidence
+recorded 148,140 committed frames and a 36-frame terminal remainder before
+the owner-authorized October 1 cache clear. It is not completion evidence.
 Version 1.4.2 repairs cache-confirmation actions without changing that engine
 or its qualified simulator selection.
 
