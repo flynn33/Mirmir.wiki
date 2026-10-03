@@ -10,7 +10,8 @@ flowchart TD
   B --> C["Ordered track migration"]
   C --> D["Declared deterministic or Apple executor"]
   D --> E["Segment checkpoints"]
-  E --> F["Deterministic assembly"]
+  E --> T["Terminal source-sample completeness"]
+  T --> F["Deterministic assembly"]
   F --> G["Reopen + semantic verification"]
   G --> H["Atomic destination publication"]
   G -->|failure| I["Contain or discard owned work"]
@@ -41,7 +42,8 @@ pictures.
 AAC sample-entry wrappers from ISO and QuickTime containers are compared by
 their codec semantics and independently bound configuration rather than by the
 wrapper spelling alone. Unknown or incomplete compressed-audio descriptions
-still fail closed.
+still fail closed. An audible AAC selection group remains represented even when
+it has only one member; group preservation does not depend on member count.
 
 ## Timing and metadata
 
@@ -55,6 +57,13 @@ movie/edit timescale required to represent the planned mapping. Decoded cadence
 validation uses decoded presentation timestamps and canonical nominal frame
 durations rather than a coarsely rounded container end time.
 
+The shared clock policy returns every rational that is exactly representable
+on the declared clock without consulting a distinct admitted boundary. Only an
+incommensurate rational may use an independently admitted adjacent floor or
+ceiling tick. The durable coordinator separately inventories encoded primary
+video samples and requires the terminal decoded ordinal to account for the full
+inventory.
+
 ## Completion
 
 The assembler closes segments and reconstructs the planned media timeline.
@@ -62,4 +71,4 @@ The verifier then reopens the output and checks planned raster, timing, tracks,
 metadata, and content obligations. Only a successful verification permits the
 atomic destination update.
 
-Source: [media implementation](https://github.com/flynn33/Mirmir/tree/5addbee99674c08869ab010dec3d4c6988c40549/Mirmir/MediaIO).
+Source: [media implementation](https://github.com/flynn33/Mirmir/tree/main/Mirmir/MediaIO).

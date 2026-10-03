@@ -39,10 +39,15 @@ the operating system.
 
 Diagnostics stores a bounded local JSONL journal under Mirmir's Application
 Support container. Stable identifiers, numeric measurements, typed failure
-chains, and source-code locations may be recorded. User filesystem paths,
-filenames, localized error prose, media bytes, credentials, and other denied
-semantic fields are rejected before persistence and checked again before JSON
-or Markdown export.
+chains, source-code locations, privacy-permitted local filesystem paths, and
+ordinary forensic error prose may be recorded. Media bytes, security-bookmark
+data, secret-bearing keys, and credential-shaped values are rejected before
+persistence and checked again before export.
+
+The persistent journal retains at most 128 MiB under its production policy.
+The **JSON…** and **Markdown…** exports are each limited to 256 MiB. The
+current-process **App Logs…** export is limited to 64 MiB and is subject to the
+same credential-content validation.
 
 If a journal write fails, Diagnostics reports the persistence failure and uses
 a bounded in-memory fallback for the remainder of that app session. This keeps

@@ -42,6 +42,12 @@ the narrow transient reopen boundary with fresh AVFoundation assets. A
 persistent unreadable or semantically invalid output remains failed and is not
 published.
 
+A terminal source-completeness failure reports the decoded primary-video count
+and encoded source-sample count. That check is independent of clock projection:
+an exactly representable terminal rational is accepted exactly, while the
+coordinator still refuses finalization when the terminal decoded ordinal does
+not account for every encoded source sample.
+
 ## Pause or resume is refused
 
 Resume checks source identity, request, plan, runtime, segment progress,
@@ -78,9 +84,11 @@ timing, geometry, metadata, and media semantics.
 The health panel distinguishes persistent storage from the bounded in-memory
 session fallback and reports failed-operation counts. If persistence fails,
 events from that session can still be exported before quitting. JSON and
-Markdown exports pass privacy validation and a 32 MiB limit; an export that
-would violate either contract fails explicitly. Choose a writable destination
-in the native save panel and avoid editing the journal files directly.
+Markdown exports pass credential-content validation and a 256 MiB limit;
+**App Logs…** exports current-process unified logs under a 64 MiB limit. An
+export that would violate its contract fails explicitly. Choose a writable
+destination in the native save panel and avoid editing the journal files
+directly.
 
 ## Reporting a reproducible issue
 
@@ -90,6 +98,7 @@ failure occurred during probe, plan, prepare, process, checkpoint, assembly,
 verification, publication, or recovery. Never include private media without
 permission.
 
-Prefer the exported privacy-filtered JSON or Markdown log over screenshots or
-copied localized errors. It includes stable stages, codes, correlations, and
-resource counters without intentionally including media or user paths.
+Prefer the exported JSON, Markdown, or current-process App Logs report over
+screenshots. It includes stable stages, codes, correlations, resource counters,
+privacy-permitted local paths, and ordinary forensic error prose. The exporter
+rejects credential-shaped values, security bookmarks, and secret-bearing keys.

@@ -40,3 +40,6 @@ for eligible VideoToolbox routes remains a platform operation.
 
 For job-correlated failures, persistence health, actual resource high-water
 counters, and export, use [Settings and Diagnostics](Settings-and-Diagnostics).
+Its **JSON…** and **Markdown…** controls export the persistent diagnostic
+journal; **App Logs…** exports the unified-log entries still available for the
+current process.

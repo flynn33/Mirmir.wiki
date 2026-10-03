@@ -1,11 +1,13 @@
 # Frequently Asked Questions
 
-## Is version 1.4.2 publicly released?
+## Is version 1.4.3 publicly released?
 
-No release or publication is asserted here. The current source identity is
-1.4.2 build 11. A local 1.4.2 build-11 universal Apple Distribution archive is
-signed and verified, but has not been uploaded or installed. A historical 1.4.1
-build-10 local universal archive is signed
+No application release or binary distribution is asserted here. The current source identity is
+1.4.3 build 12 at published commit `379cfc2cab749f97ecbde725c409787e7e4fc4af`.
+The qualified source remains for the owner to build, sign, and distribute. A
+historical 1.4.2 build-11 universal Apple Distribution
+archive is signed and verified, but has not been uploaded or installed. A
+historical 1.4.1 build-10 local universal archive is signed
 with Apple Distribution and passes strict signature verification, but it has
 not been uploaded, notarized,
 or installed over `/Applications`. Shipping and distribution remain separate
@@ -62,15 +64,20 @@ rejects the exact geometry. It does not silently substitute another backend.
 Automatic pre-scale and post-scale geometry adaptation is post-first-release
 work.
 
-## Is the Deterministic v4 site-054 defect resolved?
+## Are the Deterministic v4 site-054 and site-057 defects resolved in source?
 
-The 1.4.1 source repair reconstructs exact `1001/24000` frame starts and uses
-one shared exact-or-admitted-adjacent clock policy for both nonterminal and
-terminal boundaries. Named tests accept the Ferris quarter-tick case and reject
-missing frames and non-adjacent gaps. The installed 1.3.4 build 8 app is still
-old. The historical Ferris job had 148,140 committed frames and a 36-frame
-remainder; its cached data was removed in the owner-authorized October 1 clear.
-No full-media completion is claimed.
+The shared 1.4.3 source policy returns every exactly representable rational
+directly. Only an incommensurate rational may use an independently admitted
+adjacent floor or ceiling tick. The Raven Forge fixture binds the site-057
+case: its exact 241-frame nominal end is `123392/12288`, while the container
+boundary is `123396/12288`; the exact end is accepted without treating the
+four-tick difference as adjacent. The durable coordinator separately compares
+the encoded primary-video sample inventory with the terminal decoded ordinal,
+so accepting the exact timestamp does not accept a missing final sample.
+
+The installed 1.4.2 build-11 app predates the 1.4.3 source repair. The
+historical Ferris job had 148,140 committed frames and a 36-frame remainder;
+its cached data was removed in the owner-authorized October 1 clear.
 
 ## Is the Upscale processing preview the completed split player?
 
@@ -80,10 +87,13 @@ completed job, for synchronized playback, scrubbing, replay, and split review.
 
 ## Can I export diagnostics?
 
-Yes. Diagnostics exposes recent privacy-filtered events and persistence health
-and exports JSON or Markdown through the native save panel. Paths, localized
-error prose, credentials, and media content are not part of the diagnostic
-contract. See [Settings and Diagnostics](Settings-and-Diagnostics).
+Yes. Diagnostics exposes recent events and persistence health. **JSON…** and
+**Markdown…** export the persistent journal through the native save panel with
+a 256 MiB limit; **App Logs…** exports current-process unified logs with a
+64 MiB limit. Development exports keep privacy-permitted local paths and
+ordinary forensic error prose while rejecting credential-shaped values,
+security bookmarks, and media bytes. See
+[Settings and Diagnostics](Settings-and-Diagnostics).
 
 ## What media does deterministic v4 handle?
 

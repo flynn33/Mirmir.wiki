@@ -8,13 +8,17 @@ it has been published.
 
 | Field | Value |
 | --- | --- |
-| Canonical marketing version | 1.4.2 |
-| Canonical build number (`BUILD_NUMBER`) | 11 |
-| Xcode `MARKETING_VERSION` | 1.4.2 |
-| Xcode `CURRENT_PROJECT_VERSION` | 11 |
+| Canonical marketing version | 1.4.3 |
+| Canonical build number (`BUILD_NUMBER`) | 12 |
+| Xcode `MARKETING_VERSION` | 1.4.3 |
+| Xcode `CURRENT_PROJECT_VERSION` | 12 |
 | Application bundle identifier | `com.mirmir.app` |
-| Current product-repository head | `1298fef03d4273d40c0d60df8146956c6ce1b740` |
+| Version 1.4.3 published source | `379cfc2cab749f97ecbde725c409787e7e4fc4af` |
+| Version 1.4.2 published source checkpoint | `1298fef03d4273d40c0d60df8146956c6ce1b740` |
 | Clock-policy source repair checkpoint | `888085816b22bb2624e8b45a45d9a4f15adeba85` |
+| P06 semantic runtime-manifest identity | `b58b8e53d083b0f15d9a3027c2f043f07f1657a029cbd6303484a25e4d1789c5` |
+| P06 production-source revision | `3f0ef7491ee543409a32d3f5d38c5d67180bebb871e1affd32943b4412faf720` |
+| P06 builder-source SHA-256 | `a7ff1bba43dd090b04a39d9098a69a11843a19cc58dc5e7ac7b48a1941d975de` |
 | M7-qualified source commit | `ce780af87107d90142d860f328dca4a72fea3047` |
 | M7-selected simulator candidate | `candidate_v4` |
 | Historical Developer ID archive source checkpoint | `36b749d20b173eb324385cdae552a9698d5d74b9` |
@@ -44,8 +48,8 @@ is idempotent. Fork pull requests receive no write authority.
 ```bash
 python3 script/update_version.py --check
 python3 script/test_update_version.py
-python3 script/update_version.py --set-version 1.4.2
-python3 script/update_version.py --set-build 11
+python3 script/update_version.py --set-version 1.4.3
+python3 script/update_version.py --set-build 12
 ```
 
 `--check` validates both version authorities without changing files.
@@ -53,6 +57,24 @@ python3 script/update_version.py --set-build 11
 `MARKETING_VERSION` setting. `--set-build N` requires a positive integer and
 updates `BUILD_NUMBER` plus every Xcode `CURRENT_PROJECT_VERSION` setting to
 that exact value.
+
+## Current source target
+
+Version 1.4.3 build 12 makes the shared clock policy return every exactly
+representable rational before consulting an admitted boundary. Only an
+incommensurate value may use an independently admitted adjacent floor or
+ceiling tick. The durable coordinator separately requires the terminal decoded
+ordinal to account for the encoded primary-video sample inventory. The same
+source target preserves singleton audible AAC track groups and exposes the
+existing diagnostic journal through **JSON…** and **Markdown…**, plus
+current-process unified logs through **App Logs…**.
+
+The published source passed the named site-057 regression, the full macOS
+Debug scheme (586 of 590 passed, zero failed, four explicit opt-in skips), 388
+of 388 repository Python contracts, universal Release analysis, and the
+short-source production workflow with 66 of 66 postvalidation checks. No
+version 1.4.3 application archive was created in this work. Building, signing,
+notarizing, and distributing the application remain owner actions.
 
 ## Historical archive boundary
 
@@ -67,20 +89,21 @@ Debug scheme completed 493 tests with 490 passes, zero failures, and three
 expected opt-in skips; its non-distribution Release build contained both `arm64` and
 `x86_64` slices. These results do not create a signed release archive.
 
-Version 1.4.2 build 11 is the current corrective source/test target. It repairs
-Settings and Queue cache confirmations and reads back durable queue state after
+Version 1.4.2 build 11 repaired Settings and Queue cache confirmations and read
+back durable queue state after
 cleanup. Three isolated-store tests verified completed, failed, cancelled,
 paused, and contained
 job deletion; the full Debug result bundle reports 543 tests, with 540 passed,
-zero failed, and three expected skips. The installed `/Applications/Mirmir.app`
-remains 1.4.1 build 10. A local universal Apple Distribution TestFlight archive
-is at `/Users/jimdaley/Library/Developer/Xcode/Archives/2026-10-01/Mirmir-1.4.2-11-TestFlight.xcarchive`.
+zero failed, and three expected skips. A local universal Apple Distribution
+TestFlight archive is at
+`/Users/jimdaley/Library/Developer/Xcode/Archives/2026-10-01/Mirmir-1.4.2-11-TestFlight.xcarchive`.
 Its identity, embedded Mac Team Store profile, timestamped Apple Distribution
 signature, architectures, and matching dSYM UUIDs passed audit; it has not
 been uploaded or installed. The owner-authorized live cache clear
 removed 18 finished and four unfinished records through the product's deletion
-methods. The unchanged installed app reopened with zero jobs and an enabled
-location chooser.
+methods. The then-installed 1.4.1 build-10 app reopened with zero jobs and an
+enabled location chooser. The current `/Applications/Mirmir.app` is 1.4.2
+build 11.
 
 Version 1.4.1 build 10 uses a
 shared exact-or-admitted-adjacent media-clock policy for terminal and
@@ -89,8 +112,7 @@ frame starts from frame ordinal. Before the October 1 cache clear, the Ferris
 job had 148,140 committed
 frames and a 36-frame remainder; it has not been resumed, finalized, or used as
 completion evidence. Its cached checkpoint, segments, and recovery lock were
-subsequently removed with owner authorization. The DockCase app remains 1.3.4
-build 8.
+subsequently removed with owner authorization.
 
 A local universal archive at
 `/Users/jimdaley/Library/Developer/Xcode/Archives/2026-09-30/Mirmir-1.4.1-10-TestFlight.xcarchive`

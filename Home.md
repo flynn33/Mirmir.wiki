@@ -1,14 +1,15 @@
 # Mirmir
 
 Mirmir is a native macOS video upscaler built for explicit, local processing.
-Version **1.4.2 (build 11)** includes the deterministic ASH P06 CPU and Metal
+Version **1.4.3 (build 12)** includes the deterministic ASH P06 CPU and Metal
 engine beside the supported Apple-native routes, multi-audio preservation,
 stable timing diagnostics, authenticated durable recovery, and an independent
 completed-video Compare player. Settings can move the durable cache to selected
 storage and remove inactive jobs or owned cache artifacts without deleting
-completed destination movies. The 1.4.2 patch repairs the confirmation actions
-and queue readback that unlocks cache-location selection after cleanup. It
-preserves the completed simulator-only M7
+completed destination movies. It includes the 1.4.2 confirmation and queue
+readback repairs, makes exact source-clock conversion independent of a distinct
+container boundary, and checks terminal decoded progress against an encoded
+source-sample inventory. It preserves the completed simulator-only M7
 decision while keeping backend, media-preservation, and failure boundaries
 visible.
 
@@ -31,7 +32,8 @@ Compare surfaces and is not current feature evidence._
 - Output is reopened and semantically verified before atomic publication.
 - One persistent development diagnostic journal captures processing,
   checkpoint, timing, disk, audio-topology, and nested-error evidence and
-  exports the same records as JSON or Markdown.
+  exports the same records through **JSON…** or **Markdown…**. **App Logs…**
+  exports current-process unified logs.
 - Upscale shows a live sampled processing preview without presenting it as a
   completed before/after review.
 - Compare accepts any two readable movies, or the last completed job, for
@@ -66,22 +68,37 @@ bindings, and a manifest sealing 1,372 artifacts.
 
 This result is intentionally limited to simulator candidate selection. M7 does
 not require physical hardware, notarization, shipping, or distribution, and it
-does not assert that version 1.4.2 has been publicly released. A local
+does not assert that version 1.4.3 has been publicly released. A historical
 universal Apple Distribution TestFlight archive exists for 1.4.2 build 11 at
 `/Users/jimdaley/Library/Developer/Xcode/Archives/2026-10-01/Mirmir-1.4.2-11-TestFlight.xcarchive`.
 It has not been uploaded, installed, or shipped. The historical 1.4.1 build-10
-archive remains separate. The
-installed DockCase app remains version 1.3.4 build 8.
+archive remains separate. The installed `/Applications/Mirmir.app` remains
+version 1.4.2 build 11.
 
-Version 1.4.1 reconstructs exact nominal frame starts and uses one shared
-exact-or-admitted-adjacent source-clock policy for nonterminal and terminal
-boundaries. Before the owner-authorized October 1 cache clear, the Ferris job
+Version 1.4.3 makes that shared source-clock policy exact-first: every exactly
+representable rational is returned exactly, while only an incommensurate value
+may use an independently admitted adjacent floor or ceiling tick. A checked-in
+241-frame source regression covers the site-057 case where exact nominal end
+`123392/12288` differs from container end `123396/12288`. The durable
+coordinator independently checks encoded primary-video sample count against the
+terminal decoded ordinal, so the clock rule cannot conceal a missing sample.
+
+The build-ready 1.4.3 (12) source is published at
+[`379cfc2cab749f97ecbde725c409787e7e4fc4af`](https://github.com/flynn33/Mirmir/commit/379cfc2cab749f97ecbde725c409787e7e4fc4af).
+Its recorded source qualification includes 586 of 590 Debug tests passing with
+zero failures and four explicit opt-in skips, 388 of 388 Python contracts,
+universal Release analysis, and a 66-of-66 short-source production
+postvalidation with 241 video frames and 470 audio packets preserved. No
+version 1.4.3 application archive was created; application building, signing,
+and distribution remain owner actions.
+
+Before the owner-authorized October 1 cache clear, the historical Ferris job
 had 2,469 committed 60-frame segments,
 `nextInputSampleIndex` 148,140, and a 36-frame remainder from its 148,176-frame
-source. The installed 1.3.4 (8) app failed that remainder at timing site 054.
+source. The then-installed 1.3.4 (8) app failed that remainder at timing site 054.
 The approximately 91 GB job was not resumed; its cached checkpoint, segments,
 and recovery lock were subsequently removed during the authorized live clear.
-Source/fixture tests and a signed archive do not
+Historical source/fixture tests and signed archives do not
 assert a completed large-media output. Deterministic resource allocation and
 automatic VideoToolbox geometry adaptation remain post-first-release targets.
 

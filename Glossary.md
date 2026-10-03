@@ -65,7 +65,7 @@ semantic-verification evidence.
 ### P05
 
 The frozen prior deterministic engine used as the quality and performance
-baseline. It is not the current 1.4.2 product route.
+baseline. It is not the current 1.4.3 product route.
 
 ### P06
 
@@ -86,8 +86,17 @@ safety conditions. It changes scheduling resources, not output semantics.
 
 ### Diagnostic journal
 
-The bounded local privacy-filtered JSONL record of stable lifecycle, failure,
-and resource events. It can be exported as JSON or Markdown.
+The bounded local JSONL record of stable lifecycle, failure, and resource
+events. Its Diagnostics controls export **JSON…**, **Markdown…**, or current
+process **App Logs…**. Privacy-permitted local paths and error prose are kept
+for development forensics; credential-shaped values and secret-bearing keys
+are rejected.
+
+### Terminal source completeness
+
+The durable coordinator's independent check that the terminal decoded ordinal
+accounts for the full encoded primary-video sample inventory. It is separate
+from exact rational clock conversion.
 
 ### Spatial fallback
 

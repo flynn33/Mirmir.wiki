@@ -1,6 +1,6 @@
 # Cache Management
 
-Mirmir 1.4.2 build 11 provides one explicit durable workflow-cache root and
+Mirmir 1.4.3 build 12 provides one explicit durable workflow-cache root and
 repairs confirmed controls for removing inactive job data. The cache stores queue
 records, private source snapshots, checkpoints, resumable state, and recognized
 working artifacts. It does not own completed output movies.
@@ -57,12 +57,13 @@ unavailable-root recovery, individual deletion, both bulk selections, clear
 cache, output preservation, replay, and active-job rejection. A real physical
 volume eject was not automated; unavailability is injected at the bookmark
 resolution boundary so the recovery path is deterministic and does not disturb
-mounted user volumes. Three 1.4.2 isolated-store tests seeded completed,
+mounted user volumes. Three historical 1.4.2 isolated-store tests seeded completed,
 failed, cancelled, paused, and contained jobs and verified finished, unfinished,
 row, and Clear
 Cache cleanup, owned-file removal, destination preservation, zero counts, and
-the enabled location gate. The full Debug result bundle reports 543 tests:
+the enabled location gate. The 1.4.2 full Debug result bundle reports 543 tests:
 540 passed, zero failed, and three expected opt-in skips. After fixture proof,
 the owner authorized live cleanup through the same view-model methods. The
-installed 1.4.1 app reopened the same root with zero jobs and **Choose
-Location…** enabled; its binary was not replaced.
+then-installed 1.4.1 build-10 app reopened the same root with zero jobs and
+**Choose Location…** enabled; its binary was not replaced during that
+maintenance. The current `/Applications/Mirmir.app` is 1.4.2 build 11.

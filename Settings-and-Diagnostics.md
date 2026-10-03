@@ -1,7 +1,7 @@
 # Settings and Diagnostics
 
-Version 1.4.0 exposes cache management and the existing persistent, exportable
-diagnostic journal.
+Version 1.4.3 exposes cache management and the existing persistent, exportable
+diagnostic journal through the primary Diagnostics destination.
 The current development instrumentation is deliberately detailed and will be
 reviewed before shipping. Diagnostic records are support evidence; they are
 not by themselves proof that a particular job completed correctly.
@@ -62,11 +62,28 @@ fallback does not survive relaunch and is labeled honestly.
 
 ## Export
 
-Use **Export JSON** for machine-readable support and test analysis, or
-**Export Markdown** for a human-readable report. Both use the same existing
-Diagnostics component, native save panel, deterministic ordering, privacy
-validator, and a 256 MiB output limit. An invalid or oversized export fails
-explicitly.
+The primary Diagnostics page has three export controls. Each opens a native
+save panel and calls the same in-place diagnostic component:
+
+- **JSON…** (`Command-Shift-J`) writes the persistent journal as JSON;
+- **Markdown…** (`Command-Shift-M`) writes the same journal snapshot as a
+  human-readable report; and
+- **App Logs…** (`Command-Shift-L`) writes the current process's available
+  unified logs as JSON.
+
+The keyboard shortcuts invoke the same actions as the visible controls. The
+journal exports use deterministic ordering, a credential-content validator,
+and a 256 MiB output limit. The App Logs export has a 64 MiB output limit. An
+invalid or oversized export fails explicitly.
+
+The built 1.4.3 (12) application's Diagnostics controls produced and validated:
+
+- `/Users/jimdaley/Desktop/Mirmir-1.4.3-Build12-Evidence/Mirmir-Compare-Build12-Diagnostics.json` — schema 1, 17 records, 31,151 bytes;
+- `/Users/jimdaley/Desktop/Mirmir-1.4.3-Build12-Evidence/Mirmir-Compare-Build12-Diagnostics.md` — 344 lines, 11,051 bytes; and
+- `/Users/jimdaley/Desktop/Mirmir-1.4.3-Build12-Evidence/Mirmir-Compare-Build12-App-Logs.json` — schema 1, 472 entries, application identity 1.4.3 (12), 214,459 bytes.
+
+These files are development evidence from the in-place Diagnostics export
+surface. They are not an application archive or a distribution artifact.
 
 The development contract intentionally retains local source, output, and
 checkpoint paths and ordinary forensic error strings. It rejects
@@ -76,10 +93,14 @@ decision.
 
 ## Production emission and verification
 
-The production cadence validator records the exact off-lattice failure before
-throwing error 16, even when task-local processing context is absent. In that
-case, the timing site, exact rationals, sample index, source location, and nested
-error persist while unavailable job/workflow/queue fields remain absent.
+The production cadence validator records an incommensurate off-lattice failure
+before throwing error 16, even when task-local processing context is absent.
+In that case, the timing site, exact rationals, sample index, source location,
+and nested error persist while unavailable job/workflow/queue fields remain
+absent. Every exactly representable rational is returned directly by the
+shared clock policy; a distinct admitted boundary cannot turn it into site
+057. Terminal source completeness is checked independently by comparing the
+encoded primary-video sample inventory with the terminal decoded ordinal.
 Conventional and Deterministic v4 processing, atomic output publication,
 checkpoint publication/commit, and coordinator progress/finalize boundaries
 submit to the same store. Finalize records use the durable job's actual
@@ -93,9 +114,9 @@ The suite also invokes the context-free production cadence path and the
 production finalize recorder, verifying the timing site and durable checkpoint
 path in the existing store and export.
 
-The build-10 development tree completed the fresh full serial macOS Debug scheme
-with 540 tests: 537 passed, zero failed, and three expected opt-in capture tests
-skipped.
+The historical build-10 development tree completed the fresh full serial macOS
+Debug scheme with 540 tests: 537 passed, zero failed, and three expected opt-in
+capture tests skipped.
 This does not replace extended large-media qualification.
 
 ## Screenshot status

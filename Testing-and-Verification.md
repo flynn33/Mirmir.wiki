@@ -6,40 +6,72 @@ satisfy another.
 
 ## Current-project verification
 
-The current source target is version 1.4.2 build 11. The 1.4.1 documentation
-checkpoint was `bccf212974d1fab8149978b648674b7051d80de0`; the
-clock-policy source repair and accepted regression declarations are at
+The current source target is version 1.4.3 build 12. The 1.4.1 documentation
+checkpoint was `bccf212974d1fab8149978b648674b7051d80de0`; the earlier
+clock-policy repair checkpoint is
 `888085816b22bb2624e8b45a45d9a4f15adeba85`.
 
 | Gate | Result |
+| --- | --- |
+| Site-057 exact-source regression | `testRavenForgeSite057ExactRepresentableEndIgnoresDistinctContainerBoundary` passes for the checked-in 241-frame source fixture |
+| Independent terminal completeness | `testRavenForgeExactClockTerminalCompletenessRejectsMissingFinalSourceSample` accepts ordinal 240 of 241 and rejects ordinal 239 with `decoded 240 of 241 source samples` |
+| Finalization boundary | `testFreshTerminalSourceCompletenessFailureStopsBeforeFinalization` verifies that an incomplete terminal segment cannot reach finalization |
+| Publication recovery boundary | `testCoordinatorLaunchReconcilesPostRenameProcessTermination` verifies terminal completeness is revalidated during recovery |
+
+Version 1.4.3 build 12 is published at source commit
+[`379cfc2cab749f97ecbde725c409787e7e4fc4af`](https://github.com/flynn33/Mirmir/commit/379cfc2cab749f97ecbde725c409787e7e4fc4af).
+
+| Current source gate | Observed result |
+| --- | --- |
+| Named site-057 regression | 1 passed, 0 failed; the same asset and test fail with `admittedBoundaryNotAdjacent` under policy source from `1298fef03d4273d40c0d60df8146956c6ce1b740` |
+| Full macOS Debug scheme | 590 total: 586 passed, 0 failed, 4 explicit opt-in skips |
+| Repository Python contracts | 388/388 passed; 0 failures, errors, or skips; 27/27 commands exited zero |
+| Universal Release analysis | Succeeded with `ARCHS=arm64 x86_64` and warnings treated as errors |
+| Short-source production workflow | Named test passed; independent postvalidation passed 66/66 with 241 source/output video frames and 470 source/output audio packets; output `/Users/jimdaley/Desktop/Mirmir-1.4.3-Build12-Evidence/83-final-real-source-production-1024-green/durable-workflow-run/durable-workflow-output.mov` |
+| Development diagnostic exports | JSON and Markdown journal exports plus current-process App Logs JSON were written by the built application's Diagnostics controls and validated |
+
+These results qualify the published source. Application building, signing,
+notarization, installation, and distribution remain owner actions. The
+separate historical 1:43 large-media qualification remains open.
+
+The active P06 bundle binds semantic runtime-manifest identity
+`b58b8e53d083b0f15d9a3027c2f043f07f1657a029cbd6303484a25e4d1789c5`,
+production-source revision
+`3f0ef7491ee543409a32d3f5d38c5d67180bebb871e1affd32943b4412faf720`, and
+builder-source identity
+`a7ff1bba43dd090b04a39d9098a69a11843a19cc58dc5e7ac7b48a1941d975de`.
+
+## Historical 1.4.2 verification
+
+| Historical check | Result |
 | --- | --- |
 | Full 1.4.2 macOS Debug result bundle | 543 total: 540 passed, 0 failed, 3 expected opt-in skips |
 | 1.4.2 isolated cache fixture | Completed, failed, cancelled, paused, and contained jobs; finished, unfinished, row, and Clear Cache operations removed journal records and owned files; zero counts enabled the location gate |
 | Historical 1.4.1 full serial macOS Debug scheme | 540 total: 537 passed, 0 failed, 3 expected opt-in skips |
 | Focused timing and conventional-media run | 23 passed, 0 failed, 0 skipped |
-| Published timing declarations plus the three initially failing cases | 10 passed, 0 failed, 0 skipped; source-level evidence only |
-| Exact media-clock policy | Ferris quarter-tick rational, frame-148175 start, exact terminal boundary, nonterminal lookahead, two-tick rejection, and missing-frame rejection passed |
-| Conventional and Deterministic multi-audio regressions | Passed in the full scheme |
+| Earlier timing declarations plus the three initially failing cases | 10 passed, 0 failed, 0 skipped; source-level evidence only |
+| Earlier exact media-clock coverage | Ferris quarter-tick rational, frame-148175 start, exact terminal boundary, nonterminal lookahead, and two-tick rejection passed; it did not cover an exact value paired with a distinct nonadjacent container boundary |
+| Conventional and Deterministic multi-audio regressions | Passed in the 1.4.2 full scheme |
 | Historical Ferris job | Before the owner-authorized October 1 cache clear: approximately 91 GB, 148,140 committed frames, and 36-frame terminal remainder; not resumed or completed; cached checkpoint, segments, and recovery lock have since been removed |
-| Reported Deterministic v4 error-16 timing defect | Source and production-path fixtures repaired; installed-product/full-job qualification remains open |
-| Complete Ferris 1:43 output publication | Not performed; further large-media qualification remains required |
-| Compare/Upscale product split regressions | Passed in the full scheme |
+| Compare/Upscale product split regressions | Passed in the 1.4.2 full scheme |
 | Local build-10 archive | Universal `arm64`/`x86_64`, Apple Distribution signed, strict signature verification passed; not uploaded or notarized |
 | Local build-11 archive | Universal `arm64`/`x86_64`, Apple Distribution signed, strict signature verification and executable/dSYM UUID checks passed; not uploaded or installed |
 
-The installed `/Applications/Mirmir.app` remains 1.4.1 build 10. After the
-isolated fixture passed, an owner-authorized maintenance run removed 18
+After the isolated fixture passed, an owner-authorized maintenance run removed 18
 finished and four unfinished live records and cleared owned cache data through
-the same view-model methods. The installed app reopened the same root with zero
-jobs and **Choose Location…** enabled. It was not replaced. The build-10
-archive remains historical; the build-11 archive contains the source repair.
+the same view-model methods. The then-installed 1.4.1 build-10 app reopened the
+same root with zero jobs and **Choose Location…** enabled. It was not replaced
+during that maintenance. The current `/Applications/Mirmir.app` is 1.4.2 build
+11. The build-10 archive remains historical; the build-11 archive contains the
+earlier source repair.
 
-The preserved installed-app job failed at
+The historical installed-app job failed at
 `dv4_timing_054_cm_time_not_exactly_representable` while processing the final
-36 frames. Version 1.4.1 reconstructs nominal frame starts on the exact cadence
-and applies one exact-or-admitted-adjacent source-clock policy to nonterminal
-and terminal boundaries. The full source and fixture suites pass, but the
-original job was not resumed and no full-length output is asserted.
+36 frames. Version 1.4.1 reconstructs nominal frame starts on the exact cadence.
+Version 1.4.3 applies the corrected shared rule: every exactly representable
+value is returned directly, and only an incommensurate value consults an
+adjacent admitted boundary. Missing-frame detection is a separate
+encoded-sample inventory check in the durable coordinator.
 
 The shared `Mirmir` scheme runs the application and `MirmirTests` target:
 
@@ -65,12 +97,12 @@ identity, durable original basenames, and immediate paused-job resume.
 
 The canonical P06 builder reproduced its 12-artifact bundle twice. Repository
 identity replay verified 304 evidence references, the production loader
-accepted the current manifest/source/builder identities, and a same-length
+accepted that checkpoint's manifest/source/builder identities, and a same-length
 artifact mutation was rejected. See the
 [source evidence](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/1.3.2-conformance-remediation-2026-09-23).
 
 That 493-test source run, non-distribution universal build, and P06 identity are a
-historical 1.3.2 baseline. They must not be reported as the current 1.4.2 result.
+historical 1.3.2 baseline. They must not be reported as the current 1.4.3 result.
 
 ## Hosted control replay
 
@@ -87,8 +119,8 @@ also passed for the same source commit.
 
 This hosted replay proved that the 1.3.2 qualification controls and checked-in
 identities executed under the frozen toolchain. It does not replace either the
-completed simulator candidate-selection evidence below or the current 1.4.2
-source qualification above.
+completed simulator candidate-selection evidence below or the current 1.4.3
+source qualification described above.
 
 ## Prepared-candidate control snapshot
 
