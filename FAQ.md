@@ -1,9 +1,9 @@
 # Frequently Asked Questions
 
-## Is version 1.4.3 publicly released?
+## Is version 1.4.5 publicly released?
 
 No application release or binary distribution is asserted here. The current source identity is
-1.4.3 build 12 at published commit `379cfc2cab749f97ecbde725c409787e7e4fc4af`.
+1.4.5 build 14 at published commit `3a1b3481a19106d895306c2f20b0833d27fabc9e`.
 The qualified source remains for the owner to build, sign, and distribute. A
 historical 1.4.2 build-11 universal Apple Distribution
 archive is signed and verified, but has not been uploaded or installed. A

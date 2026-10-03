@@ -1,7 +1,7 @@
 # Mirmir
 
 Mirmir is a native macOS video upscaler built for explicit, local processing.
-Version **1.4.3 (build 12)** includes the deterministic ASH P06 CPU and Metal
+Version **1.4.5 (build 14)** includes the deterministic ASH P06 CPU and Metal
 engine beside the supported Apple-native routes, multi-audio preservation,
 stable timing diagnostics, authenticated durable recovery, and an independent
 completed-video Compare player. Settings can move the durable cache to selected
@@ -68,7 +68,7 @@ bindings, and a manifest sealing 1,372 artifacts.
 
 This result is intentionally limited to simulator candidate selection. M7 does
 not require physical hardware, notarization, shipping, or distribution, and it
-does not assert that version 1.4.3 has been publicly released. A historical
+does not assert that version 1.4.5 has been publicly released. A historical
 universal Apple Distribution TestFlight archive exists for 1.4.2 build 11 at
 `/Users/jimdaley/Library/Developer/Xcode/Archives/2026-10-01/Mirmir-1.4.2-11-TestFlight.xcarchive`.
 It has not been uploaded, installed, or shipped. The historical 1.4.1 build-10
@@ -83,7 +83,10 @@ may use an independently admitted adjacent floor or ceiling tick. A checked-in
 coordinator independently checks encoded primary-video sample count against the
 terminal decoded ordinal, so the clock rule cannot conceal a missing sample.
 
-The build-ready 1.4.3 (12) source is published at
+Current source **1.4.5 (14)** is published at
+[`3a1b3481a19106d895306c2f20b0833d27fabc9e`](https://github.com/flynn33/Mirmir/commit/3a1b3481a19106d895306c2f20b0833d27fabc9e).
+
+The historical 1.4.3 (12) source was published at
 [`379cfc2cab749f97ecbde725c409787e7e4fc4af`](https://github.com/flynn33/Mirmir/commit/379cfc2cab749f97ecbde725c409787e7e4fc4af).
 Its recorded source qualification includes 586 of 590 Debug tests passing with
 zero failures and four explicit opt-in skips, 388 of 388 Python contracts,

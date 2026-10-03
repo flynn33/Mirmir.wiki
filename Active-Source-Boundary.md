@@ -5,7 +5,7 @@ the resources copied into that target, and the code reached by the shared
 `Mirmir` scheme. A tracked file is not product evidence unless the project
 includes it or a compiled source reaches it.
 
-## Version 1.4.3 published boundary
+## Version 1.4.5 published boundary
 
 The active project includes the v4 application bootstrap, deterministic CPU
 and Metal engine, P06 runtime loader and bundled assets, media/track planning,
@@ -17,7 +17,7 @@ Apple-native adapters.
 
 Important current settings are:
 
-- canonical `VERSION` 1.4.3 and `BUILD_NUMBER` 12, synchronized with the Xcode
+- canonical `VERSION` 1.4.5 and `BUILD_NUMBER` 14, synchronized with the Xcode
   marketing and current-project versions;
 - macOS deployment target 15.4;
 - application bundle identifier `com.mirmir.app`;
@@ -45,8 +45,8 @@ That result is bounded to the simulator contract and must not be expanded into
 a physical-device, notarization, shipping, distribution, or public-release
 claim.
 
-Version 1.4.3 build 12 is published at source commit
-[`379cfc2cab749f97ecbde725c409787e7e4fc4af`](https://github.com/flynn33/Mirmir/commit/379cfc2cab749f97ecbde725c409787e7e4fc4af).
+Version 1.4.5 build 14 is published at source commit
+[`3a1b3481a19106d895306c2f20b0833d27fabc9e`](https://github.com/flynn33/Mirmir/commit/3a1b3481a19106d895306c2f20b0833d27fabc9e).
 [Versioning and Release Workflow](Versioning-and-Release-Workflow) records the
 version authorities and source identity. Its source and test corrections are
 newer than the sealed M7 evidence commit, but do not alter that evidence's
@@ -62,14 +62,14 @@ ceiling tick. The durable coordinator separately inventories encoded primary
 video samples and requires the terminal decoded ordinal to account for the
 entire inventory.
 
-The current P06 identity is bound by semantic runtime-manifest SHA-256
+The historical 1.4.3 P06 identity is bound by semantic runtime-manifest SHA-256
 `b58b8e53d083b0f15d9a3027c2f043f07f1657a029cbd6303484a25e4d1789c5`,
 production-source revision
 `3f0ef7491ee543409a32d3f5d38c5d67180bebb871e1affd32943b4412faf720`, and
 builder-source SHA-256
 `a7ff1bba43dd090b04a39d9098a69a11843a19cc58dc5e7ac7b48a1941d975de`.
 
-For this published source, the named site-057 regression passed 1 of 1, the
+For historical source `379cfc2` (1.4.3 build 12), the named site-057 regression passed 1 of 1, the
 full Debug scheme completed 590 tests with 586 passed, zero failed, and four
 explicit opt-in skips, and repository Python contracts passed 388 of 388 tests
 across 27 of 27 commands. Universal `arm64 x86_64` Release analysis succeeded.
@@ -80,8 +80,8 @@ distribution remain owner actions.
 
 ## Published source boundary
 
-- [Xcode project](https://github.com/flynn33/Mirmir/blob/379cfc2cab749f97ecbde725c409787e7e4fc4af/Mirmir.xcodeproj/project.pbxproj)
-- [Application source](https://github.com/flynn33/Mirmir/tree/379cfc2cab749f97ecbde725c409787e7e4fc4af/Mirmir)
-- [Tests](https://github.com/flynn33/Mirmir/tree/379cfc2cab749f97ecbde725c409787e7e4fc4af/MirmirTests)
-- [Qualification contracts](https://github.com/flynn33/Mirmir/tree/379cfc2cab749f97ecbde725c409787e7e4fc4af/docs/v4)
-- [Completed M7 evidence](https://github.com/flynn33/Mirmir/tree/379cfc2cab749f97ecbde725c409787e7e4fc4af/docs/v4/evidence/m7-simulation-selection-2026-09-21)
+- [Xcode project](https://github.com/flynn33/Mirmir/blob/3a1b3481a19106d895306c2f20b0833d27fabc9e/Mirmir.xcodeproj/project.pbxproj)
+- [Application source](https://github.com/flynn33/Mirmir/tree/3a1b3481a19106d895306c2f20b0833d27fabc9e/Mirmir)
+- [Tests](https://github.com/flynn33/Mirmir/tree/3a1b3481a19106d895306c2f20b0833d27fabc9e/MirmirTests)
+- [Qualification contracts](https://github.com/flynn33/Mirmir/tree/3a1b3481a19106d895306c2f20b0833d27fabc9e/docs/v4)
+- [Completed M7 evidence](https://github.com/flynn33/Mirmir/tree/3a1b3481a19106d895306c2f20b0833d27fabc9e/docs/v4/evidence/m7-simulation-selection-2026-09-21)

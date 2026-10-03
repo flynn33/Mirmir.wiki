@@ -6,7 +6,9 @@ satisfy another.
 
 ## Current-project verification
 
-The current source target is version 1.4.3 build 12. The 1.4.1 documentation
+The current source target is version 1.4.5 build 14 at commit
+`3a1b3481a19106d895306c2f20b0833d27fabc9e`. The verification below is
+historical 1.4.3 evidence. The 1.4.1 documentation
 checkpoint was `bccf212974d1fab8149978b648674b7051d80de0`; the earlier
 clock-policy repair checkpoint is
 `888085816b22bb2624e8b45a45d9a4f15adeba85`.
@@ -21,7 +23,7 @@ clock-policy repair checkpoint is
 Version 1.4.3 build 12 is published at source commit
 [`379cfc2cab749f97ecbde725c409787e7e4fc4af`](https://github.com/flynn33/Mirmir/commit/379cfc2cab749f97ecbde725c409787e7e4fc4af).
 
-| Current source gate | Observed result |
+| Historical 1.4.3 source gate | Observed result |
 | --- | --- |
 | Named site-057 regression | 1 passed, 0 failed; the same asset and test fail with `admittedBoundaryNotAdjacent` under policy source from `1298fef03d4273d40c0d60df8146956c6ce1b740` |
 | Full macOS Debug scheme | 590 total: 586 passed, 0 failed, 4 explicit opt-in skips |
@@ -30,11 +32,11 @@ Version 1.4.3 build 12 is published at source commit
 | Short-source production workflow | Named test passed; independent postvalidation passed 66/66 with 241 source/output video frames and 470 source/output audio packets; output `/Users/jimdaley/Desktop/Mirmir-1.4.3-Build12-Evidence/83-final-real-source-production-1024-green/durable-workflow-run/durable-workflow-output.mov` |
 | Development diagnostic exports | JSON and Markdown journal exports plus current-process App Logs JSON were written by the built application's Diagnostics controls and validated |
 
-These results qualify the published source. Application building, signing,
+These results apply to the historical 1.4.3 source. Application building, signing,
 notarization, installation, and distribution remain owner actions. The
 separate historical 1:43 large-media qualification remains open.
 
-The active P06 bundle binds semantic runtime-manifest identity
+The historical 1.4.3 P06 bundle binds semantic runtime-manifest identity
 `b58b8e53d083b0f15d9a3027c2f043f07f1657a029cbd6303484a25e4d1789c5`,
 production-source revision
 `3f0ef7491ee543409a32d3f5d38c5d67180bebb871e1affd32943b4412faf720`, and
@@ -102,7 +104,7 @@ artifact mutation was rejected. See the
 [source evidence](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/1.3.2-conformance-remediation-2026-09-23).
 
 That 493-test source run, non-distribution universal build, and P06 identity are a
-historical 1.3.2 baseline. They must not be reported as the current 1.4.3 result.
+historical 1.3.2 baseline. They must not be reported as the current 1.4.5 result.
 
 ## Hosted control replay
 
@@ -119,7 +121,7 @@ also passed for the same source commit.
 
 This hosted replay proved that the 1.3.2 qualification controls and checked-in
 identities executed under the frozen toolchain. It does not replace either the
-completed simulator candidate-selection evidence below or the current 1.4.3
+completed simulator candidate-selection evidence below or the current 1.4.5
 source qualification described above.
 
 ## Prepared-candidate control snapshot

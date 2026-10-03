@@ -8,17 +8,17 @@ it has been published.
 
 | Field | Value |
 | --- | --- |
-| Canonical marketing version | 1.4.3 |
-| Canonical build number (`BUILD_NUMBER`) | 12 |
-| Xcode `MARKETING_VERSION` | 1.4.3 |
-| Xcode `CURRENT_PROJECT_VERSION` | 12 |
+| Canonical marketing version | 1.4.5 |
+| Canonical build number (`BUILD_NUMBER`) | 14 |
+| Xcode `MARKETING_VERSION` | 1.4.5 |
+| Xcode `CURRENT_PROJECT_VERSION` | 14 |
 | Application bundle identifier | `com.mirmir.app` |
-| Version 1.4.3 published source | `379cfc2cab749f97ecbde725c409787e7e4fc4af` |
+| Version 1.4.5 published source | `3a1b3481a19106d895306c2f20b0833d27fabc9e` |
 | Version 1.4.2 published source checkpoint | `1298fef03d4273d40c0d60df8146956c6ce1b740` |
 | Clock-policy source repair checkpoint | `888085816b22bb2624e8b45a45d9a4f15adeba85` |
-| P06 semantic runtime-manifest identity | `b58b8e53d083b0f15d9a3027c2f043f07f1657a029cbd6303484a25e4d1789c5` |
-| P06 production-source revision | `3f0ef7491ee543409a32d3f5d38c5d67180bebb871e1affd32943b4412faf720` |
-| P06 builder-source SHA-256 | `a7ff1bba43dd090b04a39d9098a69a11843a19cc58dc5e7ac7b48a1941d975de` |
+| Historical 1.4.3 P06 semantic runtime-manifest identity | `b58b8e53d083b0f15d9a3027c2f043f07f1657a029cbd6303484a25e4d1789c5` |
+| Historical 1.4.3 P06 production-source revision | `3f0ef7491ee543409a32d3f5d38c5d67180bebb871e1affd32943b4412faf720` |
+| Historical 1.4.3 P06 builder-source SHA-256 | `a7ff1bba43dd090b04a39d9098a69a11843a19cc58dc5e7ac7b48a1941d975de` |
 | M7-qualified source commit | `ce780af87107d90142d860f328dca4a72fea3047` |
 | M7-selected simulator candidate | `candidate_v4` |
 | Historical Developer ID archive source checkpoint | `36b749d20b173eb324385cdae552a9698d5d74b9` |
@@ -48,8 +48,8 @@ is idempotent. Fork pull requests receive no write authority.
 ```bash
 python3 script/update_version.py --check
 python3 script/test_update_version.py
-python3 script/update_version.py --set-version 1.4.3
-python3 script/update_version.py --set-build 12
+python3 script/update_version.py --set-version 1.4.5
+python3 script/update_version.py --set-build 14
 ```
 
 `--check` validates both version authorities without changing files.
@@ -58,7 +58,7 @@ python3 script/update_version.py --set-build 12
 updates `BUILD_NUMBER` plus every Xcode `CURRENT_PROJECT_VERSION` setting to
 that exact value.
 
-## Current source target
+## Historical 1.4.3 source target
 
 Version 1.4.3 build 12 makes the shared clock policy return every exactly
 representable rational before consulting an admitted boundary. Only an

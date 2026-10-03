@@ -1,6 +1,6 @@
 # Settings and Diagnostics
 
-Version 1.4.3 exposes cache management and the existing persistent, exportable
+Version 1.4.5 exposes cache management and the existing persistent, exportable
 diagnostic journal through the primary Diagnostics destination.
 The current development instrumentation is deliberately detailed and will be
 reviewed before shipping. Diagnostic records are support evidence; they are

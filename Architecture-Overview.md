@@ -68,7 +68,7 @@ builder-source identity
 ## Current qualification boundary
 
 The engine implementation originally landed in version 1.3.0; the current
-source identity is version 1.4.3 build 12. M7 is complete under its headless
+source identity is version 1.4.5 build 14. M7 is complete under its headless
 XCTest frame-simulator scope: the five-candidate run for source commit
 `ce780af87107d90142d860f328dca4a72fea3047` selected `candidate_v4`, with a
 quality index of 122.792052, a paired 95% lower bound of 122.312761, and

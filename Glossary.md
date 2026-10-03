@@ -65,7 +65,7 @@ semantic-verification evidence.
 ### P05
 
 The frozen prior deterministic engine used as the quality and performance
-baseline. It is not the current 1.4.3 product route.
+baseline. It is not the current 1.4.5 product route.
 
 ### P06
 
