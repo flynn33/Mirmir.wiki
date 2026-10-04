@@ -1,6 +1,6 @@
 # Cache Management
 
-Mirmir 1.4.5 build 14 provides one explicit durable workflow-cache root and
+Mirmir 1.5.0 build 15 provides one explicit durable workflow-cache root and
 repairs confirmed controls for removing inactive job data. The cache stores queue
 records, private source snapshots, checkpoints, resumable state, and recognized
 working artifacts. It does not own completed output movies.
@@ -66,4 +66,6 @@ the enabled location gate. The 1.4.2 full Debug result bundle reports 543 tests:
 the owner authorized live cleanup through the same view-model methods. The
 then-installed 1.4.1 build-10 app reopened the same root with zero jobs and
 **Choose Location…** enabled; its binary was not replaced during that
-maintenance. The current `/Applications/Mirmir.app` is 1.4.2 build 11.
+maintenance. These are historical maintenance observations. The installed
+`/Applications/Mirmir.app` was checked on October 4 as 1.4.5 (14), separate from
+the current 1.5.0 (15) source target.

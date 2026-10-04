@@ -5,7 +5,7 @@ the resources copied into that target, and the code reached by the shared
 `Mirmir` scheme. A tracked file is not product evidence unless the project
 includes it or a compiled source reaches it.
 
-## Version 1.4.5 published boundary
+## Version 1.5.0 source boundary
 
 The active project includes the v4 application bootstrap, deterministic CPU
 and Metal engine, P06 runtime loader and bundled assets, media/track planning,
@@ -17,7 +17,7 @@ Apple-native adapters.
 
 Important current settings are:
 
-- canonical `VERSION` 1.4.5 and `BUILD_NUMBER` 14, synchronized with the Xcode
+- canonical `VERSION` 1.5.0 and `BUILD_NUMBER` 15, synchronized with the Xcode
   marketing and current-project versions;
 - macOS deployment target 15.4;
 - application bundle identifier `com.mirmir.app`;
@@ -45,7 +45,17 @@ That result is bounded to the simulator contract and must not be expanded into
 a physical-device, notarization, shipping, distribution, or public-release
 claim.
 
-Version 1.4.5 build 14 is published at source commit
+Version 1.5.0 build 15 adds validated diagnostic-history reuse, sparse useful
+collection, corrected Mach CPU units, cheaper NV12/P010 input validation, and
+source hashing without per-chunk copies. Full-source authentication still runs
+at every segment boundary. Fresh clean Debug verification passed 594 tests
+with zero failures and four existing opt-in skips; the clean universal Release
+build passed. Both logs contain zero warnings and errors. The signed source is
+published at [`cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea`](https://github.com/flynn33/Mirmir/commit/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea).
+The historical replay and pre-existing P06 source-provenance gate remain open;
+no assets or evidence were resealed.
+
+The historical 1.4.5 build 14 source was published at commit
 [`3a1b3481a19106d895306c2f20b0833d27fabc9e`](https://github.com/flynn33/Mirmir/commit/3a1b3481a19106d895306c2f20b0833d27fabc9e).
 [Versioning and Release Workflow](Versioning-and-Release-Workflow) records the
 version authorities and source identity. Its source and test corrections are
@@ -78,10 +88,10 @@ of 66 checks with 241 video frames and 470 audio packets in both source and
 output. Preparing the owner's distribution build, application signing, and
 distribution remain owner actions.
 
-## Published source boundary
+## Current source references
 
-- [Xcode project](https://github.com/flynn33/Mirmir/blob/3a1b3481a19106d895306c2f20b0833d27fabc9e/Mirmir.xcodeproj/project.pbxproj)
-- [Application source](https://github.com/flynn33/Mirmir/tree/3a1b3481a19106d895306c2f20b0833d27fabc9e/Mirmir)
-- [Tests](https://github.com/flynn33/Mirmir/tree/3a1b3481a19106d895306c2f20b0833d27fabc9e/MirmirTests)
-- [Qualification contracts](https://github.com/flynn33/Mirmir/tree/3a1b3481a19106d895306c2f20b0833d27fabc9e/docs/v4)
-- [Completed M7 evidence](https://github.com/flynn33/Mirmir/tree/3a1b3481a19106d895306c2f20b0833d27fabc9e/docs/v4/evidence/m7-simulation-selection-2026-09-21)
+- [Xcode project](https://github.com/flynn33/Mirmir/blob/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/Mirmir.xcodeproj/project.pbxproj)
+- [Application source](https://github.com/flynn33/Mirmir/tree/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/Mirmir)
+- [Tests](https://github.com/flynn33/Mirmir/tree/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/MirmirTests)
+- [Qualification contracts](https://github.com/flynn33/Mirmir/tree/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/docs/v4)
+- [Completed M7 evidence](https://github.com/flynn33/Mirmir/tree/ced723ef7f2304083356d41e14b3cd58d89f55d9/docs/v4/evidence/m7-simulation-selection-2026-09-21)

@@ -24,6 +24,21 @@ Rate values require a prior sample. After launch, a sampling error, or a
 counter reset, the Dashboard establishes a new baseline before displaying a
 rate.
 
+## Sampling and units
+
+The Dashboard refreshes once per second. Version 1.5.0 converts process resource
+counters from Mach ticks to nanoseconds before calculating CPU percentages.
+One fully occupied core is 100%; a process using multiple cores can exceed
+100%. Earlier exports on the investigated M4 Pro understated CPU by about
+41.67 times, so a reported 2.4% represented roughly one busy core.
+
+The journal records the first CPU-bearing sample during active processing and
+then at most once per minute. Each saved CPU value describes the latest sampling
+interval, not a minute average. Idle dashboard observations are not journaled.
+Metal device identity is recorded once with the session. Disk counters describe
+physical process I/O; cached logical reads such as repeated source hashing do
+not necessarily appear as equivalent physical read bytes.
+
 ## Qualification distinction
 
 Dashboard timing and progress are user-facing diagnostics. They are not the

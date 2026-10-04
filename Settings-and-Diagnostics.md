@@ -1,10 +1,11 @@
 # Settings and Diagnostics
 
-Version 1.4.5 exposes cache management and the existing persistent, exportable
-diagnostic journal through the primary Diagnostics destination.
-The current development instrumentation is deliberately detailed and will be
-reviewed before shipping. Diagnostic records are support evidence; they are
-not by themselves proof that a particular job completed correctly.
+Version 1.5.0 exposes cache management and the existing persistent, exportable
+diagnostic journal through the primary Diagnostics destination. Routine
+collection is sparse; failures retain the context needed to locate the failing
+operation. Diagnostic records are support evidence and do not by themselves
+prove that a job completed correctly. Shipping telemetry policy remains a
+separate decision.
 
 ## Workflow cache
 
@@ -47,6 +48,39 @@ volume facts, opened audio topology, nested `NSError` frames, raw local paths,
 and file/function/line. Cancellation, ENOSPC, geometry rejection, timing
 failure, and atomic-publication failure remain distinct codes.
 
+Routine collection records:
+
+- one session identity with app/build, OS, architecture, and Metal device;
+- job start or resume identity with the prepared source's backend, geometry,
+  codec, exact cadence/duration, segment budget, and starting frame;
+- the first committed boundary, at most one progress summary per minute, and
+  pause and terminal boundaries; and
+- the first CPU-bearing process sample while work is active, then at most one
+  per minute. Idle dashboard samples do not enter the journal.
+
+Progress fields include committed frame/segment position, `run_elapsed_ms`,
+`processing_duration_ms`, throughput, and cumulative `source_authentication_ms`,
+`segment_processing_ms`, and `checkpoint_commit_ms`. These cover the current
+execution after preparation; resume starts a new interval. Source authentication
+brackets boundary revalidation, segment processing brackets the engine call,
+and checkpoint time includes commit and working cleanup. Final assembly and
+publication have their own events. Timers bracket segment operations and do not
+run per frame.
+
+Duplicate successful low-level checkpoint publication/commit records are
+omitted before field assembly and disk queries. Detailed failures, recovery,
+lifecycle/control changes, final publication successes, and sampling
+failure/recovery remain. Routine progress omits repeated volume queries and
+process samples omit repeated Metal identity. Full-source hashing still reads
+and authenticates the source at every deterministic segment boundary.
+
+The store validates complete history when opening the journal or detecting a
+changed file revision. Ordinary appends reuse validated history and validate
+the new record. Descriptor-bound revisions, the existing exclusive lock,
+privacy checks, durable writes, and corrupt-tail recovery remain. Adapters
+without revision support reload every time. External writers must take the
+journal lock; arbitrary concurrent writes bypassing it are unsupported.
+
 The production JSONL journal is bounded to:
 
 - 90 days;
@@ -76,7 +110,8 @@ journal exports use deterministic ordering, a credential-content validator,
 and a 256 MiB output limit. The App Logs export has a 64 MiB output limit. An
 invalid or oversized export fails explicitly.
 
-The built 1.4.3 (12) application's Diagnostics controls produced and validated:
+The historical built 1.4.3 (12) application's Diagnostics controls produced and
+validated:
 
 - `/Users/jimdaley/Desktop/Mirmir-1.4.3-Build12-Evidence/Mirmir-Compare-Build12-Diagnostics.json` — schema 1, 17 records, 31,151 bytes;
 - `/Users/jimdaley/Desktop/Mirmir-1.4.3-Build12-Evidence/Mirmir-Compare-Build12-Diagnostics.md` — 344 lines, 11,051 bytes; and
@@ -102,9 +137,10 @@ shared clock policy; a distinct admitted boundary cannot turn it into site
 057. Terminal source completeness is checked independently by comparing the
 encoded primary-video sample inventory with the terminal decoded ordinal.
 Conventional and Deterministic v4 processing, atomic output publication,
-checkpoint publication/commit, and coordinator progress/finalize boundaries
-submit to the same store. Finalize records use the durable job's actual
-checkpoint-head path on both success and failure.
+checkpoint failures, and coordinator progress/finalize boundaries submit to
+the same store. Routine successful progress follows the sparse policy above.
+Finalize records use the durable job's actual checkpoint-head path on both
+success and failure.
 
 The diagnostic XCTest suite includes integration tests that invoke the
 production cadence validator and `AtomicOutputFile.publish()` under an isolated
@@ -113,6 +149,13 @@ store. They do not construct the asserted diagnostic events by hand.
 The suite also invokes the context-free production cadence path and the
 production finalize recorder, verifying the timing site and durable checkpoint
 path in the existing store and export.
+
+Current tests include `testMachResourceUsageTicksConvertBeforeCPUCalculation`,
+`testTelemetryJournalSamplesOnlyActiveWorkAtMinuteIntervals`, and
+`testSparseSummaryExportsCommittedSegmentPhaseTimings`. Journal tests cover
+unchanged-history reuse, interleaved stores, descriptor-bound revisions,
+mutation before append, corrupt tails, and same-length privacy violations.
+See [Testing and Verification](Testing-and-Verification) for final-run status.
 
 The historical build-10 development tree completed the fresh full serial macOS
 Debug scheme with 540 tests: 537 passed, zero failed, and three expected opt-in

@@ -8,12 +8,14 @@ it has been published.
 
 | Field | Value |
 | --- | --- |
-| Canonical marketing version | 1.4.5 |
-| Canonical build number (`BUILD_NUMBER`) | 14 |
-| Xcode `MARKETING_VERSION` | 1.4.5 |
-| Xcode `CURRENT_PROJECT_VERSION` | 14 |
+| Canonical marketing version | 1.5.0 |
+| Canonical build number (`BUILD_NUMBER`) | 15 |
+| Xcode `MARKETING_VERSION` | 1.5.0 |
+| Xcode `CURRENT_PROJECT_VERSION` | 15 |
 | Application bundle identifier | `com.mirmir.app` |
-| Version 1.4.5 published source | `3a1b3481a19106d895306c2f20b0833d27fabc9e` |
+| Current 1.5.0 published source | [`cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea`](https://github.com/flynn33/Mirmir/commit/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea) |
+| Installed application, checked October 4 | `/Applications/Mirmir.app` 1.4.5 (14) |
+| Historical version 1.4.5 published source | `3a1b3481a19106d895306c2f20b0833d27fabc9e` |
 | Version 1.4.2 published source checkpoint | `1298fef03d4273d40c0d60df8146956c6ce1b740` |
 | Clock-policy source repair checkpoint | `888085816b22bb2624e8b45a45d9a4f15adeba85` |
 | Historical 1.4.3 P06 semantic runtime-manifest identity | `b58b8e53d083b0f15d9a3027c2f043f07f1657a029cbd6303484a25e4d1789c5` |
@@ -22,6 +24,10 @@ it has been published.
 | M7-qualified source commit | `ce780af87107d90142d860f328dca4a72fea3047` |
 | M7-selected simulator candidate | `candidate_v4` |
 | Historical Developer ID archive source checkpoint | `36b749d20b173eb324385cdae552a9698d5d74b9` |
+
+Current P06 asset identities are recorded in the
+[current qualification status](https://github.com/flynn33/Mirmir/blob/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/docs/v4/CURRENT_QUALIFICATION_STATUS.md).
+The 1.4.3 hashes above retain their historical source scope.
 
 `VERSION` is the marketing-version authority and `BUILD_NUMBER` is the build
 authority. `CFBundleShortVersionString` uses `MARKETING_VERSION`, while
@@ -48,8 +54,8 @@ is idempotent. Fork pull requests receive no write authority.
 ```bash
 python3 script/update_version.py --check
 python3 script/test_update_version.py
-python3 script/update_version.py --set-version 1.4.5
-python3 script/update_version.py --set-build 14
+python3 script/update_version.py --set-version 1.5.0
+python3 script/update_version.py --set-build 15
 ```
 
 `--check` validates both version authorities without changing files.
@@ -57,6 +63,41 @@ python3 script/update_version.py --set-build 14
 `MARKETING_VERSION` setting. `--set-build N` requires a positive integer and
 updates `BUILD_NUMBER` plus every Xcode `CURRENT_PROJECT_VERSION` setting to
 that exact value.
+
+## Version 1.5.0 source update
+
+Version 1.5.0 build 15 reuses validated diagnostic history while the journal
+revision is unchanged, omits duplicate checkpoint successes, and stores sparse
+active-job summaries and process samples. Detailed errors, recovery, and final
+publication remain. Summaries separate cumulative source authentication,
+segment processing, and checkpoint commit/working cleanup for the current
+execution. Process CPU counters are converted from Mach ticks before calculating
+percentages. The deterministic scaler restores cheaper NV12/P010 validation,
+and source hashing avoids per-chunk copies while retaining the full-source
+read and SHA-256 authentication at every segment boundary.
+
+The fresh 1.5.0 clean full Debug scheme completed 598 tests: 594 passed, zero
+failed, and four existing opt-in skips. A clean universal `arm64 x86_64` Release
+build passed. Both logs have zero errors and warnings, and Xcode showed
+**Build Succeeded** and **No Issues** for the correct GitHub project at 13:09 on
+October 4. Version tests passed 9 of 9 and roadmap tests passed 5 of 5. Unused
+App Intents metadata-extraction tasks were omitted from the project.
+
+The historical hot-path replay remains 12 of 13 passing. The P06 production
+source-provenance gate fails for both the unchanged 1.4.5 source and this update;
+it remains open and was not resealed. No full-length matched throughput run,
+1.5.0 application archive, installation, or binary distribution is asserted.
+
+## Historical 1.4.5 and 1.4.4 source corrections
+
+Version 1.4.4 restored the specified product, matching test, and pixel-buffer
+benchmark files to their `1298fef` baseline, retaining the shared clock policy,
+development diagnostics, and singleton AAC repair in other paths. Version
+1.4.5 removed the obsolete test references left by that restoration. Its named
+site-057 regression and version checks passed, but the full Swift scheme was
+not run then. The historical benchmark suite passed 12 of 13 tests; a replay
+reported that the prepared-direct evidence's engine-source manifest differs
+from the authoritative source. That evidence was not resealed.
 
 ## Historical 1.4.3 source target
 
@@ -102,8 +143,9 @@ signature, architectures, and matching dSYM UUIDs passed audit; it has not
 been uploaded or installed. The owner-authorized live cache clear
 removed 18 finished and four unfinished records through the product's deletion
 methods. The then-installed 1.4.1 build-10 app reopened with zero jobs and an
-enabled location chooser. The current `/Applications/Mirmir.app` is 1.4.2
-build 11.
+enabled location chooser. These are historical maintenance observations.
+The installed `/Applications/Mirmir.app` was checked on October 4 as 1.4.5 (14);
+it is separate from the current 1.5.0 (15) source target.
 
 Version 1.4.1 build 10 uses a
 shared exact-or-admitted-adjacent media-clock policy for terminal and
@@ -135,7 +177,7 @@ the best eligible candidate, `candidate_v4`. Its quality index was
 122.792052 with a paired 95% lower bound of 122.312761; its total, median, and
 p95 processing-time ratios were 0.025213, 0.026859, and 0.030117, for a
 97.478689% total processing-time reduction. The
-[full sealed evidence](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/m7-simulation-selection-2026-09-21)
+[full sealed evidence](https://github.com/flynn33/Mirmir/tree/ced723ef7f2304083356d41e14b3cd58d89f55d9/docs/v4/evidence/m7-simulation-selection-2026-09-21)
 records the decision across 1,372 artifacts.
 
 Physical hardware, notarization, shipping, and distribution are outside the
@@ -149,6 +191,6 @@ operator should change it. Version automation also does not finalize release
 notes, build an archive, choose a signing identity, notarize, staple, tag,
 upload, publish, or certify shipping readiness.
 
-Sources: [VERSION](https://github.com/flynn33/Mirmir/blob/main/VERSION),
-[BUILD_NUMBER](https://github.com/flynn33/Mirmir/blob/main/BUILD_NUMBER), and
-[version script](https://github.com/flynn33/Mirmir/blob/main/script/update_version.py).
+Sources: [VERSION](https://github.com/flynn33/Mirmir/blob/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/VERSION),
+[BUILD_NUMBER](https://github.com/flynn33/Mirmir/blob/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/BUILD_NUMBER), and
+[version script](https://github.com/flynn33/Mirmir/blob/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/script/update_version.py).

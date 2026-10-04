@@ -38,10 +38,11 @@ flowchart LR
    an atomic destination update.
 7. **Recover.** Relaunch reconciles the durable ledger and owned artifacts,
    resuming only identity-compatible work.
-8. **Observe.** A separate bounded diagnostic journal records stable typed
-   lifecycle, failure, and actual resource measurements without storing media
-   or credential-shaped values. Development records may retain
-   privacy-permitted local paths and error prose for forensic use.
+8. **Observe.** One bounded diagnostic journal retains session/job identity,
+   sparse active-job progress and process measurements, detailed failures,
+   recovery, and final publication. Unchanged appends reuse validated history.
+   Development records retain privacy-permitted local paths and error prose
+   while rejecting credential-shaped values and media bytes.
 
 Apple-native routes retain their framework-controlled scheduling.
 Deterministic resource allocation is a post-first-release target and is not
@@ -58,7 +59,7 @@ The release contract requires byte-identical visible CPU/Metal planes for the
 admitted conformance matrix. Container bytes may differ when a system encoder
 writes non-semantic data; semantic media equality remains mandatory.
 
-The active bundle binds semantic runtime-manifest identity
+The historical 1.4.3 bundle binds semantic runtime-manifest identity
 `b58b8e53d083b0f15d9a3027c2f043f07f1657a029cbd6303484a25e4d1789c5`,
 production-source revision
 `3f0ef7491ee543409a32d3f5d38c5d67180bebb871e1affd32943b4412faf720`, and
@@ -68,16 +69,19 @@ builder-source identity
 ## Current qualification boundary
 
 The engine implementation originally landed in version 1.3.0; the current
-source identity is version 1.4.5 build 14. M7 is complete under its headless
+source identity is version 1.5.0 build 15. M7 is complete under its headless
 XCTest frame-simulator scope: the five-candidate run for source commit
 `ce780af87107d90142d860f328dca4a72fea3047` selected `candidate_v4`, with a
 quality index of 122.792052, a paired 95% lower bound of 122.312761, and
 total/median/p95 processing-time ratios of 0.025213/0.026859/0.030117. The
 total processing-time reduction was 97.478689%.
 
-The [sealed simulator evidence](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/m7-simulation-selection-2026-09-21)
-is the 1,372-artifact qualification record. M7 does not require or establish
-physical-device behavior, notarization, shipping, or distribution. The signed
+The [sealed simulator evidence](https://github.com/flynn33/Mirmir/tree/ced723ef7f2304083356d41e14b3cd58d89f55d9/docs/v4/evidence/m7-simulation-selection-2026-09-21)
+is the 1,372-artifact qualification record. The current P06 source-provenance
+gate rejects both the unchanged 1.4.5 source and the 1.5.0 tree because their
+production source closures differ from the packaged revision. That gate remains
+open; passing build and behavior tests does not close it. M7 does not require
+or establish physical-device behavior, notarization, shipping, or distribution. The signed
 Developer ID archive for commit `36b749d` remains separate historical
 release-tooling evidence.
 
@@ -109,7 +113,8 @@ Version 1.4.2 repaired the Settings and Queue cache confirmations and read
 back durable queue state after cleanup. Isolated tests verified completed,
 failed, cancelled, paused, and contained job removal and the empty-queue
 location gate. The owner-authorized live cache clear used the then-installed
-1.4.1 build-10 app; the current `/Applications/Mirmir.app` is 1.4.2 build 11.
+1.4.1 build-10 app. The installed `/Applications/Mirmir.app` was checked on
+October 4 as 1.4.5 (14) and is separate from the 1.5.0 source update.
 
 Version 1.4.3 makes clock conversion exact-first at the shared
 `MediaClockConversionPolicyV4` boundary. Every value representable on the
@@ -119,4 +124,12 @@ adjacent floor or ceiling tick. The durable coordinator separately inventories
 encoded primary-video samples and requires the terminal decoded ordinal to
 account for the full inventory before finalization or recovery publication.
 
-Source: [v4 roadmap](https://github.com/flynn33/Mirmir/blob/main/DETERMINISTIC_ENGINE_V4_ROADMAP.md).
+Version 1.5.0 reuses validated diagnostic journal history, collects sparse
+active-job summaries, and corrects Mach CPU-counter units. Cheap cumulative
+segment timers split source authentication, engine processing, and checkpoint
+commit/working cleanup. The deterministic scaler restores cheaper NV12/P010
+validation, and source hashing avoids buffer copies. Full-source authentication
+still occurs at every segment boundary; no full-movie throughput result follows
+from the isolated append or scaler measurements.
+
+Source: [v4 roadmap](https://github.com/flynn33/Mirmir/blob/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/DETERMINISTIC_ENGINE_V4_ROADMAP.md).

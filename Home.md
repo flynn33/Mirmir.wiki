@@ -1,8 +1,12 @@
 # Mirmir
 
 Mirmir is a native macOS video upscaler built for explicit, local processing.
-Version **1.4.5 (build 14)** includes the deterministic ASH P06 CPU and Metal
-engine beside the supported Apple-native routes, multi-audio preservation,
+Version **1.5.0 (build 15)** reduces diagnostic CPU work by reusing validated
+journal history and collecting sparse active-job summaries. It corrects process
+CPU units and restores cheaper deterministic NV12/P010 validation. Full-source
+SHA-256 authentication still runs at every segment boundary. It carries the
+deterministic ASH P06 CPU and Metal engine beside the supported Apple-native
+routes, multi-audio preservation,
 stable timing diagnostics, authenticated durable recovery, and an independent
 completed-video Compare player. Settings can move the durable cache to selected
 storage and remove inactive jobs or owned cache artifacts without deleting
@@ -30,10 +34,12 @@ Compare surfaces and is not current feature evidence._
 - Jobs are bookmark-backed and durable. Segment and temporal checkpoints
   support pause/resume, while launch recovery contains corrupt or foreign work.
 - Output is reopened and semantically verified before atomic publication.
-- One persistent development diagnostic journal captures processing,
-  checkpoint, timing, disk, audio-topology, and nested-error evidence and
-  exports the same records through **JSON…** or **Markdown…**. **App Logs…**
-  exports current-process unified logs.
+- One persistent development diagnostic journal retains detailed failures,
+  session and job identity, sparse progress and process samples, recovery, and
+  final publication. Progress separates source authentication, segment
+  processing, and checkpoint time. **JSON…** and **Markdown…** export the same
+  journal; **App Logs…** exports current-process unified logs. See
+  [Settings and Diagnostics](Settings-and-Diagnostics) for collection scope.
 - Upscale shows a live sampled processing preview without presenting it as a
   completed before/after review.
 - Compare accepts any two readable movies, or the last completed job, for
@@ -62,18 +68,18 @@ the locked five-candidate comparison ranked `candidate_v4` first:
 
 The quality results exceed the 105 minimum, and all three processing-time
 ratios are below the 0.80 maximum. The
-[sealed evidence set](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/m7-simulation-selection-2026-09-21)
+[sealed evidence set](https://github.com/flynn33/Mirmir/tree/ced723ef7f2304083356d41e14b3cd58d89f55d9/docs/v4/evidence/m7-simulation-selection-2026-09-21)
 contains the candidate captures, evaluator output, selection report, identity
 bindings, and a manifest sealing 1,372 artifacts.
 
 This result is intentionally limited to simulator candidate selection. M7 does
 not require physical hardware, notarization, shipping, or distribution, and it
-does not assert that version 1.4.5 has been publicly released. A historical
+does not assert that version 1.5.0 has been publicly released. A historical
 universal Apple Distribution TestFlight archive exists for 1.4.2 build 11 at
 `/Users/jimdaley/Library/Developer/Xcode/Archives/2026-10-01/Mirmir-1.4.2-11-TestFlight.xcarchive`.
 It has not been uploaded, installed, or shipped. The historical 1.4.1 build-10
-archive remains separate. The installed `/Applications/Mirmir.app` remains
-version 1.4.2 build 11.
+archive remains separate. The installed `/Applications/Mirmir.app` was checked
+on October 4 and is **1.4.5 (14)**; this source update does not install 1.5.0.
 
 Version 1.4.3 makes that shared source-clock policy exact-first: every exactly
 representable rational is returned exactly, while only an incommensurate value
@@ -83,7 +89,19 @@ may use an independently admitted adjacent floor or ceiling tick. A checked-in
 coordinator independently checks encoded primary-video sample count against the
 terminal decoded ordinal, so the clock rule cannot conceal a missing sample.
 
-Current source **1.4.5 (14)** is published at
+Current source **1.5.0 (15)** passed a clean full Debug run: **594 passed, zero
+failed, and four existing opt-in skips** out of 598 tests. A clean universal
+`arm64 x86_64` Release build passed. Both build logs contain zero warnings and
+errors; the correct GitHub project also showed **Build Succeeded** and **No
+Issues** in Xcode. The signed source is published at
+[`cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea`](https://github.com/flynn33/Mirmir/commit/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea).
+
+The historical hot-path replay and pre-existing P06 source-provenance gate
+remain unresolved. No evidence was resealed, and these checks do not establish
+full-movie throughput or close DV4-002. See
+[Testing and Verification](Testing-and-Verification).
+
+The historical 1.4.5 (14) source was published at
 [`3a1b3481a19106d895306c2f20b0833d27fabc9e`](https://github.com/flynn33/Mirmir/commit/3a1b3481a19106d895306c2f20b0833d27fabc9e).
 
 The historical 1.4.3 (12) source was published at
@@ -125,7 +143,7 @@ post-M7 map; select it to open the authoritative roadmap.
 - [Troubleshooting](Troubleshooting)
 
 The repository documents remain authoritative:
-[README](https://github.com/flynn33/Mirmir/blob/main/README.md),
-[Product Support](https://github.com/flynn33/Mirmir/blob/main/PRODUCT_SUPPORT.md),
+[README](https://github.com/flynn33/Mirmir/blob/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/README.md),
+[Product Support](https://github.com/flynn33/Mirmir/blob/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/PRODUCT_SUPPORT.md),
 [v4 Roadmap](https://github.com/flynn33/Mirmir/blob/main/DETERMINISTIC_ENGINE_V4_ROADMAP.md), and
-[Changelog](https://github.com/flynn33/Mirmir/blob/main/CHANGELOG.md).
+[Changelog](https://github.com/flynn33/Mirmir/blob/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/CHANGELOG.md).

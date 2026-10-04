@@ -1,12 +1,14 @@
 # Frequently Asked Questions
 
-## Is version 1.4.5 publicly released?
+## Is version 1.5.0 publicly released?
 
-No application release or binary distribution is asserted here. The current source identity is
-1.4.5 build 14 at published commit `3a1b3481a19106d895306c2f20b0833d27fabc9e`.
-The qualified source remains for the owner to build, sign, and distribute. A
-historical 1.4.2 build-11 universal Apple Distribution
-archive is signed and verified, but has not been uploaded or installed. A
+No 1.5.0 application release or binary distribution is asserted here. The
+current source target is 1.5.0 build 15. Its clean Debug and universal Release
+checks passed, and the signed source is published at
+[`cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea`](https://github.com/flynn33/Mirmir/commit/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea).
+The installed `/Applications/Mirmir.app` was checked on October 4 as 1.4.5 (14).
+Source publication and binary distribution are separate actions. A historical
+1.4.2 build-11 universal Apple Distribution archive is signed and verified, but has not been uploaded or installed. A
 historical 1.4.1 build-10 local universal archive is signed
 with Apple Distribution and passes strict signature verification, but it has
 not been uploaded, notarized,
@@ -24,7 +26,7 @@ recorded a quality index of 122.792052 with a paired 95% lower bound of
 0.025213/0.026859/0.030117 and a 97.478689% total processing-time reduction.
 Those results clear the 105 quality minimum and 0.80 timing maximum. The
 manifest seals 1,372 artifacts. See the
-[full evidence](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/m7-simulation-selection-2026-09-21).
+[full evidence](https://github.com/flynn33/Mirmir/tree/ced723ef7f2304083356d41e14b3cd58d89f55d9/docs/v4/evidence/m7-simulation-selection-2026-09-21).
 
 This proves the simulator comparison only; no physical-hardware,
 notarization, shipping, distribution, or public-release claim follows.
@@ -75,8 +77,8 @@ four-tick difference as adjacent. The durable coordinator separately compares
 the encoded primary-video sample inventory with the terminal decoded ordinal,
 so accepting the exact timestamp does not accept a missing final sample.
 
-The installed 1.4.2 build-11 app predates the 1.4.3 source repair. The
-historical Ferris job had 148,140 committed frames and a 36-frame remainder;
+These source and fixture checks do not establish a completed large-media job.
+The historical Ferris job had 148,140 committed frames and a 36-frame remainder;
 its cached data was removed in the owner-authorized October 1 clear.
 
 ## Is the Upscale processing preview the completed split player?
@@ -94,6 +96,16 @@ a 256 MiB limit; **App Logs…** exports current-process unified logs with a
 ordinary forensic error prose while rejecting credential-shaped values,
 security bookmarks, and media bytes. See
 [Settings and Diagnostics](Settings-and-Diagnostics).
+
+## What changed in 1.5.0 efficiency diagnostics?
+
+Validated diagnostic history is reused while the journal revision is unchanged.
+Duplicate checkpoint successes are omitted, and active progress/process records
+are sparse. Failures retain detailed context. Summaries split source
+authentication, engine processing, and checkpoint time; process CPU uses the
+correct Mach units. NV12/P010 validation is cheaper and source hashing avoids
+buffer copies, but the full-source read and SHA-256 hash still repeat at each
+segment boundary. A restored one-hour full-movie runtime has not been verified.
 
 ## What media does deterministic v4 handle?
 

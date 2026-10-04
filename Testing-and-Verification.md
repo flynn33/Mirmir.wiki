@@ -6,9 +6,50 @@ satisfy another.
 
 ## Current-project verification
 
-The current source target is version 1.4.5 build 14 at commit
-`3a1b3481a19106d895306c2f20b0833d27fabc9e`. The verification below is
-historical 1.4.3 evidence. The 1.4.1 documentation
+The current source target is **1.5.0 build 15**, published at signed source commit
+[`cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea`](https://github.com/flynn33/Mirmir/commit/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea).
+Fresh verification on October 4, 2026:
+
+| Current 1.5.0 check | Observed result |
+| --- | --- |
+| Clean full macOS Debug scheme | 598 total: 594 passed, 0 failed, 4 existing opt-in skips |
+| Clean universal Release build | Passed for `arm64 x86_64` |
+| Build diagnostics | Debug and Release logs each contain 0 errors and 0 warnings |
+| Xcode project UI | Correct GitHub project showed **Build Succeeded** and **No Issues** at 13:09 |
+| Version tests | 9/9 passed |
+| Roadmap tests | 5/5 passed |
+| Source attribution workflow | [Run 37224011299](https://github.com/flynn33/Mirmir/actions/runs/37224011299) passed for `cc0f9b2` |
+| Source roadmap workflow | [Run 37224011347](https://github.com/flynn33/Mirmir/actions/runs/37224011347) passed for `cc0f9b2` |
+
+The project omits unused App Intents metadata-extraction tasks. These are
+source/build checks; no 1.5.0 archive or replacement of the installed app was
+performed.
+
+The update covers validated journal-history reuse and revision fences, sparse
+active-work telemetry and progress, Mach CPU conversion, cumulative segment
+phase fields, and NV12/P010 invalid-input validation with CPU/Metal parity.
+Full-source hashing still occurs at each segment boundary. No matched
+full-length throughput run or official DV4-002 performance receipt is claimed.
+The historical hot-path benchmark replay remains 12 of 13 passing with an
+engine-source manifest mismatch. Separately,
+`repository_identity_v4.verify_runtime_bundle` rejects both this tree and the
+unchanged 1.4.5 commit with `runtime source revision does not match production
+source closure`. This pre-existing P06 provenance gate remains unresolved.
+Runtime assets and historical benchmark evidence were not resealed.
+
+The isolated optimized append harness used 7,999 exported records in a
+14,485,728-byte journal and measured three durable appends per version.
+Mean append wall time fell from 5.23475 seconds to 5.23086 milliseconds. The
+paired 1920×816 → 2880×1224 NV12 scaler medians changed from 20.137 to
+17.516 milliseconds for CPU and from 15.761 to 12.563 milliseconds for Metal.
+The append harness verified byte-identical journals and counters; the scaler
+harness verified equal visible output, including CPU/Metal equality. These are
+isolated operation measurements, not full-engine or full-movie throughput.
+Commands, source bindings, and local result paths are recorded in
+[current qualification status](https://github.com/flynn33/Mirmir/blob/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/docs/v4/CURRENT_QUALIFICATION_STATUS.md).
+
+The tables below retain their historical 1.4.3 scope. The 1.4.5 source checkpoint
+was `3a1b3481a19106d895306c2f20b0833d27fabc9e`; the 1.4.1 documentation
 checkpoint was `bccf212974d1fab8149978b648674b7051d80de0`; the earlier
 clock-policy repair checkpoint is
 `888085816b22bb2624e8b45a45d9a4f15adeba85`.
@@ -63,9 +104,9 @@ After the isolated fixture passed, an owner-authorized maintenance run removed 1
 finished and four unfinished live records and cleared owned cache data through
 the same view-model methods. The then-installed 1.4.1 build-10 app reopened the
 same root with zero jobs and **Choose Location…** enabled. It was not replaced
-during that maintenance. The current `/Applications/Mirmir.app` is 1.4.2 build
-11. The build-10 archive remains historical; the build-11 archive contains the
-earlier source repair.
+during that maintenance. The build-10 and build-11 archives remain historical.
+The installed `/Applications/Mirmir.app` was checked on October 4 as 1.4.5 (14);
+it was not replaced by this 1.5.0 source update.
 
 The historical installed-app job failed at
 `dv4_timing_054_cm_time_not_exactly_representable` while processing the final
@@ -104,7 +145,7 @@ artifact mutation was rejected. See the
 [source evidence](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/1.3.2-conformance-remediation-2026-09-23).
 
 That 493-test source run, non-distribution universal build, and P06 identity are a
-historical 1.3.2 baseline. They must not be reported as the current 1.4.5 result.
+historical 1.3.2 baseline. They must not be reported as the current 1.5.0 result.
 
 ## Hosted control replay
 
@@ -121,7 +162,7 @@ also passed for the same source commit.
 
 This hosted replay proved that the 1.3.2 qualification controls and checked-in
 identities executed under the frozen toolchain. It does not replace either the
-completed simulator candidate-selection evidence below or the current 1.4.5
+completed simulator candidate-selection evidence below or the current 1.5.0
 source qualification described above.
 
 ## Prepared-candidate control snapshot
@@ -178,7 +219,7 @@ commit `ce780af87107d90142d860f328dca4a72fea3047` selected `candidate_v4`.
 | Total processing-time reduction | at least 20% | 97.478689% |
 
 The full
-[M7 evidence directory](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/m7-simulation-selection-2026-09-21)
+[M7 evidence directory](https://github.com/flynn33/Mirmir/tree/ced723ef7f2304083356d41e14b3cd58d89f55d9/docs/v4/evidence/m7-simulation-selection-2026-09-21)
 contains the sealed inputs, raw captures, reports, source/toolchain bindings,
 and manifest needed to replay and verify the decision. The manifest seals
 1,372 artifacts.
@@ -197,6 +238,6 @@ evidence. If the owner later undertakes notarization or distribution, those
 activities require their own contemporaneous evidence and do not reopen M7.
 
 Contracts:
-[post-M7 build/test evidence](https://github.com/flynn33/Mirmir/blob/main/docs/v4/POST_M7_BUILD_TEST_EVIDENCE_V1.md)
+[current qualification status](https://github.com/flynn33/Mirmir/blob/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/docs/v4/CURRENT_QUALIFICATION_STATUS.md)
 and
-[P06/qualification index](https://github.com/flynn33/Mirmir/blob/main/docs/v4/POST_M7_P06_AND_QUALIFICATION_INDEX_V1.md).
+[development diagnostics](https://github.com/flynn33/Mirmir/blob/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/docs/DEVELOPMENT_DIAGNOSTICS.md).
