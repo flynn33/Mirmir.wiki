@@ -34,6 +34,13 @@ prior source-luma frame are bounded. Scene cuts, seeks, discontinuities,
 format/color changes, cadence changes, and dynamic HDR changes invoke the
 declared reset or spatial-fallback behavior.
 
+Version 1.6.0 partitions independent motion blocks into bounded parallel
+batches, then combines vectors and integer evidence in fixed row-major order.
+Both source-luma and reconstructed-output matching retain their existing
+candidate tie rules. Frames and history updates remain sequential. Scoped
+user-initiated activities protect active work from App Nap and allow display
+sleep. See [Deterministic Motion Parallelism](Deterministic-Motion-Parallelism).
+
 ## Qualification status
 
 Implementation and source-level conformance are landed in 1.3.0. M7 is complete

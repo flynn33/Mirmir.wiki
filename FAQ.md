@@ -1,12 +1,16 @@
 # Frequently Asked Questions
 
-## Is version 1.5.0 publicly released?
+## Is version 1.6.0 publicly released?
 
-No 1.5.0 application release or binary distribution is asserted here. The
-current source target is 1.5.0 build 15. Its clean Debug and universal Release
-checks passed, and the signed source is published at
+No 1.6.0 binary distribution is asserted here. The current source target is
+1.6.0 build 16. Final native Debug and Release suites passed with zero failures;
+the universal Release app passed with zero compiler warnings and errors. The
+corrected native 66-frame 1080p-to-4K workflow, 35/35 independent output checks,
+and optimized motion benchmark passed. Source is published on `main` at [817f1f2](https://github.com/flynn33/Mirmir/commit/817f1f2f56f5b59a5d36818505c368e12069bf48).
+The historical signed 1.5.0 source was published at
 [`cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea`](https://github.com/flynn33/Mirmir/commit/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea).
-The installed `/Applications/Mirmir.app` was checked on October 4 as 1.4.5 (14).
+The installed `/Applications/Mirmir.app` was checked on October 6 as 1.5.0 (15).
+The 1.6.0 validation bundle is separate and does not replace that installation.
 Source publication and binary distribution are separate actions. A historical
 1.4.2 build-11 universal Apple Distribution archive is signed and verified, but has not been uploaded or installed. A
 historical 1.4.1 build-10 local universal archive is signed
@@ -106,6 +110,23 @@ authentication, engine processing, and checkpoint time; process CPU uses the
 correct Mach units. NV12/P010 validation is cheaper and source hashing avoids
 buffer copies, but the full-source read and SHA-256 hash still repeat at each
 segment boundary. A restored one-hour full-movie runtime has not been verified.
+
+## What changed in 1.6.0 motion processing?
+
+Independent blocks share immutable input and run in bounded parallel batches.
+Their motion vectors and integer evidence are combined in fixed row-major
+order; candidate ties, rounding, and temporal history retain the serial
+contract. Scoped user-initiated process activities protect active work from
+App Nap while allowing the display to sleep. Pausing or finishing ends the
+activity; resume starts a new one. See
+[Deterministic Motion Parallelism](Deterministic-Motion-Parallelism) for current
+verification and limits. Higher worker counts do not imply proportional
+speedup or a prescribed CPU clock.
+
+The same feature update recognizes exact NTSC cadence from narrowly qualified
+rounded metadata on short tracks. Strict decoded cadence validation still
+rejects nonadjacent timestamps and genuine gaps; the planner correction does
+not relax terminal source completeness.
 
 ## What media does deterministic v4 handle?
 

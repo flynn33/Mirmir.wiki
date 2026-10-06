@@ -29,7 +29,7 @@ processing do not establish rights to the underlying content.
 
 ## Release status
 
-Current source version 1.5.0 build 15, the historical 1.4.2 build-11 and 1.4.1
+Current source version 1.6.0 build 16, the historical 1.4.2 build-11 and 1.4.1
 build-10 Apple Distribution archives, and the historical signed 1.3.0 build 3
 archive do not by themselves constitute a public release. The historical Apple
 Distribution archives have not been uploaded or installed over

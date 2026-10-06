@@ -45,8 +45,12 @@ flowchart LR
    while rejecting credential-shaped values and media bytes.
 
 Apple-native routes retain their framework-controlled scheduling.
-Deterministic resource allocation is a post-first-release target and is not
-part of the version 1.4.0 product contract.
+Version 1.6.0 partitions deterministic motion matching into bounded parallel
+block batches. Completion order does not affect vector order, integer
+reductions, or history. Frames, source/output motion phases, and checkpoint
+commits remain ordered. Active work holds scoped user-initiated process
+activities; waiting work does not. See
+[Deterministic Motion Parallelism](Deterministic-Motion-Parallelism).
 
 ## Determinism boundary
 
@@ -69,7 +73,12 @@ builder-source identity
 ## Current qualification boundary
 
 The engine implementation originally landed in version 1.3.0; the current
-source identity is version 1.5.0 build 15. M7 is complete under its headless
+source identity is version 1.6.0 build 16. Final native Debug and Release
+suites passed with zero failures, and the universal Release app passed with
+zero compiler warnings and errors. The corrected native 66-frame
+1080p-to-4K workflow completed with 35/35 independent output checks, and
+optimized motion benchmarks retained identical fields. Source is published on `main` at [817f1f2](https://github.com/flynn33/Mirmir/commit/817f1f2f56f5b59a5d36818505c368e12069bf48). See
+[Testing and Verification](Testing-and-Verification). M7 is complete under its headless
 XCTest frame-simulator scope: the five-candidate run for source commit
 `ce780af87107d90142d860f328dca4a72fea3047` selected `candidate_v4`, with a
 quality index of 122.792052, a paired 95% lower bound of 122.312761, and
@@ -77,8 +86,8 @@ total/median/p95 processing-time ratios of 0.025213/0.026859/0.030117. The
 total processing-time reduction was 97.478689%.
 
 The [sealed simulator evidence](https://github.com/flynn33/Mirmir/tree/ced723ef7f2304083356d41e14b3cd58d89f55d9/docs/v4/evidence/m7-simulation-selection-2026-09-21)
-is the 1,372-artifact qualification record. The current P06 source-provenance
-gate rejects both the unchanged 1.4.5 source and the 1.5.0 tree because their
+is the 1,372-artifact qualification record. The historical P06 source-provenance
+gate rejected both the unchanged 1.4.5 source and the 1.5.0 tree because their
 production source closures differ from the packaged revision. That gate remains
 open; passing build and behavior tests does not close it. M7 does not require
 or establish physical-device behavior, notarization, shipping, or distribution. The signed
@@ -114,7 +123,8 @@ back durable queue state after cleanup. Isolated tests verified completed,
 failed, cancelled, paused, and contained job removal and the empty-queue
 location gate. The owner-authorized live cache clear used the then-installed
 1.4.1 build-10 app. The installed `/Applications/Mirmir.app` was checked on
-October 4 as 1.4.5 (14) and is separate from the 1.5.0 source update.
+October 4 as 1.4.5 (14); that historical observation is separate from current
+source verification.
 
 Version 1.4.3 makes clock conversion exact-first at the shared
 `MediaClockConversionPolicyV4` boundary. Every value representable on the
@@ -132,4 +142,11 @@ validation, and source hashing avoids buffer copies. Full-source authentication
 still occurs at every segment boundary; no full-movie throughput result follows
 from the isolated append or scaler measurements.
 
-Source: [v4 roadmap](https://github.com/flynn33/Mirmir/blob/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/DETERMINISTIC_ENGINE_V4_ROADMAP.md).
+Version 1.6.0 adds bounded parallel motion matching and scoped processing
+activities without reverting the exact cadence policy or parallelizing frame
+history. Both CPU and Metal retain their declared spatial executor. Short NTSC
+tracks with rounded average-rate metadata now resolve to exact `1001/24000`
+cadence only with distinguishing fine-clock evidence. Decoded cadence remains
+strict: nonadjacent timestamps and real gaps still fail.
+
+Source: [v4 roadmap](https://github.com/flynn33/Mirmir/blob/main/DETERMINISTIC_ENGINE_V4_ROADMAP.md).

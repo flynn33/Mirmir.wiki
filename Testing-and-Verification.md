@@ -6,11 +6,81 @@ satisfy another.
 
 ## Current-project verification
 
-The current source target is **1.5.0 build 15**, published at signed source commit
+The current source target is **1.6.0 build 16**. Final native Debug and Release
+suites passed on macOS 27.0.1, `arm64`, **My Mac**. The universal Release app
+build passed for `arm64 x86_64`. Both test-build logs and the universal build
+log contain zero compiler warnings and errors; warnings were treated as errors.
+Source is published on `main` at
+[817f1f2](https://github.com/flynn33/Mirmir/commit/817f1f2f56f5b59a5d36818505c368e12069bf48)
+through [PR #50](https://github.com/flynn33/Mirmir/pull/50), which contains signed
+implementation [ebde383](https://github.com/flynn33/Mirmir/commit/ebde38364a2582b6a601c00830c6faac4d3ae07e).
+Attribution and roadmap checks passed, and Jim Daley merged without an admin
+bypass. These results document source publication; binary distribution remains
+separate. The verified scope includes:
+
+- warning-free macOS **My Mac** Debug tests and universal Release build;
+- exact serial/parallel matching, worker limits, candidate ties, scene cuts,
+  repeatability, checkpoint/resume, and sequential frame history;
+- narrow short-NTSC metadata recognition while preserving rejection of
+  nonadjacent decoded timestamps, contradictory rates, and coarse clocks;
+- preserved pass-through PCM sample clocks, exact planned edit boundaries,
+  fractional-rate native clocks, unchanged non-PCM clock selection, and checked
+  movie-clock overflow;
+- real finalized deterministic CPU/Metal jobs with independent decoded-frame,
+  exact timing, dimensions, and preserved-audio checks; and
+- processing activity ownership through planning, processing, finalization,
+  resume, and recovery, with release on success, pause, cancel, and failure.
+
+The installed `/Applications/Mirmir.app` was verified on October 6 as
+**1.5.0 (15)**. The current **1.6.0 (16)** validation bundle is separate and does
+not replace that installation.
+
+Mirmir is a macOS target; iOS Simulator destinations are incompatible. The M7
+headless frame simulator remains a separate qualification harness. See
+[Deterministic Motion Parallelism](Deterministic-Motion-Parallelism).
+
+Native controls reproduced the 66-frame PCM completion failure independently
+of motion matching: a 22,500-tick movie clock exposed 132,131 of 132,132 PCM
+samples and the exact failing sample-stream digest. A 720,000-tick clock plus
+planned PCM edit reapplication preserved all samples, the source digest, and
+the declared movie end. These controls establish the mechanism. The corrected
+native production workflow then passed its 1080p-to-4K completion test. See
+[Media Clock Conversion Policy](Media-Clock-Conversion-Policy).
+
+| Executed current check | Observed result |
+| --- | --- |
+| Native production durable workflow | 1 passed, 0 failures in 22.0 seconds; synthetic 66-frame 1920×1080 source to 3840×2160 MOV using deterministic Metal, two committed segments, 66 output encoded/decoded frames, one audio track reported preserved |
+| Independent production output | 35/35 ffprobe/ffmpeg checks passed: 66 decoded frames, 4K geometry, NTSC ordinal timing, BT.709 metadata, and all 132,132 PCM samples with identical decoded bytes |
+| Optimized motion analysis | Five paired measurements per geometry with 14 workers; serial/parallel median ratios 6.456580× at 1920×816 and 6.477273× at 3840×1632; complete fields identical |
+| Final full Debug suite | 633 total: 628 passed, 0 failed, 5 opt-in skips |
+| Final full Release suite | 628 total: 623 passed, 0 failed, 5 opt-in skips |
+| Universal Release application | Build succeeded; 1.6.0 (16), `arm64 x86_64`, signature verified, no embedded XCTest bundle |
+| Build diagnostics | Warning-as-error builds; zero compiler warnings and errors in both test-build logs and universal build log |
+| Current Xcode Issue Navigator | Visual status unverified; no current **No Issues** display is claimed |
+
+The production check uses a short generated NTSC/PCM fixture and does not
+establish full-movie throughput or a restored one-hour completion time. The
+motion ratios cover only motion analysis. Raw timings and scope are in the
+[benchmark receipt](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/motion-parallelism-2026-10-06).
+The [native production receipt](https://github.com/flynn33/Mirmir/blob/main/docs/v4/evidence/motion-parallelism-2026-10-06/PRODUCTION_JOB.md)
+links the retained independent validation. Raw source/output video timestamps
+match at 62 of 66 ordinals; four differ by one 90 kHz tick while each remains
+the immediate floor or ceiling of the same exact NTSC ordinal. The report
+retains those differences and admits no general timestamp tolerance.
+
+An earlier untraced Release run of the 157-frame job produced a decoded H.264
+mismatch whose cause remains unexplained. Later traced CPU/Metal runs and
+repeats decoded identically. Strict checks were retained, and the final full
+Debug and Release suites passed. This remains a qualification boundary; these
+results do not establish completion or throughput for the unfinished full movie.
+
+## Historical 1.5.0 verification
+
+The historical source target **1.5.0 build 15** was published at signed source commit
 [`cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea`](https://github.com/flynn33/Mirmir/commit/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea).
 Fresh verification on October 4, 2026:
 
-| Current 1.5.0 check | Observed result |
+| Historical 1.5.0 check | Observed result |
 | --- | --- |
 | Clean full macOS Debug scheme | 598 total: 594 passed, 0 failed, 4 existing opt-in skips |
 | Clean universal Release build | Passed for `arm64 x86_64` |
@@ -106,7 +176,7 @@ the same view-model methods. The then-installed 1.4.1 build-10 app reopened the
 same root with zero jobs and **Choose Location…** enabled. It was not replaced
 during that maintenance. The build-10 and build-11 archives remain historical.
 The installed `/Applications/Mirmir.app` was checked on October 4 as 1.4.5 (14);
-it was not replaced by this 1.5.0 source update.
+it was not replaced by the historical 1.5.0 source update.
 
 The historical installed-app job failed at
 `dv4_timing_054_cm_time_not_exactly_representable` while processing the final
@@ -145,7 +215,7 @@ artifact mutation was rejected. See the
 [source evidence](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/1.3.2-conformance-remediation-2026-09-23).
 
 That 493-test source run, non-distribution universal build, and P06 identity are a
-historical 1.3.2 baseline. They must not be reported as the current 1.5.0 result.
+historical 1.3.2 baseline. They must not be reported as the current 1.6.0 result.
 
 ## Hosted control replay
 
@@ -162,7 +232,7 @@ also passed for the same source commit.
 
 This hosted replay proved that the 1.3.2 qualification controls and checked-in
 identities executed under the frozen toolchain. It does not replace either the
-completed simulator candidate-selection evidence below or the current 1.5.0
+completed simulator candidate-selection evidence below or the current 1.6.0
 source qualification described above.
 
 ## Prepared-candidate control snapshot

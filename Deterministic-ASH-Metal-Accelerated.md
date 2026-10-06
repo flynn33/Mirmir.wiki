@@ -22,6 +22,14 @@ resources, plan, and device requirements. Reusable buffers and tiled schedules
 are bounded by the plan. Reductions and temporal state transitions remain
 ordering-independent and deterministic.
 
+Version 1.6.0 parallelizes the CPU motion searches shared by both deterministic
+routes. The spatial executor remains Metal; the change does not move motion
+search onto the GPU. Bounded workers share immutable frames and merge vectors
+in fixed row-major order before temporal reconstruction. Frame history stays
+sequential. Scoped user-initiated processing activities allow display sleep
+while protecting active work from App Nap. See
+[Deterministic Motion Parallelism](Deterministic-Motion-Parallelism).
+
 Deterministic resource allocation is a post-first-release target. The active
 Metal route executes the same canonical fixed-point plan without silently
 switching to another backend.

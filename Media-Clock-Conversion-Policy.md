@@ -1,7 +1,7 @@
 # Media Clock Conversion Policy
 
-Version 1.4.3 keeps media timing as exact rationals until an AVFoundation API
-requires a declared source, writer, encoder, or movie clock.
+Since version 1.4.3, Mirmir keeps media timing as exact rationals until an
+AVFoundation API requires a declared source, writer, encoder, or movie clock.
 
 ## Rule
 
@@ -25,6 +25,50 @@ Missing-frame detection belongs to the durable coordinator. It independently
 inventories encoded samples on the primary source-video track and requires the
 terminal decoded ordinal plus one to equal that inventory before finalization
 or recovery publication.
+
+## Version 1.6.0 short-track NTSC planning
+
+Short-track averaged-rate metadata can reflect a rounded terminal tick. The
+planner can choose exact `1001/24000` cadence when an unrounded minimum
+duration is exact or adjacent on a sufficiently fine clock that distinguishes
+NTSC from 24 fps, and the advertised frame period is within one clock tick of
+NTSC and closer to it than to the minimum tick. Other cadences and ambiguous
+coarse-clock metadata keep their existing fallback.
+
+This is a planning-metadata correction. The exact-or-adjacent decoded cadence
+validator and shared clock-conversion policy above are unchanged. Nonadjacent
+decoded timestamps remain errors. Encoded primary-video sample inventory and
+terminal completeness remain independent requirements. Current executed
+regression results are listed in [Testing and Verification](Testing-and-Verification).
+
+## Version 1.6.0 preserved PCM movie clock
+
+An observed 66-frame NTSC source contained 132,132 exact 48 kHz PCM samples.
+Its declared movie end `247748/90000` reduced to a 22,500-tick clock, which
+could not represent the PCM media end `132132/48000`. A native
+AVFoundation writer-only control with that coarse clock reopened with
+132,131 samples and the exact digest mismatch seen during product completion.
+Rewriting the video edit map was not needed to reproduce the loss.
+
+The migration executor refines the movie clock with preserved pass-through
+PCM sample clocks using a checked least common multiple. This case requires
+720,000 ticks per second. It also restores planned PCM edits when that
+refinement changes the writer's implicit edit, preserving the declared movie
+end as `1981984/720000`, exactly equal to `247748/90000`. Native controls
+preserved all 132,132 samples and the source sample-stream digest.
+
+The preserved clock includes the probed encoded-media timebase. Positive
+integer rates from PCM format descriptions also contribute for mixed-format
+tracks. Fractional nominal PCM rates retain the native stored clock without
+rounding the rate or adding an integer-rate restriction.
+
+This PCM-specific refinement leaves the general edit-map helper's media-clock
+independence and exact-or-adjacent video admission unchanged. Audio sample
+bytes, timing, and format must pass the same strict reopen checks. A corrected
+native 66-frame 1080p-to-4K production completion test passed, followed by
+35/35 independent ffprobe/ffmpeg output checks. Final native Debug and Release
+suites and the universal Release app build passed; see
+[Testing and Verification](Testing-and-Verification).
 
 ## Raven Forge site-057 case
 

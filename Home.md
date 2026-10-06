@@ -1,10 +1,16 @@
 # Mirmir
 
 Mirmir is a native macOS video upscaler built for explicit, local processing.
-Version **1.5.0 (build 15)** reduces diagnostic CPU work by reusing validated
-journal history and collecting sparse active-job summaries. It corrects process
-CPU units and restores cheaper deterministic NV12/P010 validation. Full-source
-SHA-256 authentication still runs at every segment boundary. It carries the
+Version **1.6.0 (build 16)** runs independent deterministic motion searches in
+bounded parallel batches, combines their results in fixed row-major order, and
+keeps frame history sequential. Scoped user-initiated activities protect active
+planning, processing, finalization, resume, and publication recovery from App
+Nap while permitting display sleep. It retains the 1.5.0 diagnostic efficiency
+changes and recognizes rounded short-track NTSC metadata without weakening
+decoded timing validation. It also preserves PCM sample clocks and planned
+audio edits during final migration. Full-source SHA-256 authentication still runs at
+every segment boundary. See
+[Deterministic Motion Parallelism](Deterministic-Motion-Parallelism). It carries the
 deterministic ASH P06 CPU and Metal engine beside the supported Apple-native
 routes, multi-audio preservation,
 stable timing diagnostics, authenticated durable recovery, and an independent
@@ -74,12 +80,14 @@ bindings, and a manifest sealing 1,372 artifacts.
 
 This result is intentionally limited to simulator candidate selection. M7 does
 not require physical hardware, notarization, shipping, or distribution, and it
-does not assert that version 1.5.0 has been publicly released. A historical
+does not assert that version 1.6.0 has been publicly released. A historical
 universal Apple Distribution TestFlight archive exists for 1.4.2 build 11 at
 `/Users/jimdaley/Library/Developer/Xcode/Archives/2026-10-01/Mirmir-1.4.2-11-TestFlight.xcarchive`.
 It has not been uploaded, installed, or shipped. The historical 1.4.1 build-10
 archive remains separate. The installed `/Applications/Mirmir.app` was checked
-on October 4 and is **1.4.5 (14)**; this source update does not install 1.5.0.
+on October 4 as **1.4.5 (14)**. On October 6, the installed app was verified as
+**1.5.0 (15)**. The new **1.6.0 (16)** validation bundle is separate; it does not
+replace the installed app.
 
 Version 1.4.3 makes that shared source-clock policy exact-first: every exactly
 representable rational is returned exactly, while only an incommensurate value
@@ -89,7 +97,17 @@ may use an independently admitted adjacent floor or ceiling tick. A checked-in
 coordinator independently checks encoded primary-video sample count against the
 terminal decoded ordinal, so the clock rule cannot conceal a missing sample.
 
-Current source **1.5.0 (15)** passed a clean full Debug run: **594 passed, zero
+Final **1.6.0 (16)** native suites passed: Debug 628 passed and Release 623
+passed, each with zero failures and five opt-in skips. The universal
+`arm64 x86_64` Release app build passed with zero compiler errors and warnings.
+A corrected native deterministic Metal workflow
+completed a synthetic 66-frame 1080p-to-4K MOV in two segments; independent
+output verification passed 35/35 checks. Optimized
+motion-analysis medians improved by 6.46× and 6.48× with identical fields;
+these are separate measurements with different scopes. Source is published on `main` at [817f1f2](https://github.com/flynn33/Mirmir/commit/817f1f2f56f5b59a5d36818505c368e12069bf48). See
+[Testing and Verification](Testing-and-Verification) for current results.
+
+Historical source **1.5.0 (15)** passed a clean full Debug run: **594 passed, zero
 failed, and four existing opt-in skips** out of 598 tests. A clean universal
 `arm64 x86_64` Release build passed. Both build logs contain zero warnings and
 errors; the correct GitHub project also showed **Build Succeeded** and **No
@@ -137,13 +155,14 @@ post-M7 map; select it to open the authoritative roadmap.
 - [User Workflow and Interface](User-Workflow-and-Interface)
 - [Settings and Diagnostics](Settings-and-Diagnostics)
 - [Cache Management](Cache-Management)
+- [Deterministic Motion Parallelism](Deterministic-Motion-Parallelism)
 - [Backend Catalog and Selection](Backend-Catalog-and-Selection)
 - [Media Format Support](Media-Format-Support)
 - [Testing and Verification](Testing-and-Verification)
 - [Troubleshooting](Troubleshooting)
 
 The repository documents remain authoritative:
-[README](https://github.com/flynn33/Mirmir/blob/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/README.md),
-[Product Support](https://github.com/flynn33/Mirmir/blob/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/PRODUCT_SUPPORT.md),
+[README](https://github.com/flynn33/Mirmir/blob/main/README.md),
+[Product Support](https://github.com/flynn33/Mirmir/blob/main/PRODUCT_SUPPORT.md),
 [v4 Roadmap](https://github.com/flynn33/Mirmir/blob/main/DETERMINISTIC_ENGINE_V4_ROADMAP.md), and
-[Changelog](https://github.com/flynn33/Mirmir/blob/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/CHANGELOG.md).
+[Changelog](https://github.com/flynn33/Mirmir/blob/main/CHANGELOG.md).

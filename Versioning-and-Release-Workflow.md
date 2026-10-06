@@ -8,13 +8,17 @@ it has been published.
 
 | Field | Value |
 | --- | --- |
-| Canonical marketing version | 1.5.0 |
-| Canonical build number (`BUILD_NUMBER`) | 15 |
-| Xcode `MARKETING_VERSION` | 1.5.0 |
-| Xcode `CURRENT_PROJECT_VERSION` | 15 |
+| Canonical marketing version | 1.6.0 |
+| Canonical build number (`BUILD_NUMBER`) | 16 |
+| Xcode `MARKETING_VERSION` | 1.6.0 |
+| Xcode `CURRENT_PROJECT_VERSION` | 16 |
 | Application bundle identifier | `com.mirmir.app` |
-| Current 1.5.0 published source | [`cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea`](https://github.com/flynn33/Mirmir/commit/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea) |
-| Installed application, checked October 4 | `/Applications/Mirmir.app` 1.4.5 (14) |
+| Current 1.6.0 source on `main` | [817f1f2](https://github.com/flynn33/Mirmir/commit/817f1f2f56f5b59a5d36818505c368e12069bf48) |
+| Signed 1.6.0 implementation commit | [ebde383](https://github.com/flynn33/Mirmir/commit/ebde38364a2582b6a601c00830c6faac4d3ae07e) |
+| Historical 1.5.0 published source | [`cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea`](https://github.com/flynn33/Mirmir/commit/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea) |
+| Installed application, checked October 6 | `/Applications/Mirmir.app` 1.5.0 (15) |
+| Current 1.6.0 validation bundle | Separate temporary build; not an installed replacement |
+| Historical installed application, checked October 4 | `/Applications/Mirmir.app` 1.4.5 (14) |
 | Historical version 1.4.5 published source | `3a1b3481a19106d895306c2f20b0833d27fabc9e` |
 | Version 1.4.2 published source checkpoint | `1298fef03d4273d40c0d60df8146956c6ce1b740` |
 | Clock-policy source repair checkpoint | `888085816b22bb2624e8b45a45d9a4f15adeba85` |
@@ -26,7 +30,7 @@ it has been published.
 | Historical Developer ID archive source checkpoint | `36b749d20b173eb324385cdae552a9698d5d74b9` |
 
 Current P06 asset identities are recorded in the
-[current qualification status](https://github.com/flynn33/Mirmir/blob/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/docs/v4/CURRENT_QUALIFICATION_STATUS.md).
+[current qualification status](https://github.com/flynn33/Mirmir/blob/main/docs/v4/CURRENT_QUALIFICATION_STATUS.md).
 The 1.4.3 hashes above retain their historical source scope.
 
 `VERSION` is the marketing-version authority and `BUILD_NUMBER` is the build
@@ -54,8 +58,8 @@ is idempotent. Fork pull requests receive no write authority.
 ```bash
 python3 script/update_version.py --check
 python3 script/test_update_version.py
-python3 script/update_version.py --set-version 1.5.0
-python3 script/update_version.py --set-build 15
+python3 script/update_version.py --set-version 1.6.0
+python3 script/update_version.py --set-build 16
 ```
 
 `--check` validates both version authorities without changing files.
@@ -64,7 +68,36 @@ python3 script/update_version.py --set-build 15
 updates `BUILD_NUMBER` plus every Xcode `CURRENT_PROJECT_VERSION` setting to
 that exact value.
 
-## Version 1.5.0 source update
+## Version 1.6.0 feature update
+
+Version 1.6.0 build 16 advances the feature component. Independent motion
+blocks execute in bounded parallel batches; fixed row-major result assembly,
+integer reduction, and candidate ties preserve the original motion semantics.
+Frames and temporal history remain sequential. Active work holds a scoped
+user-initiated process activity, which ends on completion, pause, cancellation,
+or failure and is reacquired for resume or publication recovery. Display sleep
+remains allowed. The planner also recognizes exact NTSC cadence from narrowly
+qualified rounded short-track metadata while keeping decoded timestamp
+validation unchanged. Final migration includes preserved pass-through PCM
+sample clocks and reapplies planned audio edits when refining the movie clock.
+
+Final native suites passed: Debug 628 passed, 0 failed, 5 opt-in skips;
+Release 623 passed, 0 failed, 5 opt-in skips. The universal Release app passed
+for `arm64 x86_64`, reports 1.6.0 (16), has a verified signature and no embedded
+XCTest bundle. Both test-build logs and the universal build log contain zero
+compiler warnings and errors. The corrected native 66-frame 1080p-to-4K production workflow
+passed, independent output verification passed 35/35 checks, and optimized
+motion benchmarks retained identical fields. Source was published on `main`
+at [817f1f2](https://github.com/flynn33/Mirmir/commit/817f1f2f56f5b59a5d36818505c368e12069bf48)
+through [PR #50](https://github.com/flynn33/Mirmir/pull/50), containing signed
+implementation [ebde383](https://github.com/flynn33/Mirmir/commit/ebde38364a2582b6a601c00830c6faac4d3ae07e).
+Jim Daley merged it normally after attribution and roadmap checks passed;
+no admin bypass was used. This records source publication only. See
+[Testing and Verification](Testing-and-Verification) and
+[Deterministic Motion Parallelism](Deterministic-Motion-Parallelism). No binary
+distribution claim follows from source synchronization.
+
+## Historical version 1.5.0 source update
 
 Version 1.5.0 build 15 reuses validated diagnostic history while the journal
 revision is unchanged, omits duplicate checkpoint successes, and stores sparse
@@ -145,7 +178,7 @@ removed 18 finished and four unfinished records through the product's deletion
 methods. The then-installed 1.4.1 build-10 app reopened with zero jobs and an
 enabled location chooser. These are historical maintenance observations.
 The installed `/Applications/Mirmir.app` was checked on October 4 as 1.4.5 (14);
-it is separate from the current 1.5.0 (15) source target.
+it is separate from the current 1.6.0 (16) source target.
 
 Version 1.4.1 build 10 uses a
 shared exact-or-admitted-adjacent media-clock policy for terminal and
@@ -191,6 +224,6 @@ operator should change it. Version automation also does not finalize release
 notes, build an archive, choose a signing identity, notarize, staple, tag,
 upload, publish, or certify shipping readiness.
 
-Sources: [VERSION](https://github.com/flynn33/Mirmir/blob/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/VERSION),
-[BUILD_NUMBER](https://github.com/flynn33/Mirmir/blob/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/BUILD_NUMBER), and
-[version script](https://github.com/flynn33/Mirmir/blob/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/script/update_version.py).
+Sources: [VERSION](https://github.com/flynn33/Mirmir/blob/main/VERSION),
+[BUILD_NUMBER](https://github.com/flynn33/Mirmir/blob/main/BUILD_NUMBER), and
+[version script](https://github.com/flynn33/Mirmir/blob/main/script/update_version.py).

@@ -5,7 +5,7 @@ the resources copied into that target, and the code reached by the shared
 `Mirmir` scheme. A tracked file is not product evidence unless the project
 includes it or a compiled source reaches it.
 
-## Version 1.5.0 source boundary
+## Version 1.6.0 source boundary
 
 The active project includes the v4 application bootstrap, deterministic CPU
 and Metal engine, P06 runtime loader and bundled assets, media/track planning,
@@ -13,11 +13,14 @@ AVFoundation migration and assembly, durable queue and recovery workflow,
 semantic output verification, separate Upscale and Compare surfaces,
 persistent diagnostic and application-log export, selectable durable-cache
 storage, inactive-job deletion, owned cache cleanup, and supporting
-Apple-native adapters.
+Apple-native adapters. The app and test targets also include the processing
+activity owner and its lifecycle tests. Both deterministic routes share bounded
+parallel motion matching with fixed-order assembly; frame and checkpoint
+history retain their sequential ownership.
 
 Important current settings are:
 
-- canonical `VERSION` 1.5.0 and `BUILD_NUMBER` 15, synchronized with the Xcode
+- canonical `VERSION` 1.6.0 and `BUILD_NUMBER` 16, synchronized with the Xcode
   marketing and current-project versions;
 - macOS deployment target 15.4;
 - application bundle identifier `com.mirmir.app`;
@@ -45,7 +48,19 @@ That result is bounded to the simulator contract and must not be expanded into
 a physical-device, notarization, shipping, distribution, or public-release
 claim.
 
-Version 1.5.0 build 15 adds validated diagnostic-history reuse, sparse useful
+Version 1.6.0 build 16 adds bounded parallel motion search and scoped App Nap
+protection. It also recognizes rounded short-track NTSC planning metadata
+while retaining strict decoded cadence validation and preserves PCM samples
+and planned edits during final migration. Final native Debug and Release
+suites passed with zero failures; the universal Release app passed for
+`arm64 x86_64` with zero compiler warnings and errors. The corrected native
+production workflow completed a synthetic 66-frame 1080p-to-4K MOV with 35/35
+independent output checks; optimized motion benchmarks retained identical
+fields. Source is published on `main` at [817f1f2](https://github.com/flynn33/Mirmir/commit/817f1f2f56f5b59a5d36818505c368e12069bf48). See
+[Deterministic Motion Parallelism](Deterministic-Motion-Parallelism) and
+[Testing and Verification](Testing-and-Verification).
+
+Historical version 1.5.0 build 15 added validated diagnostic-history reuse, sparse useful
 collection, corrected Mach CPU units, cheaper NV12/P010 input validation, and
 source hashing without per-chunk copies. Full-source authentication still runs
 at every segment boundary. Fresh clean Debug verification passed 594 tests
@@ -90,8 +105,8 @@ distribution remain owner actions.
 
 ## Current source references
 
-- [Xcode project](https://github.com/flynn33/Mirmir/blob/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/Mirmir.xcodeproj/project.pbxproj)
-- [Application source](https://github.com/flynn33/Mirmir/tree/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/Mirmir)
-- [Tests](https://github.com/flynn33/Mirmir/tree/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/MirmirTests)
-- [Qualification contracts](https://github.com/flynn33/Mirmir/tree/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/docs/v4)
+- [Xcode project](https://github.com/flynn33/Mirmir/blob/main/Mirmir.xcodeproj/project.pbxproj)
+- [Application source](https://github.com/flynn33/Mirmir/tree/main/Mirmir)
+- [Tests](https://github.com/flynn33/Mirmir/tree/main/MirmirTests)
+- [Qualification contracts](https://github.com/flynn33/Mirmir/tree/main/docs/v4)
 - [Completed M7 evidence](https://github.com/flynn33/Mirmir/tree/ced723ef7f2304083356d41e14b3cd58d89f55d9/docs/v4/evidence/m7-simulation-selection-2026-09-21)
