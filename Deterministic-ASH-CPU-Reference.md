@@ -41,6 +41,15 @@ candidate tie rules. Frames and history updates remain sequential. Scoped
 user-initiated activities protect active work from App Nap and allow display
 sleep. See [Deterministic Motion Parallelism](Deterministic-Motion-Parallelism).
 
+Version 1.7.0 adds bounded CPU spatial-conditioning stripes on both routes.
+Immutable boundary rows and disjoint output ranges retain exact serial pixels
+and controls; frames and temporal publication remain ordered. The observed
+8.91× result at 3840×1632 measures this stage only. Fresh Debug and Release
+suites pass; the earlier decoded H.264 parity incident remains unexplained,
+and runtime source-identity qualification remains open. See
+[Deterministic Spatial Parallelism](Deterministic-Spatial-Parallelism) and
+[Testing and Verification](Testing-and-Verification).
+
 ## Qualification status
 
 Implementation and source-level conformance are landed in 1.3.0. M7 is complete

@@ -1,7 +1,18 @@
 # Mirmir
 
 Mirmir is a native macOS video upscaler built for explicit, local processing.
-Version **1.6.0 (build 16)** runs independent deterministic motion searches in
+Version **1.7.0 (build 17)** adds bounded parallel spatial conditioning on
+both deterministic routes. Disjoint row stripes and immutable boundary rows
+retain the serial integer stencil, rounding, pixels, and controls. At 3840×1632,
+five alternating pairs after warmup measured 91.325 ms serial and 10.248 ms
+with 14 workers, an **8.91× spatial-stage speedup**. Full-movie completion time
+remains unqualified. See [Deterministic Spatial Parallelism](Deterministic-Spatial-Parallelism).
+
+Source **1.7.0 (17)** is published on `main` at
+[9c1dcc8](https://github.com/flynn33/Mirmir/commit/9c1dcc848716471e12dc01b53a8a096bbba25f44),
+with a verified Jim Daley signature. Attribution and roadmap-tracker CI passed.
+
+It retains the 1.6.0 independent deterministic motion searches in
 bounded parallel batches, combines their results in fixed row-major order, and
 keeps frame history sequential. Scoped user-initiated activities protect active
 planning, processing, finalization, resume, and publication recovery from App
@@ -80,14 +91,17 @@ bindings, and a manifest sealing 1,372 artifacts.
 
 This result is intentionally limited to simulator candidate selection. M7 does
 not require physical hardware, notarization, shipping, or distribution, and it
-does not assert that version 1.6.0 has been publicly released. A historical
+does not assert that version 1.7.0 has been distributed as a binary. A historical
 universal Apple Distribution TestFlight archive exists for 1.4.2 build 11 at
 `/Users/jimdaley/Library/Developer/Xcode/Archives/2026-10-01/Mirmir-1.4.2-11-TestFlight.xcarchive`.
 It has not been uploaded, installed, or shipped. The historical 1.4.1 build-10
 archive remains separate. The installed `/Applications/Mirmir.app` was checked
 on October 4 as **1.4.5 (14)**. On October 6, the installed app was verified as
-**1.5.0 (15)**. The new **1.6.0 (16)** validation bundle is separate; it does not
-replace the installed app.
+**1.5.0 (15)**. The historical **1.6.0 (16)** validation bundle was separate; it does not
+replace the installed app. On October 7, readback confirmed installed
+`/Applications/Mirmir.app` **1.6.0 (16)**, the original Ferris process still
+present, and its job head readable. The **1.7.0 (17)** validation build remains
+separate; the active app was not replaced.
 
 Version 1.4.3 makes that shared source-clock policy exact-first: every exactly
 representable rational is returned exactly, while only an incommensurate value
@@ -97,15 +111,53 @@ may use an independently admitted adjacent floor or ceiling tick. A checked-in
 coordinator independently checks encoded primary-video sample count against the
 terminal decoded ordinal, so the clock rule cannot conceal a missing sample.
 
-Final **1.6.0 (16)** native suites passed: Debug 628 passed and Release 623
+Retained spatial-candidate evidence was recorded on October 7 before version
+alignment. Native Debug passed **635 tests, zero failures, six opt-in skips**.
+Release passed **630 tests, one failure, five opt-in skips**. All 156 pre-encoder
+frames match in the retained strict H.264 comparison; decoded ordinals 125–148
+and 154 differ. Four traced repeats match, and the cause remains unknown.
+The passing fresh Release run below does not identify or repair this earlier
+incident. Forced parallel/reference
+spatial tests retain full pixel/control equality, including all 256 ASH states
+and native movie dimensions. The unsealed development quality replay matched
+all 840 baseline artifacts, but its 64×48 planes use the serial path. The
+runtime source-identity gate and stale frozen capture-observer locks remain
+open; assets, trust constants, assertions, and historical seals were not
+changed to force qualification. See [Testing and Verification](Testing-and-Verification)
+and [Known Issues](https://github.com/flynn33/Mirmir/blob/main/KNOWN_ISSUES.md).
+
+Fresh **1.7.0 (17)** native test builds and the universal production Release
+build passed with zero compiler warnings or errors. The production app has
+both arm64 and x86_64 slices, the original bundle identifier, and a verified
+strict signature. The actual Xcode Any Mac build succeeded at 2:04 PM on
+October 7 with an empty unfiltered Issue Navigator. Build success does not
+close the retained parity or runtime source-binding issues.
+
+The fresh version-aligned default Debug suite passed **635 tests, zero failures,
+six skips** out of 641. Fresh default Release passed **630 tests, zero failures,
+six skips** out of 636. Both report no runtime warnings. The explicitly
+enabled one-frame 4096×2160 → 8192×4320 CPU allocation gate passed **1/1**, with
+no failures, skips, or reported runtime warnings. It is separate from 8K Metal
+and full-movie qualification. The retained failed Release run remains
+unexplained despite the passing fresh suites.
+
+Actual pre-change/current optimized binaries independently confirmed the stage
+gain across ten alternating pairs after five warmups: **99.776 → 12.518 ms
+(7.971×)** at 3840×1632 and **21.922 → 3.175 ms (6.905×)** at 1920×816. Pixels,
+controls, and output digests match. Ferris remained active with no build/test
+overlap. This and the original five-pair 8.91× observation are fixture results,
+not guaranteed movie multipliers. See
+[independent validation](https://github.com/flynn33/Mirmir/blob/main/docs/v4/evidence/spatial-parallelism-2026-10-07/INDEPENDENT_VALIDATION.md).
+
+Historical **1.6.0 (16)** native suites passed: Debug 628 passed and Release 623
 passed, each with zero failures and five opt-in skips. The universal
 `arm64 x86_64` Release app build passed with zero compiler errors and warnings.
 A corrected native deterministic Metal workflow
 completed a synthetic 66-frame 1080p-to-4K MOV in two segments; independent
 output verification passed 35/35 checks. Optimized
 motion-analysis medians improved by 6.46× and 6.48× with identical fields;
-these are separate measurements with different scopes. Source is published on `main` at [817f1f2](https://github.com/flynn33/Mirmir/commit/817f1f2f56f5b59a5d36818505c368e12069bf48). See
-[Testing and Verification](Testing-and-Verification) for current results.
+these are separate measurements with different scopes. Source was published on `main` at [817f1f2](https://github.com/flynn33/Mirmir/commit/817f1f2f56f5b59a5d36818505c368e12069bf48). See
+[Testing and Verification](Testing-and-Verification) for the dated results and current limits.
 
 Historical source **1.5.0 (15)** passed a clean full Debug run: **594 passed, zero
 failed, and four existing opt-in skips** out of 598 tests. A clean universal
@@ -155,6 +207,7 @@ post-M7 map; select it to open the authoritative roadmap.
 - [User Workflow and Interface](User-Workflow-and-Interface)
 - [Settings and Diagnostics](Settings-and-Diagnostics)
 - [Cache Management](Cache-Management)
+- [Deterministic Spatial Parallelism](Deterministic-Spatial-Parallelism)
 - [Deterministic Motion Parallelism](Deterministic-Motion-Parallelism)
 - [Backend Catalog and Selection](Backend-Catalog-and-Selection)
 - [Media Format Support](Media-Format-Support)

@@ -4,13 +4,75 @@ Mirmir separates implementation tests, simulator candidate qualification,
 archive audit, and any later shipping work. Passing one layer does not silently
 satisfy another.
 
-## Current-project verification
+## Current 1.7.0 source qualification
 
-The current source target is **1.6.0 build 16**. Final native Debug and Release
+The current source target is **1.7.0 build 17**. October 7 spatial-candidate
+receipts precede this version-only alignment; fresh publication build receipts
+are separate. The retained evidence is:
+
+Fresh 1.7.0 (17) native Debug/Release test builds and the universal production
+Release build succeeded with zero compiler warnings or errors. The signed app
+reports 1.7.0 (17), keeps `com.mirmir.app`, contains arm64 and x86_64, and passes
+strict/deep signature verification. The actual repository project built in
+Xcode for **Any Mac (arm64, x86_64)** at 2:04 PM on October 7; the unfiltered
+Issue Navigator was empty. These build results are separate from the retained
+strict parity failure and runtime source-identity issue.
+
+October 7 installed-app readback confirmed `/Applications/Mirmir.app`
+**1.6.0 (16)**, with the original Ferris process present and its job head
+readable. The active app was not replaced; the 1.7.0 validation build is
+separate. The local output-only receipt is
+`output/publication-1.7.0-17-2026-10-07/ferris-preservation.json`.
+
+The fresh default **1.7.0 (17)** Debug suite passed **635 tests, zero failures,
+six skips** (641 total). Fresh default Release passed **630 tests, zero failures,
+six skips** (636 total). Both report no runtime warnings. These passing runs do
+not identify or repair the earlier decoded H.264 parity incident. A separate explicit
+4096×2160 → 8192×4320 one-frame CPU allocation gate passed **1/1**, with no
+failures, skips, or reported runtime warnings. This is an allocation check on
+the CPU path; it does not qualify 8K Metal or movie throughput. See the
+[publication receipt](https://github.com/flynn33/Mirmir/blob/main/docs/v4/evidence/spatial-parallelism-2026-10-07/publication-verification.json).
+
+Independent actual pre-change/current optimized binaries confirmed the spatial
+stage improvement across ten alternating pairs after five warmups:
+99.776 → 12.518 ms (**7.971×**) at 3840×1632 and 21.922 → 3.175 ms (**6.905×**)
+at 1920×816, with equal pixels, controls, and cross-binary output digests.
+Ferris remained active with no build/test overlap. The original five-pair 8.91×
+observation is retained separately; neither measurement guarantees movie
+speedup. See
+[independent validation](https://github.com/flynn33/Mirmir/blob/main/docs/v4/evidence/spatial-parallelism-2026-10-07/INDEPENDENT_VALIDATION.md)
+and [raw receipt](https://github.com/flynn33/Mirmir/blob/main/docs/v4/evidence/spatial-parallelism-2026-10-07/independent-validation.json).
+
+| Retained pre-version candidate check | Observed result |
+| --- | --- |
+| Full native Debug | 635 passed, 0 failed, 6 opt-in skips |
+| Full native Release | 630 passed, 1 strict decoded H.264 parity failure, 5 opt-in skips |
+| Failure trace | All 156 pre-encoder frames match; decoded ordinals 125–148 and 154 differ; four traced repeats match; cause unknown |
+| Spatial conditioning | 3840×1632 median 91.325 ms serial / 10.248 ms with 14 workers, 8.91×, five alternating pairs after warmup; exact pixels and controls |
+| Forced spatial reference coverage | All 256 ASH states, uneven stripes, boundary impulses, extrema/ties, degenerate dimensions, invalid inputs/cancellation, reused and concurrently copied workspace, native movie planes |
+| Development-unsealed quality capture | 840/840 baseline candidate/ablation artifacts identical; same quality evaluation; 64×48 planes remain serial |
+| Runtime source identity | Exit 2; current source closure remains unbound |
+| Runtime-production attempt | Stale frozen capture-observer source/size locks; 16 of 17 checks passed; assets/trust constants unchanged |
+
+The strict parity assertion remains in place. Fresh Debug and Release suites
+passed as recorded above; the earlier failed run remains unexplained. No new
+sealed M7 selection, feature-length stability, or whole-movie speedup is claimed. The unmodified quality evaluator retains
+`releaseQualityGatePass=false`; this development replay lacks packaged/natural
+eligibility and uses historical P05 timing inputs. It does not exercise the
+parallel path, whose native forced-worker tests provide separate exact parity
+coverage. Historical seals and the adopted M7 scope remain intact.
+
+See [Deterministic Spatial Parallelism](Deterministic-Spatial-Parallelism),
+[portable receipts](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/spatial-parallelism-2026-10-07),
+and [current qualification status](https://github.com/flynn33/Mirmir/blob/main/docs/v4/CURRENT_QUALIFICATION_STATUS.md).
+
+## Historical 1.6.0 verification — October 6, 2026
+
+The historical source target was **1.6.0 build 16**. Final native Debug and Release
 suites passed on macOS 27.0.1, `arm64`, **My Mac**. The universal Release app
 build passed for `arm64 x86_64`. Both test-build logs and the universal build
 log contain zero compiler warnings and errors; warnings were treated as errors.
-Source is published on `main` at
+Source was published on `main` at
 [817f1f2](https://github.com/flynn33/Mirmir/commit/817f1f2f56f5b59a5d36818505c368e12069bf48)
 through [PR #50](https://github.com/flynn33/Mirmir/pull/50), which contains signed
 implementation [ebde383](https://github.com/flynn33/Mirmir/commit/ebde38364a2582b6a601c00830c6faac4d3ae07e).
@@ -32,7 +94,7 @@ separate. The verified scope includes:
   resume, and recovery, with release on success, pause, cancel, and failure.
 
 The installed `/Applications/Mirmir.app` was verified on October 6 as
-**1.5.0 (15)**. The current **1.6.0 (16)** validation bundle is separate and does
+**1.5.0 (15)**. The historical **1.6.0 (16)** validation bundle was separate and does
 not replace that installation.
 
 Mirmir is a macOS target; iOS Simulator destinations are incompatible. The M7
@@ -47,7 +109,7 @@ the declared movie end. These controls establish the mechanism. The corrected
 native production workflow then passed its 1080p-to-4K completion test. See
 [Media Clock Conversion Policy](Media-Clock-Conversion-Policy).
 
-| Executed current check | Observed result |
+| Historical October 6 check | Observed result |
 | --- | --- |
 | Native production durable workflow | 1 passed, 0 failures in 22.0 seconds; synthetic 66-frame 1920×1080 source to 3840×2160 MOV using deterministic Metal, two committed segments, 66 output encoded/decoded frames, one audio track reported preserved |
 | Independent production output | 35/35 ffprobe/ffmpeg checks passed: 66 decoded frames, 4K geometry, NTSC ordinal timing, BT.709 metadata, and all 132,132 PCM samples with identical decoded bytes |
@@ -56,7 +118,7 @@ native production workflow then passed its 1080p-to-4K completion test. See
 | Final full Release suite | 628 total: 623 passed, 0 failed, 5 opt-in skips |
 | Universal Release application | Build succeeded; 1.6.0 (16), `arm64 x86_64`, signature verified, no embedded XCTest bundle |
 | Build diagnostics | Warning-as-error builds; zero compiler warnings and errors in both test-build logs and universal build log |
-| Current Xcode Issue Navigator | Visual status unverified; no current **No Issues** display is claimed |
+| October 6 Xcode Issue Navigator | Visual status unverified; no current **No Issues** display is claimed |
 
 The production check uses a short generated NTSC/PCM fixture and does not
 establish full-movie throughput or a restored one-hour completion time. The
@@ -215,7 +277,7 @@ artifact mutation was rejected. See the
 [source evidence](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/1.3.2-conformance-remediation-2026-09-23).
 
 That 493-test source run, non-distribution universal build, and P06 identity are a
-historical 1.3.2 baseline. They must not be reported as the current 1.6.0 result.
+historical 1.3.2 baseline. They must not be reported as the current 1.7.0 result.
 
 ## Hosted control replay
 
@@ -232,7 +294,7 @@ also passed for the same source commit.
 
 This hosted replay proved that the 1.3.2 qualification controls and checked-in
 identities executed under the frozen toolchain. It does not replace either the
-completed simulator candidate-selection evidence below or the current 1.6.0
+completed simulator candidate-selection evidence below or the current 1.7.0
 source qualification described above.
 
 ## Prepared-candidate control snapshot

@@ -8,16 +8,18 @@ it has been published.
 
 | Field | Value |
 | --- | --- |
-| Canonical marketing version | 1.6.0 |
-| Canonical build number (`BUILD_NUMBER`) | 16 |
-| Xcode `MARKETING_VERSION` | 1.6.0 |
-| Xcode `CURRENT_PROJECT_VERSION` | 16 |
+| Canonical marketing version | 1.7.0 |
+| Canonical build number (`BUILD_NUMBER`) | 17 |
+| Xcode `MARKETING_VERSION` | 1.7.0 |
+| Xcode `CURRENT_PROJECT_VERSION` | 17 |
 | Application bundle identifier | `com.mirmir.app` |
-| Current 1.6.0 source on `main` | [817f1f2](https://github.com/flynn33/Mirmir/commit/817f1f2f56f5b59a5d36818505c368e12069bf48) |
+| Historical 1.6.0 source on `main` | [817f1f2](https://github.com/flynn33/Mirmir/commit/817f1f2f56f5b59a5d36818505c368e12069bf48) |
 | Signed 1.6.0 implementation commit | [ebde383](https://github.com/flynn33/Mirmir/commit/ebde38364a2582b6a601c00830c6faac4d3ae07e) |
 | Historical 1.5.0 published source | [`cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea`](https://github.com/flynn33/Mirmir/commit/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea) |
-| Installed application, checked October 6 | `/Applications/Mirmir.app` 1.5.0 (15) |
-| Current 1.6.0 validation bundle | Separate temporary build; not an installed replacement |
+| Current installation check, October 7 | `/Applications/Mirmir.app` 1.6.0 (16); original Ferris process present and job head readable; active app not replaced |
+| Current 1.7.0 validation build | Separate from the installed 1.6.0 application |
+| Historical installation check, October 6 | `/Applications/Mirmir.app` 1.5.0 (15) |
+| Historical 1.6.0 validation bundle | Separate temporary build; not an installed replacement |
 | Historical installed application, checked October 4 | `/Applications/Mirmir.app` 1.4.5 (14) |
 | Historical version 1.4.5 published source | `3a1b3481a19106d895306c2f20b0833d27fabc9e` |
 | Version 1.4.2 published source checkpoint | `1298fef03d4273d40c0d60df8146956c6ce1b740` |
@@ -58,8 +60,8 @@ is idempotent. Fork pull requests receive no write authority.
 ```bash
 python3 script/update_version.py --check
 python3 script/test_update_version.py
-python3 script/update_version.py --set-version 1.6.0
-python3 script/update_version.py --set-build 16
+python3 script/update_version.py --base-version 1.6.0 --bump feature-release
+python3 script/update_version.py --set-build 17
 ```
 
 `--check` validates both version authorities without changing files.
@@ -68,7 +70,44 @@ python3 script/update_version.py --set-build 16
 updates `BUILD_NUMBER` plus every Xcode `CURRENT_PROJECT_VERSION` setting to
 that exact value.
 
-## Version 1.6.0 feature update
+## Version 1.7.0 feature update
+
+Version 1.7.0 build 17 advances the feature component using the canonical
+version tool. Both deterministic routes add bounded parallel spatial
+conditioning with original boundary-row snapshots, worker-owned three-row
+rings, exact integer output, and joined completion. Frames, temporal history,
+source authentication, quality checks, output verification, and durable commits
+retain their existing contracts. The 3840×1632 spatial stage measured 91.325 ms
+serial versus 10.248 ms with 14 workers across five alternating pairs after
+warmup: **8.91×**, with exact pixels and controls.
+
+Fresh 1.7.0 (17) native Debug/Release test builds and the universal production
+Release build succeeded with zero compiler warnings or errors. The production
+app retains `com.mirmir.app`, includes arm64 and x86_64, and passes strict/deep
+signature verification. Xcode's actual repository Any Mac build succeeded at
+2:04 PM on October 7 with an empty unfiltered Issue Navigator. These are build
+results, separate from native suite and runtime qualification.
+
+The fresh default Debug suite passed 635 tests (641 total) and Release passed
+630 (636 total), each with zero failures and six opt-in skips. The explicitly
+enabled one-frame 4096×2160 → 8192×4320 CPU
+allocation gate passed 1/1 with zero failures and skips. All three test receipts report no
+runtime warnings. The passing fresh suites do not identify or repair the
+earlier failed Release run.
+
+The pre-version-alignment native candidate passed Debug with 635 tests, zero
+failures, and six opt-in skips. Release passed 630 tests with one strict decoded
+H.264 parity failure and five opt-in skips. All 156 pre-encoder frames match;
+25 decoded ordinals differ. Four traced repeats match, but the cause remains
+unknown. The runtime source-identity gate exits 2, and runtime production stopped
+at stale frozen capture-observer locks (16 of 17 checks passed). The unsealed
+development quality replay and stage timings do not close those gates.
+Runtime assets, trust constants, capture assertions, and historical seals stay
+unchanged. See [Deterministic Spatial Parallelism](Deterministic-Spatial-Parallelism)
+and [Testing and Verification](Testing-and-Verification). Source publication
+and binary distribution remain separate from these open qualification issues.
+
+## Historical version 1.6.0 feature update
 
 Version 1.6.0 build 16 advances the feature component. Independent motion
 blocks execute in bounded parallel batches; fixed row-major result assembly,
@@ -178,7 +217,7 @@ removed 18 finished and four unfinished records through the product's deletion
 methods. The then-installed 1.4.1 build-10 app reopened with zero jobs and an
 enabled location chooser. These are historical maintenance observations.
 The installed `/Applications/Mirmir.app` was checked on October 4 as 1.4.5 (14);
-it is separate from the current 1.6.0 (16) source target.
+it is separate from the current 1.7.0 (17) source target.
 
 Version 1.4.1 build 10 uses a
 shared exact-or-admitted-adjacent media-clock policy for terminal and

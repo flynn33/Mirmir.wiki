@@ -30,6 +30,15 @@ sequential. Scoped user-initiated processing activities allow display sleep
 while protecting active work from App Nap. See
 [Deterministic Motion Parallelism](Deterministic-Motion-Parallelism).
 
+Version 1.7.0 adds bounded CPU spatial-conditioning stripes on both routes.
+Immutable boundary rows and disjoint output ranges retain exact serial pixels
+and controls; frames and temporal publication remain ordered. The observed
+8.91× result at 3840×1632 measures this stage only. Fresh Debug and Release
+suites pass; the earlier decoded H.264 parity incident remains unexplained,
+and runtime source-identity qualification remains open. See
+[Deterministic Spatial Parallelism](Deterministic-Spatial-Parallelism) and
+[Testing and Verification](Testing-and-Verification).
+
 Deterministic resource allocation is a post-first-release target. The active
 Metal route executes the same canonical fixed-point plan without silently
 switching to another backend.

@@ -73,11 +73,25 @@ builder-source identity
 ## Current qualification boundary
 
 The engine implementation originally landed in version 1.3.0; the current
-source identity is version 1.6.0 build 16. Final native Debug and Release
+source identity is version 1.7.0 build 17. Fresh default Debug passed 635 tests
+and Release passed 630, each with zero failures and six skips; both report no
+runtime warnings. These passing runs do not identify or repair the earlier
+decoded H.264 parity incident. The pre-version-alignment spatial
+candidate passed Debug with 635 tests, zero failures, and six opt-in skips.
+Release passed 630 tests with one strict decoded H.264 parity failure and five
+opt-in skips. All 156 pre-encoder frames match; decoded ordinals 125–148 and
+154 differ. Four traced repeats match, but the cause remains unknown. Exact
+spatial-reference tests and the isolated 8.91× stage measurement do not close
+that issue or the runtime source-identity gate. Runtime production stopped at
+stale frozen capture-observer locks; assets, trust constants, and checks were
+retained unchanged. See [Deterministic Spatial Parallelism](Deterministic-Spatial-Parallelism)
+and [Testing and Verification](Testing-and-Verification).
+
+Historical 1.6.0 native Debug and Release
 suites passed with zero failures, and the universal Release app passed with
 zero compiler warnings and errors. The corrected native 66-frame
 1080p-to-4K workflow completed with 35/35 independent output checks, and
-optimized motion benchmarks retained identical fields. Source is published on `main` at [817f1f2](https://github.com/flynn33/Mirmir/commit/817f1f2f56f5b59a5d36818505c368e12069bf48). See
+optimized motion benchmarks retained identical fields. Source was published on `main` at [817f1f2](https://github.com/flynn33/Mirmir/commit/817f1f2f56f5b59a5d36818505c368e12069bf48). See
 [Testing and Verification](Testing-and-Verification). M7 is complete under its headless
 XCTest frame-simulator scope: the five-candidate run for source commit
 `ce780af87107d90142d860f328dca4a72fea3047` selected `candidate_v4`, with a
@@ -141,6 +155,12 @@ commit/working cleanup. The deterministic scaler restores cheaper NV12/P010
 validation, and source hashing avoids buffer copies. Full-source authentication
 still occurs at every segment boundary; no full-movie throughput result follows
 from the isolated append or scaler measurements.
+
+Version 1.7.0 adds bounded parallel spatial conditioning after the selected
+fixed-point scaler. Workers own disjoint row stripes and three-row rings; saved
+original boundary rows preserve the serial stencil and full pixel/control
+parity. CPU conditioning remains shared by both routes, and frame history
+stays sequential.
 
 Version 1.6.0 adds bounded parallel motion matching and scoped processing
 activities without reverting the exact cadence policy or parallelizing frame

@@ -1,6 +1,6 @@
 # Deterministic Motion Parallelism
 
-Mirmir **1.6.0 build 16** runs independent motion searches concurrently within
+Introduced in Mirmir **1.6.0 build 16**, this implementation runs independent motion searches concurrently within
 one frame. It keeps the corrected exact cadence, canonical candidate selection,
 integer arithmetic, and sequential frame history.
 
@@ -90,7 +90,7 @@ frequency. User preferences and operating-system scheduling remain in control.
 Final 1.6.0 native Debug and Release suites passed on macOS 27.0.1,
 `arm64`, **My Mac**. The universal Release app passed for `arm64` and `x86_64`
 with zero compiler errors or warnings. Source is published on `main` at [817f1f2](https://github.com/flynn33/Mirmir/commit/817f1f2f56f5b59a5d36818505c368e12069bf48).
-Executed current checks include:
+Historical October 6 checks include:
 
 | Check | Observed result |
 | --- | --- |

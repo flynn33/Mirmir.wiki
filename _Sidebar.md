@@ -28,6 +28,7 @@
 - [Apple-Native Backends](Apple-Native-Backends)
 - [Deterministic ASH CPU Reference](Deterministic-ASH-CPU-Reference)
 - [Deterministic ASH Metal Accelerated](Deterministic-ASH-Metal-Accelerated)
+- [Deterministic Spatial Parallelism](Deterministic-Spatial-Parallelism)
 - [Deterministic Motion Parallelism](Deterministic-Motion-Parallelism)
 
 ### Reference

@@ -1,6 +1,6 @@
 # Settings and Diagnostics
 
-Version 1.6.0 retains cache management and the existing persistent, exportable
+Version 1.7.0 retains cache management and the existing persistent, exportable
 diagnostic journal through the primary Diagnostics destination. Routine
 collection is sparse; failures retain the context needed to locate the failing
 operation. Diagnostic records are support evidence and do not by themselves
@@ -28,7 +28,9 @@ the cache ownership filters and are not deleted. See
 
 ## Resource utilization
 
-Version 1.6.0 runs deterministic motion blocks in bounded parallel batches
+Version 1.7.0 adds bounded CPU spatial-conditioning stripes with original
+boundary-row snapshots, disjoint output writes, and joined completion. It
+retains the 1.6.0 deterministic motion blocks in bounded parallel batches
 when there is sufficient work. Results merge in fixed row-major order and
 frame history remains sequential. Active planning, processing, finalization,
 resume, and publication recovery hold scoped user-initiated process activities
@@ -38,7 +40,8 @@ queued jobs release or do not acquire that protection.
 There is no resource-allocation slider. Worker availability, memory bandwidth,
 and remaining serial work limit CPU utilization; the operating system controls
 clock frequency and core placement. Apple-native routes retain framework
-scheduling. See [Deterministic Motion Parallelism](Deterministic-Motion-Parallelism).
+scheduling. See [Deterministic Spatial Parallelism](Deterministic-Spatial-Parallelism)
+and [Deterministic Motion Parallelism](Deterministic-Motion-Parallelism).
 
 ## Diagnostic journal
 

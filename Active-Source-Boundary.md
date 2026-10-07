@@ -5,7 +5,7 @@ the resources copied into that target, and the code reached by the shared
 `Mirmir` scheme. A tracked file is not product evidence unless the project
 includes it or a compiled source reaches it.
 
-## Version 1.6.0 source boundary
+## Version 1.7.0 source boundary
 
 The active project includes the v4 application bootstrap, deterministic CPU
 and Metal engine, P06 runtime loader and bundled assets, media/track planning,
@@ -15,12 +15,13 @@ persistent diagnostic and application-log export, selectable durable-cache
 storage, inactive-job deletion, owned cache cleanup, and supporting
 Apple-native adapters. The app and test targets also include the processing
 activity owner and its lifecycle tests. Both deterministic routes share bounded
-parallel motion matching with fixed-order assembly; frame and checkpoint
-history retain their sequential ownership.
+parallel motion matching with fixed-order assembly and parallel spatial
+conditioning with disjoint row stripes and immutable boundaries. Frame and
+checkpoint history retain their sequential ownership.
 
 Important current settings are:
 
-- canonical `VERSION` 1.6.0 and `BUILD_NUMBER` 16, synchronized with the Xcode
+- canonical `VERSION` 1.7.0 and `BUILD_NUMBER` 17, synchronized with the Xcode
   marketing and current-project versions;
 - macOS deployment target 15.4;
 - application bundle identifier `com.mirmir.app`;
@@ -48,7 +49,17 @@ That result is bounded to the simulator contract and must not be expanded into
 a physical-device, notarization, shipping, distribution, or public-release
 claim.
 
-Version 1.6.0 build 16 adds bounded parallel motion search and scoped App Nap
+Version 1.7.0 build 17 adds bounded parallel spatial conditioning on both
+deterministic routes. Native forced-worker tests retain exact reference pixels
+and controls. The measured 8.91× improvement at 3840×1632 is spatial-stage only.
+Fresh default Debug and Release suites pass; the earlier strict decoded H.264
+parity incident remains unexplained and the runtime source-identity gate remains
+open. Runtime assets, trust constants, capture
+checks, and historical seals were not weakened. See
+[Deterministic Spatial Parallelism](Deterministic-Spatial-Parallelism) and
+[Testing and Verification](Testing-and-Verification).
+
+Historical version 1.6.0 build 16 added bounded parallel motion search and scoped App Nap
 protection. It also recognizes rounded short-track NTSC planning metadata
 while retaining strict decoded cadence validation and preserves PCM samples
 and planned edits during final migration. Final native Debug and Release
@@ -56,7 +67,7 @@ suites passed with zero failures; the universal Release app passed for
 `arm64 x86_64` with zero compiler warnings and errors. The corrected native
 production workflow completed a synthetic 66-frame 1080p-to-4K MOV with 35/35
 independent output checks; optimized motion benchmarks retained identical
-fields. Source is published on `main` at [817f1f2](https://github.com/flynn33/Mirmir/commit/817f1f2f56f5b59a5d36818505c368e12069bf48). See
+fields. Source was published on `main` at [817f1f2](https://github.com/flynn33/Mirmir/commit/817f1f2f56f5b59a5d36818505c368e12069bf48). See
 [Deterministic Motion Parallelism](Deterministic-Motion-Parallelism) and
 [Testing and Verification](Testing-and-Verification).
 

@@ -1,16 +1,27 @@
 # Frequently Asked Questions
 
-## Is version 1.6.0 publicly released?
+## Is version 1.7.0 distributed as a binary?
 
-No 1.6.0 binary distribution is asserted here. The current source target is
-1.6.0 build 16. Final native Debug and Release suites passed with zero failures;
-the universal Release app passed with zero compiler warnings and errors. The
-corrected native 66-frame 1080p-to-4K workflow, 35/35 independent output checks,
-and optimized motion benchmark passed. Source is published on `main` at [817f1f2](https://github.com/flynn33/Mirmir/commit/817f1f2f56f5b59a5d36818505c368e12069bf48).
+No 1.7.0 binary distribution is asserted here. The current source target is
+1.7.0 build 17. Source publication, installed-app replacement, and binary
+distribution are separate actions. An earlier candidate run retained a strict
+Release decoded H.264 parity failure whose cause remains unknown; the source
+retains the open incident and runtime source-identity
+gate. Fresh version-aligned Debug passed 635 tests and Release passed 630, each
+with zero failures and six skips; both report no runtime warnings. These passing
+runs do not identify or repair the earlier incident. Exact spatial parity and
+the isolated 8.91× spatial-stage measurement do not establish whole-movie
+performance. See
+[Testing and Verification](Testing-and-Verification).
+
+Historical 1.6.0 source was published on `main` at [817f1f2](https://github.com/flynn33/Mirmir/commit/817f1f2f56f5b59a5d36818505c368e12069bf48).
 The historical signed 1.5.0 source was published at
 [`cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea`](https://github.com/flynn33/Mirmir/commit/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea).
-The installed `/Applications/Mirmir.app` was checked on October 6 as 1.5.0 (15).
-The 1.6.0 validation bundle is separate and does not replace that installation.
+The October 7 readback confirmed installed `/Applications/Mirmir.app`
+**1.6.0 (16)**, the original Ferris process still present, and its job head
+readable. The active app was not replaced by the separate 1.7.0 validation
+build. The October 6 check reporting 1.5.0 (15) remains historical.
+The historical 1.6.0 validation bundle was separate from that installation.
 Source publication and binary distribution are separate actions. A historical
 1.4.2 build-11 universal Apple Distribution archive is signed and verified, but has not been uploaded or installed. A
 historical 1.4.1 build-10 local universal archive is signed
@@ -110,6 +121,16 @@ authentication, engine processing, and checkpoint time; process CPU uses the
 correct Mach units. NV12/P010 validation is cheaper and source hashing avoids
 buffer copies, but the full-source read and SHA-256 hash still repeat at each
 segment boundary. A restored one-hour full-movie runtime has not been verified.
+
+## What changed in 1.7.0 spatial processing?
+
+Both deterministic routes condition large planes in bounded CPU row stripes.
+Workers write disjoint ranges and read their own rows or immutable snapshots
+of the original boundary rows. The serial stencil, ties-to-even rounding,
+gains, clamps, and output pixels are unchanged; small planes retain serial
+execution. At 3840×1632, five alternating pairs after warmup measured an
+8.91× stage improvement with 14 workers. Full-movie runtime remains unqualified.
+See [Deterministic Spatial Parallelism](Deterministic-Spatial-Parallelism).
 
 ## What changed in 1.6.0 motion processing?
 
