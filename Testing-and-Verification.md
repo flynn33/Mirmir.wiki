@@ -4,11 +4,45 @@ Mirmir separates implementation tests, simulator candidate qualification,
 archive audit, and any later shipping work. Passing one layer does not silently
 satisfy another.
 
-## Current 1.7.0 source qualification
+## Current 1.7.0 finish-stage repair verification
 
-The current source target is **1.7.0 build 17**. October 7 spatial-candidate
-receipts precede this version-only alignment; fresh publication build receipts
-are separate. The retained evidence is:
+The source and repaired installed app are **1.7.0 build 17**. The repair
+verification is:
+
+| Check | Observed result |
+| --- | --- |
+| Full native My Mac Debug suite | 658 passed, 0 failed, 12 explicit opt-in skips |
+| Fresh full native My Mac Release suite | 653 passed, 0 failed, 13 opt-in skips; 666 total; no runtime warnings; 176.671 seconds |
+| Complete migration suite | 102 passed, 0 failed, 0 skipped |
+| Universal signed Release app | arm64 and x86_64; warnings treated as errors; zero compiler warnings/errors; strict signature verified |
+| Actual repository Xcode build | Any Mac (arm64, x86_64) Build Succeeded at 5:55 PM on October 7; unfiltered Issue Navigator shows No Issues |
+| Full saved-job production finalization | Original plan/runtime binding accepted unchanged; all 2,470 segments and 148,176 frames finalized and published in 266.697 seconds |
+| Independent published-movie checks | All 148,176 video, 289,696 AAC and 193,130 AC3 packets, exact timing/edits, both audio names, and 14 chapters preserved |
+| Complete decoded audio | Both tracks match the source PCM byte for byte |
+| Native playback checks | Beginning, middle and end seek/decode at 3840×1632; QuickTime opened and displayed a decoded scene after seeking |
+| Installed app readback | Exact signed executable identity; native About 1.7.0 / Build 17; idle ready Metal route |
+
+The fresh Release suite used the current project settings with persistent
+warnings as errors and an isolated, separately identified signed sandbox test
+host. It does not identify or repair the earlier retained decoded-H.264 parity
+incident.
+
+The original source, checkpoint and request hashes are unchanged. App and cache
+backups remain preserved, and the historical queue record remains contained.
+Recovery used the completed GPU cache. A fresh full GPU render, matched
+whole-movie throughput, continuous playback, and audible speaker playback were
+not repeated. The separate retained Release decoded-parity incident, runtime
+source-identity gate and frozen P06 capture-tool source-pin mismatch remain
+open. The capture-pin mismatch was also reproduced at the pre-repair HEAD;
+qualification contracts were not changed. See
+[Deterministic Finalization Repair](Deterministic-Finalization-Repair) and
+[portable evidence](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/end-finalization-repair-2026-10-07).
+
+## Earlier 1.7.0 spatial verification — October 7, 2026
+
+Spatial-candidate receipts preceded version alignment; the earlier publication
+build receipts are separate from the finish-stage repair above. The retained
+evidence is:
 
 Fresh 1.7.0 (17) native Debug/Release test builds and the universal production
 Release build succeeded with zero compiler warnings or errors. The signed app
@@ -18,11 +52,10 @@ Xcode for **Any Mac (arm64, x86_64)** at 2:04 PM on October 7; the unfiltered
 Issue Navigator was empty. These build results are separate from the retained
 strict parity failure and runtime source-identity issue.
 
-October 7 installed-app readback confirmed `/Applications/Mirmir.app`
-**1.6.0 (16)**, with the original Ferris process present and its job head
-readable. The active app was not replaced; the 1.7.0 validation build is
-separate. The local output-only receipt is
-`output/publication-1.7.0-17-2026-10-07/ferris-preservation.json`.
+At that earlier October 7 spatial-publication check, **1.6.0 (16)** was still
+installed and its full-length job remained active. The separate validation
+build did not replace it then. The later finish-stage repair installed and
+launched **1.7.0 (17)** as recorded above.
 
 The fresh default **1.7.0 (17)** Debug suite passed **635 tests, zero failures,
 six skips** (641 total). Fresh default Release passed **630 tests, zero failures,

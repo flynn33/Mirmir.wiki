@@ -41,7 +41,10 @@ pictures.
 
 AAC sample-entry wrappers from ISO and QuickTime containers are compared by
 their codec semantics and independently bound configuration rather than by the
-wrapper spelling alone. Unknown or incomplete compressed-audio descriptions
+wrapper spelling alone. The 1.7.0 repair also admits complete AC3 container
+wrappers only after every encoded packet and the exact normalized descriptor
+inventory match; saved raw graph/plan identities remain unchanged. Unknown or
+incomplete compressed-audio descriptions
 still fail closed. An audible AAC selection group remains represented even when
 it has only one member; group preservation does not depend on member count.
 
@@ -63,6 +66,23 @@ incommensurate rational may use an independently admitted adjacent floor or
 ceiling tick. The durable coordinator separately inventories encoded primary
 video samples and requires the terminal decoded ordinal to account for the full
 inventory.
+
+## Version 1.7.0 finish-stage preservation
+
+Durable assembly uses the existing exact adjacent-DTS duration rule for
+nonterminal video samples when a reader-reported duration changes after
+remuxing. Terminal duration, PTS, DTS, payload, sync, order and whole-asset
+duration remain checked. Chapter item clocks are reduced exactly while their
+flags and epochs remain bound. Audio DTS omitted by Core Media may be
+reconstructed only from one exact uniform multi-packet timing entry whose
+individual PTS/duration grid agrees.
+
+Raw ISO UTF-8 track names are converted to typed MOV track-name metadata before
+writing. Reopened metadata must match the exact converted source before the
+frozen source identity is accepted. Missing or changed labels fail. The
+complete saved Metal job passed production finalization and independent video,
+audio and chapter checks. See
+[Deterministic Finalization Repair](Deterministic-Finalization-Repair).
 
 ## Completion
 

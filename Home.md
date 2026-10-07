@@ -1,16 +1,18 @@
 # Mirmir
 
 Mirmir is a native macOS video upscaler built for explicit, local processing.
-Version **1.7.0 (build 17)** adds bounded parallel spatial conditioning on
-both deterministic routes. Disjoint row stripes and immutable boundary rows
+Version **1.7.0 (build 17)** repairs deterministic finish-stage assembly and
+whole-asset migration, and adds bounded parallel spatial conditioning on both
+deterministic routes. Disjoint row stripes and immutable boundary rows
 retain the serial integer stencil, rounding, pixels, and controls. At 3840×1632,
 five alternating pairs after warmup measured 91.325 ms serial and 10.248 ms
 with 14 workers, an **8.91× spatial-stage speedup**. Full-movie completion time
 remains unqualified. See [Deterministic Spatial Parallelism](Deterministic-Spatial-Parallelism).
 
-Source **1.7.0 (17)** is published on `main` at
+The earlier spatial update for **1.7.0 (17)** was published on `main` at
 [9c1dcc8](https://github.com/flynn33/Mirmir/commit/9c1dcc848716471e12dc01b53a8a096bbba25f44),
-with a verified Jim Daley signature. Attribution and roadmap-tracker CI passed.
+with a verified Jim Daley signature. The current source is maintained on
+[main](https://github.com/flynn33/Mirmir/tree/main).
 
 It retains the 1.6.0 independent deterministic motion searches in
 bounded parallel batches, combines their results in fixed row-major order, and
@@ -38,6 +40,27 @@ visible.
 
 _Historical dashboard capture. It does not show the current Upscale and
 Compare surfaces and is not current feature evidence._
+
+## October 7 finish-stage repair
+
+The complete saved deterministic Metal job now passes normal production
+finalization: **148,176 video frames, two audio tracks, and 14 chapters** at
+3840×1632. Independent verification passed for all encoded video and audio
+packets, exact stored timing and edits, chapter data, both audio names, and
+complete decoded audio PCM. Native beginning/middle/end seek decoding and a
+QuickTime seek passed.
+
+The signed universal **1.7.0 (17)** repair is installed and launched on the host;
+native readback confirms its version, build, and idle Metal route. Native Debug
+verification passed **658 tests, zero failures, 12 explicit opt-in skips**.
+Fresh native Release passed **653 tests, zero failures, 13 opt-in skips**,
+with no runtime warnings. The complete migration suite passed **102/102**,
+with no skips. Source, checkpoint,
+cache and app backups are preserved. The historical queue entry remains
+contained. Recovery reused completed GPU segments; a fresh full GPU render,
+matched whole-movie throughput, continuous playback, and audible speaker
+playback were not repeated. See
+[Deterministic Finalization Repair](Deterministic-Finalization-Repair).
 
 ## Product status
 
@@ -97,11 +120,12 @@ universal Apple Distribution TestFlight archive exists for 1.4.2 build 11 at
 It has not been uploaded, installed, or shipped. The historical 1.4.1 build-10
 archive remains separate. The installed `/Applications/Mirmir.app` was checked
 on October 4 as **1.4.5 (14)**. On October 6, the installed app was verified as
-**1.5.0 (15)**. The historical **1.6.0 (16)** validation bundle was separate; it does not
-replace the installed app. On October 7, readback confirmed installed
-`/Applications/Mirmir.app` **1.6.0 (16)**, the original Ferris process still
-present, and its job head readable. The **1.7.0 (17)** validation build remains
-separate; the active app was not replaced.
+**1.5.0 (15)**. An earlier October 7 check found **1.6.0 (16)** still installed
+and its full-length job active. After the verified finish-stage repair, the
+signed **1.7.0 (17)** app replaced that installation and launched successfully.
+The original app and complete cache remain backed up; the historical job
+record remains contained. Host installation is separate from public binary
+distribution.
 
 Version 1.4.3 makes that shared source-clock policy exact-first: every exactly
 representable rational is returned exactly, while only an incommensurate value
@@ -126,14 +150,15 @@ open; assets, trust constants, assertions, and historical seals were not
 changed to force qualification. See [Testing and Verification](Testing-and-Verification)
 and [Known Issues](https://github.com/flynn33/Mirmir/blob/main/KNOWN_ISSUES.md).
 
-Fresh **1.7.0 (17)** native test builds and the universal production Release
+Earlier spatial-publication **1.7.0 (17)** native test builds and the universal
+production Release
 build passed with zero compiler warnings or errors. The production app has
 both arm64 and x86_64 slices, the original bundle identifier, and a verified
 strict signature. The actual Xcode Any Mac build succeeded at 2:04 PM on
 October 7 with an empty unfiltered Issue Navigator. Build success does not
 close the retained parity or runtime source-binding issues.
 
-The fresh version-aligned default Debug suite passed **635 tests, zero failures,
+The earlier spatial-publication default Debug suite passed **635 tests, zero failures,
 six skips** out of 641. Fresh default Release passed **630 tests, zero failures,
 six skips** out of 636. Both report no runtime warnings. The explicitly
 enabled one-frame 4096×2160 → 8192×4320 CPU allocation gate passed **1/1**, with
@@ -189,8 +214,9 @@ had 2,469 committed 60-frame segments,
 source. The then-installed 1.3.4 (8) app failed that remainder at timing site 054.
 The approximately 91 GB job was not resumed; its cached checkpoint, segments,
 and recovery lock were subsequently removed during the authorized live clear.
-Historical source/fixture tests and signed archives do not
-assert a completed large-media output. Deterministic resource allocation and
+That older job is distinct from the complete saved-cache recovery verified
+on October 7. Historical source/fixture tests and signed archives do not
+assert that older job completed. Deterministic resource allocation and
 automatic VideoToolbox geometry adaptation remain post-first-release targets.
 
 ## Live roadmap tracker
@@ -207,6 +233,7 @@ post-M7 map; select it to open the authoritative roadmap.
 - [User Workflow and Interface](User-Workflow-and-Interface)
 - [Settings and Diagnostics](Settings-and-Diagnostics)
 - [Cache Management](Cache-Management)
+- [Deterministic Finalization Repair](Deterministic-Finalization-Repair)
 - [Deterministic Spatial Parallelism](Deterministic-Spatial-Parallelism)
 - [Deterministic Motion Parallelism](Deterministic-Motion-Parallelism)
 - [Backend Catalog and Selection](Backend-Catalog-and-Selection)

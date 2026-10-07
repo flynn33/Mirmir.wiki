@@ -26,6 +26,24 @@ inventories encoded samples on the primary source-video track and requires the
 terminal decoded ordinal plus one to equal that inventory before finalization
 or recovery publication.
 
+## Version 1.7.0 finish-stage clocks
+
+The saved full Metal job exposed a durable assembly comparison where
+AVAssetReader changed a reported nonterminal duration from 3,753/90,000 to
+3,754/90,000 during remuxing. Stored sample durations, adjacent DTS, PTS and
+encoded payload were unchanged. Assembly now applies the existing exact
+adjacent-DTS duration rule to that durable path; terminal duration and all
+other timing/content checks remain strict.
+
+Chapter item clocks compare as exact reduced rationals, retaining flags and
+epochs, so numerically identical zero clocks such as 0/1 and 0/500 have the
+same fingerprint. Missing individual audio DTS is recovered only from a
+declared exact uniform timing entry with a matching individual PTS/duration
+grid. Numeric per-packet DTS remains bound; rounded, contradictory or
+overflowing declarations are rejected. These finish-stage rules do not alter
+`MediaClockConversionPolicyV4` source-clock admission. See
+[Deterministic Finalization Repair](Deterministic-Finalization-Repair).
+
 ## Version 1.6.0 short-track NTSC planning
 
 Short-track averaged-rate metadata can reflect a rounded terminal tick. The
@@ -85,7 +103,7 @@ boundary. The separate terminal-completeness check accepts last decoded ordinal
 `testRavenForgeSite057ExactRepresentableEndIgnoresDistinctContainerBoundary`
 binds the rule to the checked-in source fixture.
 
-## Ferris case
+## Historical pre-October 1 Ferris case
 
 At 24000/1001 cadence on a 90 kHz clock:
 

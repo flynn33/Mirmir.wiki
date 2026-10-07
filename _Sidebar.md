@@ -21,6 +21,7 @@
 - [Backend Catalog and Selection](Backend-Catalog-and-Selection)
 - [AVFoundation Media Pipeline](AVFoundation-Media-Pipeline)
 - [Media Clock Conversion Policy](Media-Clock-Conversion-Policy)
+- [Deterministic Finalization Repair](Deterministic-Finalization-Repair)
 - [Atomic Output and Failure Safety](Atomic-Output-and-Failure-Safety)
 
 ### Processing engines

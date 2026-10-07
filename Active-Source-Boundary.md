@@ -31,6 +31,22 @@ Important current settings are:
   `Mirmir` scheme covers the app and unit-test target. There is no separate UI
   test target in the current project.
 
+## Finish-stage repair in the active project
+
+The app target includes the repaired `AVFoundationSegmentAssemblerV4`,
+`AVFoundationTrackGraphAdapterV4` and `AVFoundationTrackMigrationExecutorV4`.
+Durable video assembly verifies exact decode cadence, chapter clocks compare
+as reduced rationals, omitted uniform audio DTS is reconstructed only from
+validated declared timing, and equivalent AC3 wrappers are admitted only after
+complete encoded-stream and descriptor-inventory equality. Typed MOV track
+names preserve exact source UTF-8 audio labels with reopened metadata checks.
+
+Production finalization of all 148,176 saved GPU frames, both audio tracks and
+14 chapters passed. Native Debug passed 658 tests with zero failures and 12
+explicit opt-in skips; the signed universal 1.7.0 (17) repair is installed and
+launched. The original plan, runtime binding and historical queue record remain
+unchanged. See [Deterministic Finalization Repair](Deterministic-Finalization-Repair).
+
 ## Evidence order
 
 When documentation disagrees, evaluate it in this order:

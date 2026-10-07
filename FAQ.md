@@ -1,13 +1,17 @@
 # Frequently Asked Questions
 
-## Is version 1.7.0 distributed as a binary?
+## What is the current installed version?
 
-No 1.7.0 binary distribution is asserted here. The current source target is
-1.7.0 build 17. Source publication, installed-app replacement, and binary
-distribution are separate actions. An earlier candidate run retained a strict
+The signed universal **1.7.0 (17)** finish-stage repair is installed and launched
+on the host. Native About readback confirms the version and build, and its
+executable matches the verified signed build. Source publication, host
+installation, and public binary distribution remain separate actions. No
+public 1.7.0 binary distribution is asserted here.
+
+An earlier candidate run retained a strict
 Release decoded H.264 parity failure whose cause remains unknown; the source
 retains the open incident and runtime source-identity
-gate. Fresh version-aligned Debug passed 635 tests and Release passed 630, each
+gate. Earlier spatial-publication Debug passed 635 tests and Release passed 630, each
 with zero failures and six skips; both report no runtime warnings. These passing
 runs do not identify or repair the earlier incident. Exact spatial parity and
 the isolated 8.91× spatial-stage measurement do not establish whole-movie
@@ -17,11 +21,9 @@ performance. See
 Historical 1.6.0 source was published on `main` at [817f1f2](https://github.com/flynn33/Mirmir/commit/817f1f2f56f5b59a5d36818505c368e12069bf48).
 The historical signed 1.5.0 source was published at
 [`cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea`](https://github.com/flynn33/Mirmir/commit/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea).
-The October 7 readback confirmed installed `/Applications/Mirmir.app`
-**1.6.0 (16)**, the original Ferris process still present, and its job head
-readable. The active app was not replaced by the separate 1.7.0 validation
-build. The October 6 check reporting 1.5.0 (15) remains historical.
-The historical 1.6.0 validation bundle was separate from that installation.
+The earlier October 7 **1.6.0 (16)** readback and October 6 **1.5.0 (15)**
+check remain historical. The finish-stage repair replaced the installed app
+with verified **1.7.0 (17)** and preserved the original app/cache backups.
 Source publication and binary distribution are separate actions. A historical
 1.4.2 build-11 universal Apple Distribution archive is signed and verified, but has not been uploaded or installed. A
 historical 1.4.1 build-10 local universal archive is signed
@@ -30,6 +32,16 @@ not been uploaded, notarized,
 or installed over `/Applications`. Shipping and distribution remain separate
 actions. A historical signed universal Developer ID archive also exists for
 version 1.3.0 build 3 and source commit `36b749d`.
+
+## Was the deterministic Metal end-of-job failure fixed?
+
+Yes. Reproduced finish-stage failures were corrected in durable video assembly
+and whole-asset migration. The complete saved job finalized and independently
+passed checks for 148,176 video frames, both audio tracks, their Stereo labels,
+all 14 chapters, exact stored timing, and complete decoded audio. The historical
+queue entry remains contained; the recovered destination movie is separately
+verified. Recovery reused completed GPU frames, so a fresh full GPU render was
+not repeated. See [Deterministic Finalization Repair](Deterministic-Finalization-Repair).
 
 ## Have the 5% quality and 20% processing-time targets passed?
 

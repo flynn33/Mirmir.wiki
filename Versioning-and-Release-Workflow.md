@@ -16,8 +16,8 @@ it has been published.
 | Historical 1.6.0 source on `main` | [817f1f2](https://github.com/flynn33/Mirmir/commit/817f1f2f56f5b59a5d36818505c368e12069bf48) |
 | Signed 1.6.0 implementation commit | [ebde383](https://github.com/flynn33/Mirmir/commit/ebde38364a2582b6a601c00830c6faac4d3ae07e) |
 | Historical 1.5.0 published source | [`cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea`](https://github.com/flynn33/Mirmir/commit/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea) |
-| Current installation check, October 7 | `/Applications/Mirmir.app` 1.6.0 (16); original Ferris process present and job head readable; active app not replaced |
-| Current 1.7.0 validation build | Separate from the installed 1.6.0 application |
+| Current installation check, October 7 | Signed universal 1.7.0 (17) repair installed and launched; exact executable identity, strict signature and native About version/build verified |
+| Earlier October 7 installation check | 1.6.0 (16), before the finish-stage repair; original app and cache remain backed up |
 | Historical installation check, October 6 | `/Applications/Mirmir.app` 1.5.0 (15) |
 | Historical 1.6.0 validation bundle | Separate temporary build; not an installed replacement |
 | Historical installed application, checked October 4 | `/Applications/Mirmir.app` 1.4.5 (14) |
@@ -70,7 +70,28 @@ python3 script/update_version.py --set-build 17
 updates `BUILD_NUMBER` plus every Xcode `CURRENT_PROJECT_VERSION` setting to
 that exact value.
 
-## Version 1.7.0 feature update
+## Version 1.7.0 finish-stage repair
+
+The repair retains canonical version **1.7.0** and build **17** throughout the
+app and test Xcode configurations. Debug and Release project settings treat
+Swift and C compiler warnings as errors. The actual repository Xcode project
+built for Any Mac (arm64, x86_64) at 5:55 PM on October 7 with an empty
+unfiltered Issue Navigator. Durable assembly and migration now verify
+the observed remuxing representations while preserving exact payload, timing,
+format, metadata and source-completeness obligations. Full saved-job production
+finalization and independent published-movie checks passed. The signed
+universal repair is installed and launched on the host. Native Debug passed
+658 tests with zero failures and 12 explicit opt-in skips. Fresh native Release
+passed 653 tests with zero failures and 13 opt-in skips, with no runtime
+warnings. The complete migration suite passed 102/102 with no skips.
+
+Original app/source/cache backups and historical queue state are preserved.
+Saved GPU frames were recovered without repeating the GPU stage. This repair
+does not close the separate decoded-parity or runtime source-identity
+qualification gates. See
+[Deterministic Finalization Repair](Deterministic-Finalization-Repair).
+
+## Earlier version 1.7.0 spatial feature update
 
 Version 1.7.0 build 17 advances the feature component using the canonical
 version tool. Both deterministic routes add bounded parallel spatial
@@ -81,14 +102,15 @@ retain their existing contracts. The 3840×1632 spatial stage measured 91.325 ms
 serial versus 10.248 ms with 14 workers across five alternating pairs after
 warmup: **8.91×**, with exact pixels and controls.
 
-Fresh 1.7.0 (17) native Debug/Release test builds and the universal production
+Earlier spatial-publication 1.7.0 (17) native Debug/Release test builds and the
+universal production
 Release build succeeded with zero compiler warnings or errors. The production
 app retains `com.mirmir.app`, includes arm64 and x86_64, and passes strict/deep
 signature verification. Xcode's actual repository Any Mac build succeeded at
 2:04 PM on October 7 with an empty unfiltered Issue Navigator. These are build
 results, separate from native suite and runtime qualification.
 
-The fresh default Debug suite passed 635 tests (641 total) and Release passed
+The earlier spatial-publication default Debug suite passed 635 tests (641 total) and Release passed
 630 (636 total), each with zero failures and six opt-in skips. The explicitly
 enabled one-frame 4096×2160 → 8192×4320 CPU
 allocation gate passed 1/1 with zero failures and skips. All three test receipts report no

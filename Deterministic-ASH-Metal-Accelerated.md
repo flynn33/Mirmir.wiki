@@ -43,6 +43,16 @@ Deterministic resource allocation is a post-first-release target. The active
 Metal route executes the same canonical fixed-point plan without silently
 switching to another backend.
 
+## Finish-stage repair
+
+The 1.7.0 (17) signed repair is installed and launched. Normal production
+finalization of the complete saved Metal cache passed for 148,176 video
+frames, both audio tracks and 14 chapters; independent encoded-packet, exact
+timing, metadata and complete decoded-audio checks passed. Original source,
+plan, runtime binding, cache and historical queue state are preserved. A fresh
+full GPU render was not repeated. See
+[Deterministic Finalization Repair](Deterministic-Finalization-Repair).
+
 ## Qualification status
 
 The implementation and qualification tooling are present. The completed

@@ -42,6 +42,14 @@ the narrow transient reopen boundary with fresh AVFoundation assets. A
 persistent unreadable or semantically invalid output remains failed and is not
 published.
 
+Version **1.7.0 (17)** repairs reproduced finish-stage duration, chapter-clock,
+uniform-audio-DTS, AC3-wrapper and audio-track-name failures. The complete
+saved Metal job passed production finalization and independent output checks.
+Preserve diagnostics and the original cache when investigating a contained
+job; the repair does not rewrite historical queue state or provide a new
+public terminal-job resume control. See
+[Deterministic Finalization Repair](Deterministic-Finalization-Repair).
+
 A terminal source-completeness failure reports the decoded primary-video count
 and encoded source-sample count. That check is independent of clock projection:
 an exactly representable terminal rational is accepted exactly, while the
