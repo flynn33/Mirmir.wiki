@@ -1,12 +1,17 @@
 # Frequently Asked Questions
 
-## What is the current installed version?
+## What is the current source version?
 
-The signed universal **1.7.0 (17)** finish-stage repair is installed and launched
-on the host. Native About readback confirms the version and build, and its
-executable matches the verified signed build. Source publication, host
+Current source identity is **1.7.1 (19)**. It adds **Window > Show Main Window**
+(**Command-0**) to reopen or focus the workspace. See
+[Window Lifecycle](Window-Lifecycle) for native verification results and scope.
+
+The historical October 7 readback confirmed the signed universal **1.7.0 (17)**
+finish-stage repair installed and launched on the host. Native About readback
+confirmed the version and build, and its executable matched the verified signed
+build. Source publication, host
 installation, and public binary distribution remain separate actions. No
-public 1.7.0 binary distribution is asserted here.
+public 1.7.1 binary distribution is asserted here.
 
 An earlier candidate run retained a strict
 Release decoded H.264 parity failure whose cause remains unknown; the source

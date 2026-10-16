@@ -45,7 +45,8 @@ switching to another backend.
 
 ## Finish-stage repair
 
-The 1.7.0 (17) signed repair is installed and launched. Normal production
+The 1.7.0 (17) signed repair was installed and launched on October 7. Normal
+production
 finalization of the complete saved Metal cache passed for 148,176 video
 frames, both audio tracks and 14 chapters; independent encoded-packet, exact
 timing, metadata and complete decoded-audio checks passed. Original source,

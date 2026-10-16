@@ -6,6 +6,7 @@
 
 - [Getting Started](Getting-Started)
 - [User Workflow and Interface](User-Workflow-and-Interface)
+- [Window Lifecycle](Window-Lifecycle)
 - [Brand and Visual System](Brand-and-Visual-System)
 - [Dashboard Telemetry](Dashboard-Telemetry)
 - [Settings and Diagnostics](Settings-and-Diagnostics)

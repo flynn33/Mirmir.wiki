@@ -1,8 +1,13 @@
 # Mirmir
 
 Mirmir is a native macOS video upscaler built for explicit, local processing.
-Version **1.7.0 (build 17)** repairs deterministic finish-stage assembly and
-whole-asset migration, and adds bounded parallel spatial conditioning on both
+Version **1.7.1 (build 19)** adds **Window > Show Main Window** (**Command-0**)
+to reopen the workspace after closing it or bring it forward when already open.
+Native menu lifecycle verification passed. See
+[Window Lifecycle](Window-Lifecycle).
+
+The patch retains the 1.7.0 deterministic finish-stage assembly and
+whole-asset migration repairs and bounded parallel spatial conditioning on both
 deterministic routes. Disjoint row stripes and immutable boundary rows
 retain the serial integer stencil, rounding, pixels, and controls. At 3840×1632,
 five alternating pairs after warmup measured 91.325 ms serial and 10.248 ms
@@ -50,7 +55,7 @@ packets, exact stored timing and edits, chapter data, both audio names, and
 complete decoded audio PCM. Native beginning/middle/end seek decoding and a
 QuickTime seek passed.
 
-The signed universal **1.7.0 (17)** repair is installed and launched on the host;
+The signed universal **1.7.0 (17)** repair was installed and launched on October 7;
 native readback confirms its version, build, and idle Metal route. Native Debug
 verification passed **658 tests, zero failures, 12 explicit opt-in skips**.
 Fresh native Release passed **653 tests, zero failures, 13 opt-in skips**,

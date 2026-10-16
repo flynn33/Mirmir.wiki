@@ -8,15 +8,16 @@ it has been published.
 
 | Field | Value |
 | --- | --- |
-| Canonical marketing version | 1.7.0 |
-| Canonical build number (`BUILD_NUMBER`) | 17 |
-| Xcode `MARKETING_VERSION` | 1.7.0 |
-| Xcode `CURRENT_PROJECT_VERSION` | 17 |
+| Canonical marketing version | 1.7.1 |
+| Canonical build number (`BUILD_NUMBER`) | 19 |
+| Xcode `MARKETING_VERSION` | 1.7.1 |
+| Xcode `CURRENT_PROJECT_VERSION` | 19 |
 | Application bundle identifier | `com.mirmir.app` |
+| Signed 1.7.1 source commit | [47219b17](https://github.com/flynn33/Mirmir/commit/47219b17961551230eec5203db470d166e205a7f) |
 | Historical 1.6.0 source on `main` | [817f1f2](https://github.com/flynn33/Mirmir/commit/817f1f2f56f5b59a5d36818505c368e12069bf48) |
 | Signed 1.6.0 implementation commit | [ebde383](https://github.com/flynn33/Mirmir/commit/ebde38364a2582b6a601c00830c6faac4d3ae07e) |
 | Historical 1.5.0 published source | [`cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea`](https://github.com/flynn33/Mirmir/commit/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea) |
-| Current installation check, October 7 | Signed universal 1.7.0 (17) repair installed and launched; exact executable identity, strict signature and native About version/build verified |
+| Historical installation check, October 7 | Signed universal 1.7.0 (17) repair installed and launched; exact executable identity, strict signature and native About version/build verified |
 | Earlier October 7 installation check | 1.6.0 (16), before the finish-stage repair; original app and cache remain backed up |
 | Historical installation check, October 6 | `/Applications/Mirmir.app` 1.5.0 (15) |
 | Historical 1.6.0 validation bundle | Separate temporary build; not an installed replacement |
@@ -60,8 +61,8 @@ is idempotent. Fork pull requests receive no write authority.
 ```bash
 python3 script/update_version.py --check
 python3 script/test_update_version.py
-python3 script/update_version.py --base-version 1.6.0 --bump feature-release
-python3 script/update_version.py --set-build 17
+python3 script/update_version.py --set-version 1.7.1
+python3 script/update_version.py --set-build 19
 ```
 
 `--check` validates both version authorities without changing files.
@@ -70,7 +71,19 @@ python3 script/update_version.py --set-build 17
 updates `BUILD_NUMBER` plus every Xcode `CURRENT_PROJECT_VERSION` setting to
 that exact value.
 
-## Version 1.7.0 finish-stage repair
+## Version 1.7.1 main-window correction
+
+Version **1.7.1 build 19** adds **Window > Show Main Window** (**Command-0**)
+to reopen or focus the existing workspace after closing it. App Review reported
+the missing reopening action in 1.7.0 (18) on October 15, 2026.
+Native menu lifecycle, version alignment, and the development-signed universal
+Release build passed. Full native Debug passed 661 tests with zero failures and
+13 skips; Release passed 656 tests with zero failures and 13 skips. Both
+xcresults reported no runtime warnings; compiler warning/error counts are zero.
+Upload and resubmission remain owner actions. See
+[Window Lifecycle](Window-Lifecycle).
+
+## Historical version 1.7.0 finish-stage repair
 
 The repair retains canonical version **1.7.0** and build **17** throughout the
 app and test Xcode configurations. Debug and Release project settings treat
@@ -239,7 +252,7 @@ removed 18 finished and four unfinished records through the product's deletion
 methods. The then-installed 1.4.1 build-10 app reopened with zero jobs and an
 enabled location chooser. These are historical maintenance observations.
 The installed `/Applications/Mirmir.app` was checked on October 4 as 1.4.5 (14);
-it is separate from the current 1.7.0 (17) source target.
+it is separate from the current 1.7.1 (19) source target.
 
 Version 1.4.1 build 10 uses a
 shared exact-or-admitted-adjacent media-clock policy for terminal and

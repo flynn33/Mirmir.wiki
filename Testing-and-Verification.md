@@ -4,10 +4,21 @@ Mirmir separates implementation tests, simulator candidate qualification,
 archive audit, and any later shipping work. Passing one layer does not silently
 satisfy another.
 
-## Current 1.7.0 finish-stage repair verification
+## Current 1.7.1 main-window correction
 
-The source and repaired installed app are **1.7.0 build 17**. The repair
-verification is:
+Current source identity is **1.7.1 build 19**. Native menu lifecycle, version
+alignment, and the development-signed universal Release build passed. Full
+native Debug passed 661 tests with zero failures and 13 skips; Release passed
+656 tests with zero failures and 13 skips. Both xcresults reported no runtime
+warnings, and both build/test logs contain zero compiler warnings/errors.
+The historical engine results below retain their
+original artifact identities. See
+[Window Lifecycle](Window-Lifecycle) for the manual verification procedure.
+
+## Historical 1.7.0 finish-stage repair verification
+
+The October 7 source and repaired installed app were **1.7.0 build 17**. The
+repair verification is:
 
 | Check | Observed result |
 | --- | --- |
@@ -310,7 +321,7 @@ artifact mutation was rejected. See the
 [source evidence](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/1.3.2-conformance-remediation-2026-09-23).
 
 That 493-test source run, non-distribution universal build, and P06 identity are a
-historical 1.3.2 baseline. They must not be reported as the current 1.7.0 result.
+historical 1.3.2 baseline. They must not be reported as the current 1.7.1 result.
 
 ## Hosted control replay
 
@@ -327,7 +338,7 @@ also passed for the same source commit.
 
 This hosted replay proved that the 1.3.2 qualification controls and checked-in
 identities executed under the frozen toolchain. It does not replace either the
-completed simulator candidate-selection evidence below or the current 1.7.0
+completed simulator candidate-selection evidence below or the current 1.7.1
 source qualification described above.
 
 ## Prepared-candidate control snapshot

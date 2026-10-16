@@ -4,6 +4,13 @@ Start with the exact availability, planning, verification, or recovery message.
 Mirmir fails closed instead of silently changing route, format, or preservation
 policy.
 
+## Main window was closed
+
+Use **Window > Show Main Window** or **Command-0** in 1.7.1 (19) to reopen the
+workspace. The same action brings an existing workspace forward. Closing the
+window leaves the application running. See native verification results in
+[Window Lifecycle](Window-Lifecycle).
+
 ## Source cannot be admitted
 
 - Re-select the source through the file picker so the sandbox bookmark can be

@@ -3,6 +3,13 @@
 Mirmir exposes media facts, backend identity, preservation decisions, durable
 job state, and output verification as one explicit workflow.
 
+## Reopen the workspace
+
+Choose **Window > Show Main Window** or press **Command-0** after closing the
+main window. The action also brings an existing workspace forward. Closing the
+window leaves the application running. See [Window Lifecycle](Window-Lifecycle)
+for native verification results and the manual input checks not exercised.
+
 ## Typical job
 
 1. **Choose source.** Mirmir stores a security-scoped bookmark and probes the

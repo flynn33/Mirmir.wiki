@@ -73,13 +73,16 @@ builder-source identity
 ## Current qualification boundary
 
 The engine implementation originally landed in version 1.3.0; the current
-source identity is version 1.7.0 build 17. The finish-stage repair passed the
+source identity is version 1.7.1 build 19. Native menu lifecycle and
+development-signed universal Release build verification passed; see
+[Window Lifecycle](Window-Lifecycle).
+The historical 1.7.0 (17) finish-stage repair passed the
 full native Debug suite with 658 tests, zero failures and 12 explicit opt-in
 skips, and the complete migration suite with 102/102 passing and no skips.
 Production finalization and independent verification passed for the complete
 saved 148,176-frame Metal job, both audio tracks and 14 chapters. The signed
-universal repair is installed and launched. Recovery reused completed GPU
-segments; a fresh full GPU render was not repeated. See
+universal repair was installed and launched on October 7. Recovery reused
+completed GPU segments; a fresh full GPU render was not repeated. See
 [Deterministic Finalization Repair](Deterministic-Finalization-Repair). Earlier
 spatial-publication Debug passed 635 tests and Release passed 630, each with
 zero failures and six skips; both reported no runtime warnings. These passing
