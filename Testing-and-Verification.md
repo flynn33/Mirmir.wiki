@@ -4,7 +4,51 @@ Mirmir separates implementation tests, simulator candidate qualification,
 archive audit, and any later shipping work. Passing one layer does not silently
 satisfy another.
 
-## Resumed audit: release remains blocked
+## Current repair pass: release remains blocked
+
+The shared AVI importer now verifies original packet payloads, corrected H264
+presentation order, exact track ends and PCM before exposing a native decode
+asset. A new independent 72-picture XCTest fails against the earlier importer
+and passes after the clock repair. Both FMP4 and H264 AVI complete CPU and Metal
+production upscales, including independent displayed-picture and rational-clock
+checks. Atomic private-root creation and namespace/lease locking repair
+reproduced concurrent import/clear races. Full runtime6 suites pass 714 Release,
+719 Debug and 714 Rosetta tests, with zero failures and 13 existing opt-in skips
+each. All 121 affected hash/migration tests also pass in each configuration.
+The universal archive passes signature/sandbox/architecture/dSYM checks with
+zero compiler warnings/errors. A subsequent queue rerun passes 54 tests and one capture skip in all three
+configurations, including AVI pause/resume after deleting the derived input.
+The complete format gate passes 16 of 28 workflows, with six inputs failing
+both backends. All 397 Python tests have passing results.
+
+CPU loading still authenticates all runtime artifact bytes and provenance but
+no longer requires an executable Metal library or device. Durable audio
+finalization forwards the prepared transcode hooks and reports actual audio
+plan actions. Real durable tests retain the original missing-hook and falsely
+Preserved failures plus the repaired exports. Missing-file error boundaries,
+source comparison/thumbnail readiness, cache location/lifecycle and malformed
+bitstream regressions are included in the functional checks.
+
+The fresh 90-minute H264 AVI workflow is being exercised with a frame-counter
+pattern: independent full input decoding proves all 129600 unique frame
+ordinals and exact PCM. All video processing finished; finalization exposed
+excessive per-PCM-frame SHA hexadecimal formatting. The exact-byte repair
+replaces Foundation formatting and batches each canonical record into one
+bounded hash update. The suite/archive counts above include this repair;
+a separate fresh repaired feature-length run is active and completed output
+evidence is pending. The slow original run is retained intact. This is a small-raster
+duration/finalization check, not feature-length 4K throughput.
+
+Common MKV/WebM/ASF, MJPEG 4:2:2/4:4:4 and MPEG2 transport-stream inputs still
+require production repairs. MPEG4 ASP B-frame native decoder creation fails;
+broader AVI POC/field/track metadata configurations also remain open. Software
+decode feasibility is separate from product integration. The reported code-11
+incident has no verified causal repair. The source report
+`docs/FINAL_QA_2026-10-24.md` records current results and earlier checkpoints.
+Every non-UI feature remains in the active QA goal. No screen/UI testing,
+publication or release is part of this work.
+
+## Earlier resumed audit checkpoint
 
 The updated 1.7.2 (20) native Release suite passes 679 tests, with zero failures
 and 13 opt-in skips. The repeatable format gate runs fourteen inputs on CPU and

@@ -1,8 +1,14 @@
 # Media Format Support
 
-Mirmir writes QuickTime Movie (`.mov`) output. Input acceptance first depends
-on AVFoundation decoding, then on the exact selected backend's semantic
-contract.
+Mirmir writes QuickTime Movie (`.mov`) output. The current native input path
+has reproduced common-format failures that remain required release repairs.
+The verified FMP4/H264 AVI projection keeps original packet payloads, audio
+and exact track ends, derives H264 display order from its bitstream, and uses
+verified content rather than a filename extension to select the AVI parser.
+It currently admits progressive H264 POC0 or MPEG4 I/P with one video and
+optional PCM audio; other POC/field modes, ASP B/S decoding and richer track
+metadata remain open compatibility work. See
+[Testing and Verification](Testing-and-Verification) for the active QA gate.
 
 ## Omitted color tags and ProRes 422
 
@@ -11,9 +17,8 @@ without replacing explicit declarations. SDR output retains that resolved color
 instead of assuming BT.709. Missing H.264/HEVC range flags use the codec-defined
 video-range default. ProRes 422 enters the engine through the declared 10-bit
 P010 decode conversion; 4:2:2-to-4:2:0 chroma conversion is not lossless retention.
-Unresolvable or contradictory metadata remains unavailable. AVFoundation codec
-and container support is still required; this is not a claim to decode every
-possible file format.
+Unresolvable or contradictory metadata remains unavailable. Native decoding still leaves common format failures; those are open implementation
+requirements rather than accepted release limitations.
 
 ## Resumed legacy-format repairs and remaining failures
 
@@ -23,9 +28,10 @@ MOV/AVI fixtures complete production exports. Known PCM and OpenDML container
 wrapper rewrites preserve strict stream verification; absent AVI language is
 represented as `und` in MOV. Unknown data and format changes still fail checks.
 
-Broad-format support remains a release blocker. H.264 MKV, MPEG-4/H.264 AVI,
-Motion JPEG 4:2:2/4:4:4 MOV, MPEG-2 transport streams, VP9 WebM and WMV ASF fail
-the expanded tests. Import/decoder/timing repairs are still required. See
+Broad-format support remains a release blocker. H.264 MKV, Motion JPEG
+4:2:2/4:4:4 MOV, MPEG-2 transport streams, VP9 WebM and WMV ASF still need
+production repairs. The two supported AVI fixtures now complete real CPU and
+Metal workflows with correct picture order and exact audio. Import/decoder/timing repairs are still required. See
 [Testing and Verification](Testing-and-Verification).
 
 ## Deterministic P06 formats

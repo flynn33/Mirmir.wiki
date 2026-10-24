@@ -14,7 +14,10 @@ Preparation verifies the bundled P06 manifest and every authenticated runtime
 artifact: measurement contract, branch program, operator controls, kernel,
 Metal library identity, algebra certificate, quality/benchmark corpus IDs,
 builder provenance, and production source revision. A stale, missing, or
-modified asset fails closed.
+modified asset fails closed. CPU loading verifies the Metal artifact bytes
+without requiring a GPU device or executable Metal library. Metal execution
+retains that separate requirement. An injected unavailable-Metal regression
+actually prepares and processes CPU pixels while tampered artifacts still fail.
 
 ## Processing contract
 

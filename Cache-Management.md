@@ -69,3 +69,18 @@ then-installed 1.4.1 build-10 app reopened the same root with zero jobs and
 maintenance. These are historical maintenance observations. The installed
 `/Applications/Mirmir.app` was checked on October 4 as 1.4.5 (14), separate from
 the current 1.7.2 (20) source target.
+
+## Verified native-input projections
+
+The workflow cache also owns derived AVI decode assets. Original source hashes
+remain authoritative; cold entries require complete packet, timing, format and
+PCM verification, and published media is immutable. Active readers retain shared
+leases. A private namespace lock coordinates creation, lease acquisition,
+publication and inactive clearing across resolver instances. Clear Cache retires
+inactive projections while preserving active readers and original/output movies.
+Location changes preserve leases on the previous root and use the new root for
+future opens. The 16 GiB retention budget does not reject a single larger active
+input when actual disk capacity and headroom permit it. Release then makes that
+entry eligible for eviction. Source corruption, cancellation, concurrent clear,
+location change and retention have functional regressions; see
+[Testing and Verification](Testing-and-Verification).
