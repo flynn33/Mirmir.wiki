@@ -30,6 +30,15 @@ audio-stream identity, and a two-chapter movie migration. These are fresh
 fixture checks, not a replay of the original feature-length movie. Saved
 complete-checkpoint finalization and the final manual UI pass remain open.
 
+The final About screen confirms 1.7.2 (20). The UI automation service then
+crashed with an Array.remove(at:) assertion while Mirmir remained running;
+reset/retry did not restore access. The QA goal is blocked pending that service
+and the remaining platform environments. A local universal Xcode archive
+passes strict signature, sandbox, and matching executable/dSYM checks with no
+build warnings/errors. It is Apple Development-signed, has no embedded
+provisioning profile or reported secure timestamp, and was not exported or
+uploaded. App Store distribution acceptance remains open.
+
 ## Historical 1.7.1 main-window correction
 
 The October 16 source identity was **1.7.1 build 19**. Native menu lifecycle, version
