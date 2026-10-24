@@ -24,6 +24,12 @@ tested. Full candidate results and acceptance gaps are recorded in
 `docs/FINAL_QA_2026-10-24.md` in the local source checkout. Historical results
 below retain their original identities and do not qualify this candidate.
 
+Four additional Release opt-ins pass using isolated three-second synthetic
+media: AAC/AC3 migration, track-name metadata preservation, exact compressed
+audio-stream identity, and a two-chapter movie migration. These are fresh
+fixture checks, not a replay of the original feature-length movie. Saved
+complete-checkpoint finalization and the final manual UI pass remain open.
+
 ## Historical 1.7.1 main-window correction
 
 The October 16 source identity was **1.7.1 build 19**. Native menu lifecycle, version
