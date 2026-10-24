@@ -6,9 +6,13 @@ satisfy another.
 
 ## Current 1.7.2 final QA
 
-The local candidate is **1.7.2 build 20**. Native Debug passed 668 tests; native
-and verified x86-64 Release each passed 663 tests. Each suite has zero failures
-and 13 opt-in skips. All 389 Python tests passed. The 66-, 156-, and 157-frame
+The local candidate is **1.7.2 build 20**. Native Debug passed 675 tests,
+final native Release passed 674, and verified x86-64 Release passed 673. Each
+suite has zero failures and 13 opt-in skips. Final affected-area reruns pass
+51 tests each in Debug and x86-64 Release. All 389 distinct Python tests have
+passing results after binding rechecks. Final multitrack H.264, HEVC and ProRes
+workflows retain all 72 video frames, both audio streams and two chapters, with
+independent complete decoding and exact audio comparisons. The 66-, 156-, and 157-frame
 strict CPU/Metal movie cases pass in all three suites after the writer repair.
 Five further x86-64 repetitions, including both backend repeats, verify 20
 completed movies with identical decoded frames. Release
@@ -24,20 +28,24 @@ tested. Full candidate results and acceptance gaps are recorded in
 `docs/FINAL_QA_2026-10-24.md` in the local source checkout. Historical results
 below retain their original identities and do not qualify this candidate.
 
-Four additional Release opt-ins pass using isolated three-second synthetic
-media: AAC/AC3 migration, track-name metadata preservation, exact compressed
-audio-stream identity, and a two-chapter movie migration. These are fresh
-fixture checks, not a replay of the original feature-length movie. Saved
-complete-checkpoint finalization and the final manual UI pass remain open.
+The follow-up audit includes every non-UI feature through terminal/Xcode tests.
+The owner excluded screen, desktop-control, and manual UI checks. The earlier
+native automation failure is no longer an audit blocker.
 
-The final About screen confirms 1.7.2 (20). The UI automation service then
-crashed with an Array.remove(at:) assertion while Mirmir remained running;
-reset/retry did not restore access. The QA goal is blocked pending that service
-and the remaining platform environments. A local universal Xcode archive
-passes strict signature, sandbox, and matching executable/dSYM checks with no
-build warnings/errors. It is Apple Development-signed, has no embedded
-provisioning profile or reported secure timestamp, and was not exported or
-uploaded. App Store distribution acceptance remains open.
+Additional regressions reproduce and repair raw MP4 chapter-list loss during
+MOV finalization and missing backend cleanup on preparation cancellation and
+early output rejection. Canonical metadata equality remains strict. Terminal
+workflow self-tests now use the real Xcode dependency graph with their original
+assertions intact. Supported-geometry VideoToolbox tests distinguish actual
+exports from exact unavailable-method responses.
+
+Physical Intel, minimum macOS 15.4, feature-length throughput, and Store
+installation/distribution are separate unverified environments or evidence.
+The exact customer code-11 cause is unknown without its error domain and source;
+source diagnostics improve that investigation without pretending it was
+reproduced. A local universal development archive is structurally audited and
+has not been exported or uploaded. See the source report for final counts,
+found/fixed/not-fixed outcomes, and evidence paths.
 
 ## Historical 1.7.1 main-window correction
 
