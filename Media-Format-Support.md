@@ -15,6 +15,19 @@ Unresolvable or contradictory metadata remains unavailable. AVFoundation codec
 and container support is still required; this is not a claim to decode every
 possible file format.
 
+## Resumed legacy-format repairs and remaining failures
+
+Supported progressive MPEG-4 Part 2 and JFIF Motion JPEG 4:2:0 now obtain depth,
+range and sampling from their bitstream headers. MPEG-4 MOV/MP4 and Motion JPEG
+MOV/AVI fixtures complete production exports. Known PCM and OpenDML container
+wrapper rewrites preserve strict stream verification; absent AVI language is
+represented as `und` in MOV. Unknown data and format changes still fail checks.
+
+Broad-format support remains a release blocker. H.264 MKV, MPEG-4/H.264 AVI,
+Motion JPEG 4:2:2/4:4:4 MOV, MPEG-2 transport streams, VP9 WebM and WMV ASF fail
+the expanded tests. Import/decoder/timing repairs are still required. See
+[Testing and Verification](Testing-and-Verification).
+
 ## Deterministic P06 formats
 
 | Area | Supported contract |
@@ -22,7 +35,7 @@ possible file format.
 | Opaque pixels | Video-range and full-range 8-bit bi-planar NV12; 10-bit bi-planar P010. |
 | Dynamic range | SDR plus native PQ/HLG HDR with retained 10-bit precision and typed metadata; no implicit SDR conversion. |
 | Scan | Progressive and explicitly identified top-field-first or bottom-field-first interlaced input. |
-| Geometry | Independent rational scale axes, non-square sample aspect, clean aperture, preferred transform, and arbitrary integral upscale targets within 32,768 samples per axis. |
+| Geometry | Independent rational scale axes, non-square sample aspect, clean aperture, preferred transform, and integral upscale targets within 32,768 samples per axis. Opaque HEVC/H.264/ProRes 422 requires even encoded dimensions; ProRes 4444 alpha permits odd dimensions. |
 | Alpha | Straight or premultiplied BGRA8 and big-endian ARGB16 working layouts; ProRes 4444/4444 XQ for exact decoded alpha checks. |
 | Temporal | Bounded motion-compensated history with declared reset/fallback rules. |
 

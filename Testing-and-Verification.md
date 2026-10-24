@@ -4,7 +4,30 @@ Mirmir separates implementation tests, simulator candidate qualification,
 archive audit, and any later shipping work. Passing one layer does not silently
 satisfy another.
 
-## Current 1.7.2 final QA
+## Resumed audit: release remains blocked
+
+The updated 1.7.2 (20) native Release suite passes 679 tests, with zero failures
+and 13 opt-in skips. The repeatable format gate runs fourteen inputs on CPU and
+Metal: 12 exports pass independent full decoding, frame/timeline checks and
+byte-identical audio; 16 fail across eight inputs. Passing cases on both routes
+are H.264 MP4/M4V, MPEG-4 MOV/MP4 and Motion JPEG 4:2:0 MOV/AVI. Header parsing,
+PCM/OpenDML wrapper verification and AVI language migration have focused
+regressions, including mutation rejection.
+
+Eight inputs still fail: H.264 MKV; MPEG-4 and H.264 AVI; Motion JPEG 4:2:2 and
+4:4:4 MOV; MPEG-2 transport stream; VP9 WebM; and WMV ASF. Transport-stream
+compressed and decoded inventories also disagree. These are open implementation
+defects and release blockers. The reported error-11 incident remains open;
+improved diagnostics are not a causal fix. The earlier passing suites did not
+exercise these inputs and are not release certification.
+
+Updated Debug passes 684 tests and Rosetta passes 679, each with zero failures
+and 13 opt-in skips. A fresh 90-minute production workflow also passes: 129,600 frames, 2,160
+segments and 1,036,800,000 identical decoded audio bytes. Its small raster
+does not qualify 4K throughput. The source report `docs/FINAL_QA_2026-10-24.md` records exact evidence
+and current status. All work remains local; UI testing is excluded by the owner.
+
+## Earlier 1.7.2 QA checkpoint
 
 The local candidate is **1.7.2 build 20**. Native Debug passed 675 tests,
 final native Release passed 674, and verified x86-64 Release passed 673. Each
@@ -41,9 +64,8 @@ exports from exact unavailable-method responses.
 
 Physical Intel, minimum macOS 15.4, feature-length throughput, and Store
 installation/distribution are separate unverified environments or evidence.
-The exact customer code-11 cause is unknown without its error domain and source;
-source diagnostics improve that investigation without pretending it was
-reproduced. A local universal development archive is structurally audited and
+The reported code-11 incident remains open. Source diagnostics support the
+continuing investigation; no causal fix has been established. A local universal development archive is structurally audited and
 has not been exported or uploaded. See the source report for final counts,
 found/fixed/not-fixed outcomes, and evidence paths.
 

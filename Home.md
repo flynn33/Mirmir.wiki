@@ -4,7 +4,9 @@ Mirmir is a native macOS video upscaler built for explicit, local processing.
 The local **1.7.2 (build 20)** QA candidate repairs chapter-list finalization,
 early backend cleanup, untagged-video admission,
 ProRes 422 processing admission, writer-error diagnostics, and the original-file
-handoff to completed-job Compare. Automated native QA passes; release clearance remains on hold; see
+handoff to completed-job Compare. Resumed QA also repairs supported MPEG-4/JFIF
+Motion JPEG admission and PCM/AVI migration. Release remains blocked by eight
+reproduced input failures and the open reported error-11 incident; see
 [Testing and Verification](Testing-and-Verification). Source/wiki changes are
 local and have not been published or released.
 
