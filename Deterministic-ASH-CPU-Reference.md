@@ -1,5 +1,9 @@
 # Deterministic ASH CPU Reference
 
+The 1.7.2 final QA repair fixes arrival-sensitive H.264 frame ordering and
+refreshes the runtime source binding. See [Testing and Verification](Testing-and-Verification)
+for current results; the historical measurements below retain their original scope.
+
 The CPU route is the readable P06 implementation of Mirmir's canonical
 fixed-point spatial and temporal contract. It is an explicit product route,
 not a P05 preview and not an Automatic fallback.
@@ -45,7 +49,7 @@ Version 1.7.0 adds bounded CPU spatial-conditioning stripes on both routes.
 Immutable boundary rows and disjoint output ranges retain exact serial pixels
 and controls; frames and temporal publication remain ordered. The observed
 8.91× result at 3840×1632 measures this stage only. Fresh Debug and Release
-suites pass; the earlier decoded H.264 parity incident remains unexplained,
+suites pass; the earlier decoded H.264 parity incident was unexplained at that checkpoint,
 and runtime source-identity qualification remains open. See
 [Deterministic Spatial Parallelism](Deterministic-Spatial-Parallelism) and
 [Testing and Verification](Testing-and-Verification).

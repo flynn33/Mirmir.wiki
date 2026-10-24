@@ -8,12 +8,12 @@ it has been published.
 
 | Field | Value |
 | --- | --- |
-| Canonical marketing version | 1.7.1 |
-| Canonical build number (`BUILD_NUMBER`) | 19 |
-| Xcode `MARKETING_VERSION` | 1.7.1 |
-| Xcode `CURRENT_PROJECT_VERSION` | 19 |
+| Canonical marketing version | 1.7.2 |
+| Canonical build number (`BUILD_NUMBER`) | 20 |
+| Xcode `MARKETING_VERSION` | 1.7.2 |
+| Xcode `CURRENT_PROJECT_VERSION` | 20 |
 | Application bundle identifier | `com.mirmir.app` |
-| Signed 1.7.1 source commit | [47219b17](https://github.com/flynn33/Mirmir/commit/47219b17961551230eec5203db470d166e205a7f) |
+| Historical signed 1.7.1 source commit | [47219b17](https://github.com/flynn33/Mirmir/commit/47219b17961551230eec5203db470d166e205a7f) |
 | Historical 1.6.0 source on `main` | [817f1f2](https://github.com/flynn33/Mirmir/commit/817f1f2f56f5b59a5d36818505c368e12069bf48) |
 | Signed 1.6.0 implementation commit | [ebde383](https://github.com/flynn33/Mirmir/commit/ebde38364a2582b6a601c00830c6faac4d3ae07e) |
 | Historical 1.5.0 published source | [`cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea`](https://github.com/flynn33/Mirmir/commit/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea) |
@@ -61,8 +61,8 @@ is idempotent. Fork pull requests receive no write authority.
 ```bash
 python3 script/update_version.py --check
 python3 script/test_update_version.py
-python3 script/update_version.py --set-version 1.7.1
-python3 script/update_version.py --set-build 19
+python3 script/update_version.py --set-version 1.7.2
+python3 script/update_version.py --set-build 20
 ```
 
 `--check` validates both version authorities without changing files.
@@ -134,11 +134,11 @@ The pre-version-alignment native candidate passed Debug with 635 tests, zero
 failures, and six opt-in skips. Release passed 630 tests with one strict decoded
 H.264 parity failure and five opt-in skips. All 156 pre-encoder frames match;
 25 decoded ordinals differ. Four traced repeats match, but the cause remains
-unknown. The runtime source-identity gate exits 2, and runtime production stopped
+unknown. At that checkpoint the runtime source-identity gate exited 2, and runtime production stopped
 at stale frozen capture-observer locks (16 of 17 checks passed). The unsealed
 development quality replay and stage timings do not close those gates.
-Runtime assets, trust constants, capture assertions, and historical seals stay
-unchanged. See [Deterministic Spatial Parallelism](Deterministic-Spatial-Parallelism)
+Runtime assets and trust constants were unchanged at that checkpoint. The
+October 24 source-closure rebuild is separate; historical seals remain unchanged. See [Deterministic Spatial Parallelism](Deterministic-Spatial-Parallelism)
 and [Testing and Verification](Testing-and-Verification). Source publication
 and binary distribution remain separate from these open qualification issues.
 
@@ -190,9 +190,9 @@ build passed. Both logs have zero errors and warnings, and Xcode showed
 October 4. Version tests passed 9 of 9 and roadmap tests passed 5 of 5. Unused
 App Intents metadata-extraction tasks were omitted from the project.
 
-The historical hot-path replay remains 12 of 13 passing. The P06 production
-source-provenance gate fails for both the unchanged 1.4.5 source and this update;
-it remains open and was not resealed. No full-length matched throughput run,
+At that checkpoint the historical hot-path replay passed 12 of 13 checks. The
+P06 source-provenance gate failed for both 1.4.5 and that update. The October 24
+repair and current tests are recorded separately above. No full-length matched throughput run,
 1.5.0 application archive, installation, or binary distribution is asserted.
 
 ## Historical 1.4.5 and 1.4.4 source corrections
@@ -252,7 +252,7 @@ removed 18 finished and four unfinished records through the product's deletion
 methods. The then-installed 1.4.1 build-10 app reopened with zero jobs and an
 enabled location chooser. These are historical maintenance observations.
 The installed `/Applications/Mirmir.app` was checked on October 4 as 1.4.5 (14);
-it is separate from the current 1.7.1 (19) source target.
+it is separate from the current 1.7.2 (20) source target.
 
 Version 1.4.1 build 10 uses a
 shared exact-or-admitted-adjacent media-clock policy for terminal and

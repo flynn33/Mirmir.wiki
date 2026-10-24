@@ -1,6 +1,6 @@
 # Settings and Diagnostics
 
-Version 1.7.1 retains cache management and the existing persistent, exportable
+Version 1.7.2 retains cache management and the existing persistent, exportable
 diagnostic journal through the primary Diagnostics destination. Routine
 collection is sparse; failures retain the context needed to locate the failing
 operation. Diagnostic records are support evidence and do not by themselves

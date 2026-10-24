@@ -4,6 +4,17 @@ Mirmir writes QuickTime Movie (`.mov`) output. Input acceptance first depends
 on AVFoundation decoding, then on the exact selected backend's semantic
 contract.
 
+## Omitted color tags and ProRes 422
+
+The 1.7.2 candidate resolves omitted color tags from an actual decoded frame,
+without replacing explicit declarations. SDR output retains that resolved color
+instead of assuming BT.709. Missing H.264/HEVC range flags use the codec-defined
+video-range default. ProRes 422 enters the engine through the declared 10-bit
+P010 decode conversion; 4:2:2-to-4:2:0 chroma conversion is not lossless retention.
+Unresolvable or contradictory metadata remains unavailable. AVFoundation codec
+and container support is still required; this is not a claim to decode every
+possible file format.
+
 ## Deterministic P06 formats
 
 | Area | Supported contract |

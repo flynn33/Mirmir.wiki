@@ -1,10 +1,14 @@
 # Mirmir
 
 Mirmir is a native macOS video upscaler built for explicit, local processing.
-Version **1.7.1 (build 19)** adds **Window > Show Main Window** (**Command-0**)
-to reopen the workspace after closing it or bring it forward when already open.
-Native menu lifecycle verification passed. See
-[Window Lifecycle](Window-Lifecycle).
+The local **1.7.2 (build 20)** QA candidate repairs untagged-video admission,
+ProRes 422 processing admission, writer-error diagnostics, and the original-file
+handoff to completed-job Compare. Automated native QA passes; release clearance remains on hold; see
+[Testing and Verification](Testing-and-Verification). Source/wiki changes are
+local and have not been published or released.
+
+**Window > Show Main Window** (**Command-0**) remains available to reopen or
+focus the workspace. Historical verification is in [Window Lifecycle](Window-Lifecycle).
 
 The patch retains the 1.7.0 deterministic finish-stage assembly and
 whole-asset migration repairs and bounded parallel spatial conditioning on both
@@ -144,7 +148,7 @@ Retained spatial-candidate evidence was recorded on October 7 before version
 alignment. Native Debug passed **635 tests, zero failures, six opt-in skips**.
 Release passed **630 tests, one failure, five opt-in skips**. All 156 pre-encoder
 frames match in the retained strict H.264 comparison; decoded ordinals 125–148
-and 154 differ. Four traced repeats match, and the cause remains unknown.
+and 154 differ. Four traced repeats match, and the cause was unknown at that checkpoint.
 The passing fresh Release run below does not identify or repair this earlier
 incident. Forced parallel/reference
 spatial tests retain full pixel/control equality, including all 256 ASH states

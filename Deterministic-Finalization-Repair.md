@@ -1,5 +1,9 @@
 # Deterministic Finalization Repair
 
+The 1.7.2 final QA repair fixes arrival-sensitive H.264 frame ordering and
+refreshes the runtime source binding. See [Testing and Verification](Testing-and-Verification)
+for current results; the historical measurements below retain their original scope.
+
 Mirmir **1.7.0 build 17** repairs the reproduced deterministic Metal finish-stage
 failure. The installed 1.6.0 build completed all 148,176 GPU frames in 2,470
 segments, then failed during final assembly. The complete saved cache now passes

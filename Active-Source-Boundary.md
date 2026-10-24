@@ -5,7 +5,7 @@ the resources copied into that target, and the code reached by the shared
 `Mirmir` scheme. A tracked file is not product evidence unless the project
 includes it or a compiled source reaches it.
 
-## Version 1.7.1 source boundary
+## Version 1.7.2 source boundary
 
 The active project includes the v4 application bootstrap, deterministic CPU
 and Metal engine, P06 runtime loader and bundled assets, media/track planning,
@@ -21,7 +21,7 @@ checkpoint history retain their sequential ownership.
 
 Important current settings are:
 
-- canonical `VERSION` 1.7.1 and `BUILD_NUMBER` 19, synchronized with the Xcode
+- canonical `VERSION` 1.7.2 and `BUILD_NUMBER` 20, synchronized with the Xcode
   marketing and current-project versions;
 - macOS deployment target 15.4;
 - application bundle identifier `com.mirmir.app`;
@@ -80,10 +80,10 @@ claim.
 Version 1.7.0 build 17 adds bounded parallel spatial conditioning on both
 deterministic routes. Native forced-worker tests retain exact reference pixels
 and controls. The measured 8.91× improvement at 3840×1632 is spatial-stage only.
-Fresh default Debug and Release suites pass; the earlier strict decoded H.264
-parity incident remains unexplained and the runtime source-identity gate remains
-open. Runtime assets, trust constants, capture
-checks, and historical seals were not weakened. See
+The historical default Debug and Release suites passed; the earlier strict
+decoded H.264 parity incident was unexplained at that checkpoint. The runtime source-identity
+gate was open at that checkpoint and now passes after the October 24 rebuild.
+Historical seals retain their original identities. See
 [Deterministic Spatial Parallelism](Deterministic-Spatial-Parallelism) and
 [Testing and Verification](Testing-and-Verification).
 

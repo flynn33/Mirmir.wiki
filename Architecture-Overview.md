@@ -73,7 +73,8 @@ builder-source identity
 ## Current qualification boundary
 
 The engine implementation originally landed in version 1.3.0; the current
-source identity is version 1.7.1 build 19. Native menu lifecycle and
+source identity is version 1.7.2 build 20. Release clearance remains on hold; see
+[Testing and Verification](Testing-and-Verification). Historical native menu lifecycle and
 development-signed universal Release build verification passed; see
 [Window Lifecycle](Window-Lifecycle).
 The historical 1.7.0 (17) finish-stage repair passed the
@@ -91,9 +92,9 @@ decoded H.264 parity incident. The pre-version-alignment spatial
 candidate passed Debug with 635 tests, zero failures, and six opt-in skips.
 Release passed 630 tests with one strict decoded H.264 parity failure and five
 opt-in skips. All 156 pre-encoder frames match; decoded ordinals 125–148 and
-154 differ. Four traced repeats match, but the cause remains unknown. Exact
+154 differ. Four traced repeats match, but the cause was unknown at that checkpoint. Exact
 spatial-reference tests and the isolated 8.91× stage measurement do not close
-that issue or the runtime source-identity gate. Runtime production stopped at
+that issue. At that checkpoint the runtime source-identity gate was open; production stopped at
 stale frozen capture-observer locks; assets, trust constants, and checks were
 retained unchanged. See [Deterministic Spatial Parallelism](Deterministic-Spatial-Parallelism)
 and [Testing and Verification](Testing-and-Verification).
@@ -113,7 +114,7 @@ total processing-time reduction was 97.478689%.
 The [sealed simulator evidence](https://github.com/flynn33/Mirmir/tree/ced723ef7f2304083356d41e14b3cd58d89f55d9/docs/v4/evidence/m7-simulation-selection-2026-09-21)
 is the 1,372-artifact qualification record. The historical P06 source-provenance
 gate rejected both the unchanged 1.4.5 source and the 1.5.0 tree because their
-production source closures differ from the packaged revision. That gate remains
+production source closures differed from the packaged revision. That gate was
 open; passing build and behavior tests does not close it. M7 does not require
 or establish physical-device behavior, notarization, shipping, or distribution. The signed
 Developer ID archive for commit `36b749d` remains separate historical

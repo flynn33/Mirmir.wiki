@@ -2,9 +2,10 @@
 
 ## What is the current source version?
 
-Current source identity is **1.7.1 (19)**. It adds **Window > Show Main Window**
-(**Command-0**) to reopen or focus the workspace. See
-[Window Lifecycle](Window-Lifecycle) for native verification results and scope.
+Current local source identity is **1.7.2 (20)**. It repairs omitted-color-tag
+admission, ProRes 422 admission, error 11 descriptions, and completed-job Compare.
+Release clearance remains on hold; no publication or release is asserted.
+See [Testing and Verification](Testing-and-Verification).
 
 The historical October 7 readback confirmed the signed universal **1.7.0 (17)**
 finish-stage repair installed and launched on the host. Native About readback
@@ -14,9 +15,10 @@ installation, and public binary distribution remain separate actions. No
 public 1.7.1 binary distribution is asserted here.
 
 An earlier candidate run retained a strict
-Release decoded H.264 parity failure whose cause remains unknown; the source
-retains the open incident and runtime source-identity
-gate. Earlier spatial-publication Debug passed 635 tests and Release passed 630, each
+Release decoded H.264 parity failure whose cause was unknown at that checkpoint; the source
+retains the original evidence. The October 24 pacing control isolates a
+reproduction mechanism, and the H.264 writer policy is repaired. Current runtime
+source closure also passes. Earlier spatial-publication Debug passed 635 tests and Release passed 630, each
 with zero failures and six skips; both report no runtime warnings. These passing
 runs do not identify or repair the earlier incident. Exact spatial parity and
 the isolated 8.91× spatial-stage measurement do not establish whole-movie

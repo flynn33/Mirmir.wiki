@@ -4,9 +4,29 @@ Mirmir separates implementation tests, simulator candidate qualification,
 archive audit, and any later shipping work. Passing one layer does not silently
 satisfy another.
 
-## Current 1.7.1 main-window correction
+## Current 1.7.2 final QA
 
-Current source identity is **1.7.1 build 19**. Native menu lifecycle, version
+The local candidate is **1.7.2 build 20**. Native Debug passed 668 tests; native
+and verified x86-64 Release each passed 663 tests. Each suite has zero failures
+and 13 opt-in skips. All 389 Python tests passed. The 66-, 156-, and 157-frame
+strict CPU/Metal movie cases pass in all three suites after the writer repair.
+Five further x86-64 repetitions, including both backend repeats, verify 20
+completed movies with identical decoded frames. Release
+clearance remains on hold for remaining acceptance checks. The October 24
+x86-64 reproduction exposed arrival-sensitive H.264 B-frame decisions; a
+writer-only control and failing-before/passing-after pacing regression support
+the fixed deterministic H.264 ordering policy. The current
+runtime source closure passes after two byte-identical builds. New export
+regressions exercise untagged H.264 plus H.264/HEVC/ProRes 422 input on both
+deterministic routes. Native UI testing reproduced a deleted-snapshot failure
+in completed-job Compare; the view-model handoff is repaired and regression
+tested. Full candidate results and acceptance gaps are recorded in
+`docs/FINAL_QA_2026-10-24.md` in the local source checkout. Historical results
+below retain their original identities and do not qualify this candidate.
+
+## Historical 1.7.1 main-window correction
+
+The October 16 source identity was **1.7.1 build 19**. Native menu lifecycle, version
 alignment, and the development-signed universal Release build passed. Full
 native Debug passed 661 tests with zero failures and 13 skips; Release passed
 656 tests with zero failures and 13 skips. Both xcresults reported no runtime
@@ -43,7 +63,7 @@ backups remain preserved, and the historical queue record remains contained.
 Recovery used the completed GPU cache. A fresh full GPU render, matched
 whole-movie throughput, continuous playback, and audible speaker playback were
 not repeated. The separate retained Release decoded-parity incident, runtime
-source-identity gate and frozen P06 capture-tool source-pin mismatch remain
+source-identity gate and frozen P06 capture-tool source-pin mismatch remained
 open. The capture-pin mismatch was also reproduced at the pre-repair HEAD;
 qualification contracts were not changed. See
 [Deterministic Finalization Repair](Deterministic-Finalization-Repair) and
@@ -210,7 +230,7 @@ The historical hot-path benchmark replay remains 12 of 13 passing with an
 engine-source manifest mismatch. Separately,
 `repository_identity_v4.verify_runtime_bundle` rejects both this tree and the
 unchanged 1.4.5 commit with `runtime source revision does not match production
-source closure`. This pre-existing P06 provenance gate remains unresolved.
+source closure`. This was unresolved at that checkpoint; the October 24 source-identity rebuild is recorded above.
 Runtime assets and historical benchmark evidence were not resealed.
 
 The isolated optimized append harness used 7,999 exported records in a
@@ -321,7 +341,7 @@ artifact mutation was rejected. See the
 [source evidence](https://github.com/flynn33/Mirmir/tree/main/docs/v4/evidence/1.3.2-conformance-remediation-2026-09-23).
 
 That 493-test source run, non-distribution universal build, and P06 identity are a
-historical 1.3.2 baseline. They must not be reported as the current 1.7.1 result.
+historical 1.3.2 baseline. They must not be reported as the current 1.7.2 result.
 
 ## Hosted control replay
 
@@ -338,7 +358,7 @@ also passed for the same source commit.
 
 This hosted replay proved that the 1.3.2 qualification controls and checked-in
 identities executed under the frozen toolchain. It does not replace either the
-completed simulator candidate-selection evidence below or the current 1.7.1
+completed simulator candidate-selection evidence below or the current 1.7.2
 source qualification described above.
 
 ## Prepared-candidate control snapshot

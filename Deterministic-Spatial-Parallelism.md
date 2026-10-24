@@ -1,5 +1,9 @@
 # Deterministic Spatial Parallelism
 
+The 1.7.2 final QA repair fixes arrival-sensitive H.264 frame ordering and
+refreshes the runtime source binding. See [Testing and Verification](Testing-and-Verification)
+for current results; the historical measurements below retain their original scope.
+
 Mirmir **1.7.0 build 17** runs state-conditioned spatial reconstruction in
 bounded CPU row stripes on both deterministic routes. The canonical fixed-point
 scaler continues to execute on the selected CPU or Metal backend. This change
@@ -107,7 +111,7 @@ The pre-version-alignment candidate passed native Debug with 635 tests,
 zero failures, and six opt-in skips. Release passed 630 tests with one strict
 decoded H.264 parity failure and five opt-in skips. All 156 pre-encoder frames
 match; 25 decoded ordinals, 125–148 and 154, differ. Four traced repeats match,
-but the cause remains unknown. This is retained as an open beta issue; the
+but the cause was unknown at that checkpoint. This is retained as an open beta issue; the
 assertion was not weakened. Spatial timing capture was enabled in that Release
 suite; the five skips must not be combined with default-suite receipts.
 
