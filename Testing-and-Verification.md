@@ -4,6 +4,64 @@ Mirmir separates implementation tests, simulator candidate qualification,
 archive audit, and any later shipping work. Passing one layer does not silently
 satisfy another.
 
+## October 25 continuation
+
+Release remains blocked; every non-UI feature remains in the QA goal. The
+frozen runtime8 native baseline passes 745 native Release, 750 Debug, 745 Rosetta
+and 745 macOS 15.4 tests, zero failures and 13 opt-in skips each. All 404 Python
+checks, reproduced source bindings and local universal archive checks pass.
+Exact selections
+include all 59 diagnostics/activity tests and exclude the two UI tests. The
+minimum-OS HDR repair retains strict metadata checks. Earlier runtime6 failures
+remain retained as before-repair evidence.
+
+The fresh 90-minute production export passes full independent decoding:
+129600 original picture ordinals in order at exact 24 fps and259200000 PCM16
+frames byte-for-byte. The PCM size table is 20 bytes. A separate one-frame 8K
+allocation check passes; neither test establishes feature-length 4K throughput.
+
+This baseline includes native iTunes freeform, single-audio AAC gapless
+translation, H.264 wrapper and queue receipt repairs. Additional independent
+oracles expose Center calibration failure, physical Left chroma misalignment
+and H.264 TopLeft native metadata misinterpretation. Their fixes remain private
+and under test. A private broad-format importer passes additional workflows but
+still needs coherent production packaging, depth/alpha/odd-raster/richer-track
+work. Fresh Apple model network acquisition passed on a separate macOS 26 VM;
+native session creation then failed with -19730 and zero processed frames.
+Physical macOS 26 processing remains unverified. The error-11
+incident has no verified causal repair. Source `docs/QA_FOLLOWUP_2026-10-25.md`
+lists findings, repairs and specific unverified features. No screen/UI testing,
+publication or release is part of this work.
+
+## Later October 25 targeted checks
+
+The real Apple model clear/retry test fails with three assertions before repair
+and passes on a separate fresh macOS 26.6.2 factory clone after the backend joins
+an existing download instead of restarting it. A separate fresh-VM network
+failure returns to DownloadRequired; restoring only that VM's default route
+allows retry on the same view model/backend to reach Ready/100%. The final
+selected catalog/probe XCTest result is 31 pass,0 fail,2 explicit fresh-model skips,
+with no compiler or runtime warnings. These are separate from native quality
+startSession -19730 and Store-installed acquisition, which remain unverified.
+
+Terminal UTI queries show MKV/ASF/VOB are excluded by the old movie filter;
+OGV is also excluded on 15.4. Selection now uses content probing. No panel or
+screen was opened. A private phase-aware progressive candidate completes 24
+actual workflows each on host and 15.4, covering all six sites on CPU/Metal.
+The strict importer completes 23 full workflows, but odd preview transport,
+physical 4:2:2 input conversion, alpha/HDR and richer tracks still need repairs.
+Six audio transcodes retain an open unbounded-FFmpeg padding boundary.
+
+New actual-adapter controls show Left chroma shifts in vImage and MPS; Center
+controls pass. MPS also changes a constant 110 luma signal at image borders.
+Private transform/clamp repairs and expanded independent controls are running.
+The original universal Release archive separately passes two-process
+prepare/recovery smoke on host, Rosetta and 15.4 (12 frames at 96×72/0.4 seconds).
+Its Store-exported counterpart passes signing/profile/payload audit but direct
+execution is rejected by AMFI -413. Actual Store-installed execution is not
+claimed. A full relocated strict-scalar FFmpeg rebuild succeeds for both
+architectures. These checks do not confer current coherent release acceptance.
+
 ## Current repair pass: release remains blocked
 
 The shared AVI importer now verifies original packet payloads, corrected H264
@@ -35,8 +93,8 @@ ordinals and exact PCM. All video processing finished; finalization exposed
 excessive per-PCM-frame SHA hexadecimal formatting. The exact-byte repair
 replaces Foundation formatting and batches each canonical record into one
 bounded hash update. The suite/archive counts above include this repair;
-a separate fresh repaired feature-length run is active and completed output
-evidence is pending. The slow original run is retained intact. This is a small-raster
+the October 25 continuation above supersedes that pending-run status. The
+slow original run and the runtime6 result are terminal and retained intact. This is a small-raster
 duration/finalization check, not feature-length 4K throughput.
 
 Common MKV/WebM/ASF, MJPEG 4:2:2/4:4:4 and MPEG2 transport-stream inputs still

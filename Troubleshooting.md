@@ -23,6 +23,11 @@ window leaves the application running. See native verification results in
 
 ## Method is unavailable
 
+The local 1.7.2 candidate remains under repair. QA reproduces failures on common
+readable input formats; these are required implementation fixes, not accepted
+format exclusions. The owner's error-11 incident also remains an open release
+blocker. See [Testing and Verification](Testing-and-Verification).
+
 - Deterministic v4 rejects downscaling, targets beyond 32,768 samples per axis,
   unknown semantic declarations, and packed-alpha interlaced input.
 - VideoToolbox enhancement requires macOS 26 or later and may require its
@@ -39,6 +44,14 @@ For VideoToolbox Super Resolution, an Available result still binds the exact
 configuration and its native source/destination buffer attributes. Preserve the
 typed processing failure in Diagnostics rather than retrying through another
 method manually and losing the original route identity.
+
+## Apple model download was cleared or the network failed
+
+The local repair joins an Apple download already in progress and starts a new
+request only in DownloadRequired, as documented by the SDK. Real fresh-VM
+clear/retry and network-failure/retry tests reach Ready/100% after repair.
+Quality-processing initialization and Store-installed model acquisition remain
+separate required checks; Ready alone does not certify successful upscaling.
 
 ## Processing reaches finalization but fails
 

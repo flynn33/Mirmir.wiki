@@ -6,13 +6,23 @@ legacy sampling, chapter migration, backend cleanup, CPU runtime admission,
 durable audio finalization, supported AVI input clocks and bounded PCM
 finalization hashing. Both tested AVI
 cases complete real CPU and Metal workflows with independent picture-order,
-clock and audio checks. Release remains blocked by outstanding common-input
-failures and the reported error-11 incident. The all-feature QA goal is active;
-current full suites pass 714 Release, 719 Debug and 714 Rosetta tests, with
-zero failures. The input matrix still fails 12 of 28 workflows, and fresh
-feature-length output verification is pending. See
-[Testing and Verification](Testing-and-Verification). Source/wiki changes
-remain local and no release is authorized.
+clock and audio checks. Release remains blocked by unfinished broad-format integration and the
+reported error-11 incident. The all-feature QA goal is active. The completed
+runtime8 native baseline passes 745 Release, 750 Debug, 745 Rosetta and 745 macOS
+15.4 non-UI tests, each with zero failures and 13 opt-in skips. All 404 Python
+checks and the local universal archive audit pass. A runtime7 fresh 90-minute
+production export independently retains all 129,600 frames and 259,200,000 audio
+samples, with a 20-byte PCM size table. Additional physical-chroma oracles find
+calibration/alignment/TopLeft interpretation defects; private repairs and
+broad-format production integration remain unfinished. See [Testing and
+Verification](Testing-and-Verification). Source/wiki changes remain local;
+no release is authorized.
+
+Local follow-up repairs Apple model retry during an active download and the
+movie-UTI selection filter. Actual fresh-VM clear/retry and controlled network
+failure/retry pass; the selected catalog/probe regression passes 31 tests with
+two explicit fresh-model skips. New vImage/MPS physical alignment and odd-input
+preview findings remain under repair. No all-features acceptance is claimed.
 
 **Window > Show Main Window** (**Command-0**) remains available to reopen or
 focus the workspace. Historical verification is in [Window Lifecycle](Window-Lifecycle).

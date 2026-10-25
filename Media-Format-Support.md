@@ -10,6 +10,11 @@ optional PCM audio; other POC/field modes, ASP B/S decoding and richer track
 metadata remain open compatibility work. See
 [Testing and Verification](Testing-and-Verification) for the active QA gate.
 
+The local file picker now admits files for content probing instead of requiring
+a registered movie UTI. Terminal checks reproduce the old MKV/ASF/VOB filter
+exclusion on host and 15.4. This selection repair does not qualify the unfinished
+production decoder/importer integration described below.
+
 ## Omitted color tags and ProRes 422
 
 The 1.7.2 candidate resolves omitted color tags from an actual decoded frame,
@@ -33,6 +38,15 @@ Broad-format support remains a release blocker. H.264 MKV, Motion JPEG
 production repairs. The two supported AVI fixtures now complete real CPU and
 Metal workflows with correct picture order and exact audio. Import/decoder/timing repairs are still required. See
 [Testing and Verification](Testing-and-Verification).
+
+## Minimum macOS HDR qualification
+
+The runtime7 snapshot repairs PQ/HLG ambient encoding on macOS 15.4 while
+retaining encoded samples and strict metadata checks. Focused 43/43 tests pass
+on host and guest; the complete minimum-OS non-UI suite passes 720 tests with
+zero failures and 13 opt-in skips. Newer native metadata/H.264/receipt changes
+require fresh combined qualification. See [Testing and
+Verification](Testing-and-Verification).
 
 ## Deterministic P06 formats
 
