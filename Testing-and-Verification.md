@@ -1,5 +1,11 @@
 # Testing and Verification
 
+The current local 1.7.2 (20) bounded checkpoint reports 815 passed, zero failures, 15 explicit opt-in skips (830 total) in optimized
+non-UI Release and a warning-free universal Release build. See [the bounded
+report](Bounded-QA-2026-10-25) for exact source identities and acceptance gaps.
+The all-feature goal remains active; release is blocked. Earlier snapshot
+counts below remain historical.
+
 Mirmir separates implementation tests, simulator candidate qualification,
 archive audit, and any later shipping work. Passing one layer does not silently
 satisfy another.

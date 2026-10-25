@@ -1,28 +1,14 @@
 # Mirmir
 
 Mirmir is a native macOS video upscaler built for explicit, local processing.
-The local **1.7.2 (build 20)** QA candidate repairs omitted-video metadata,
-legacy sampling, chapter migration, backend cleanup, CPU runtime admission,
-durable audio finalization, supported AVI input clocks and bounded PCM
-finalization hashing. Both tested AVI
-cases complete real CPU and Metal workflows with independent picture-order,
-clock and audio checks. Release remains blocked by unfinished broad-format integration and the
-reported error-11 incident. The all-feature QA goal is active. The completed
-runtime8 native baseline passes 745 Release, 750 Debug, 745 Rosetta and 745 macOS
-15.4 non-UI tests, each with zero failures and 13 opt-in skips. All 404 Python
-checks and the local universal archive audit pass. A runtime7 fresh 90-minute
-production export independently retains all 129,600 frames and 259,200,000 audio
-samples, with a 20-byte PCM size table. Additional physical-chroma oracles find
-calibration/alignment/TopLeft interpretation defects; private repairs and
-broad-format production integration remain unfinished. See [Testing and
-Verification](Testing-and-Verification). Source/wiki changes remain local;
-no release is authorized.
-
-Local follow-up repairs Apple model retry during an active download and the
-movie-UTI selection filter. Actual fresh-VM clear/retry and controlled network
-failure/retry pass; the selected catalog/probe regression passes 31 tests with
-two explicit fresh-model skips. New vImage/MPS physical alignment and odd-input
-preview findings remain under repair. No all-features acceptance is claimed.
+The local **1.7.2 (build 20)** QA branch includes physical chroma, progressive
+JFIF MOV and native ProRes 422 delivery repairs. Optimized non-UI Release:
+815 passed, zero failures, 15 explicit opt-in skips (830 total); default universal Release builds without warnings. Bounded
+ARM/Rosetta/macOS 15.4 and independent complete media checks pass.
+**Release remains blocked.** Broad-format decoding, customer error 11 and
+export-preservation defects remain open. [The bounded QA report](Bounded-QA-2026-10-25)
+lists exactly what was found, fixed and left unverified. These source/wiki
+changes remain local. Jim handles notarization and App Store Connect.
 
 **Window > Show Main Window** (**Command-0**) remains available to reopen or
 focus the workspace. Historical verification is in [Window Lifecycle](Window-Lifecycle).
