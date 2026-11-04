@@ -1,5 +1,17 @@
 # Testing and Verification
 
+## Export-boundary checkpoint — November 4, 2026
+
+Mirmir **1.7.2 (build 20)** remains a stabilization candidate. Source `ac9aebf1…` builds in default universal Debug and Release without warnings or errors. Both Release architectures exclude all 86 audited development markers. The twelve deterministic engine payloads retain their established hashes.
+
+The full macOS 26 guest suite executed 1,197 cases: **1,170 passed, five failed, 22 skipped**. Two tests encoded older completion/locking behavior; their corrected assertions passed with six adjacent cases against the unchanged application. The other three native test bodies passed on the physical Mac. The full physical hosted suite has not run; its separate Foundation preflight stopped at removable-volume consent. These scoped results do not turn the original guest run into a full pass.
+
+Direct deterministic export now validates the authenticated processed track before replacing the destination. Verified QuickTime text and MP4 tx3g exports retain terminal subtitle samples. Automatic 4× has a narrowly tested fallback for reproduced Apple startup/first-frame refusals; explicit selections retain their failures.
+
+The 2,160-boundary metadata opt-in passed. Guest external-artifact admission remains failed because Foundation did not identify the volume as external. The exact default Release full UHD run is underway with no final movie verified. Required recovery/platform coverage and historical customer error 11 remain open. **Shipment acceptance is unfinished.**
+
+[Detailed results and retained failures](https://github.com/flynn33/Mirmir/blob/hrafen/stabilization-1.7.2/docs/stabilization/evidence/export-boundaries-02/observation.json). Earlier entries below retain their original source identities.
+
 ## Apple source buffers — November 4, 2026
 
 Mirmir 1.7.2 (20), source `c8507eaa…`, built in default Debug and universal Release without warnings or errors. On a physical M4 Pro, explicit low-latency super resolution and Automatic completed the previously failing 640×360 movie. On the macOS 26.0 guest, Automatic completed the two whole-asset export cases through MetalFX Spatial after the low-latency processor rejected the first frame. On source `f64a77f4…`, Smooth Motion reported the padded 640×360 geometry as unsupported on this M4 Pro. Five supported sizes produced 55 correctly timed frames. Explicit guest native processing and retention of a terminal subtitle sample remain open. The local candidate’s detailed results are in `docs/stabilization/STATUS.md`.

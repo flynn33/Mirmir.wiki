@@ -1,5 +1,10 @@
 # Media Format Support
 
+## Current stabilization checkpoint
+
+Source `ac9aebf1…`, version 1.7.2 (20), verifies terminal subtitle preservation for the retained QuickTime text and actual MP4 tx3g cases. CPU, Metal and vImage each exported the 72-frame MP4 fixture with exact native/raw subtitle samples and complete independent A/V decoding. This scoped result does not qualify every container or subtitle format. [Evidence](https://github.com/flynn33/Mirmir/blob/hrafen/stabilization-1.7.2/docs/stabilization/evidence/export-boundaries-02/tx3g-movies.json).
+
+
 The local **1.7.2 (20)** candidate writes QuickTime Movie (`.mov`) output.
 Production input resolution uses qualified native decoding, verified AVI
 normalization and bundled **FFmpeg 8.1.3** software decoding. Software decoding is
