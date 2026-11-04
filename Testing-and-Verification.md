@@ -4,6 +4,8 @@
 
 Mirmir **1.7.2 (build 20)** remains a stabilization candidate. Source `ac9aebf1…` builds in default universal Debug and Release without warnings or errors. Both Release architectures exclude all 86 audited development markers. The twelve deterministic engine payloads retain their established hashes.
 
+A fresh GitHub download of source checkpoint `8d93d8e74` built the default universal Release in 303 seconds with zero warnings/errors and package resolution/updates disabled. All 7,804 files and modes matched the commit; strict signature and both-architecture development-exclusion checks passed. This is a build checkpoint, not completed shipment acceptance. [Build receipt](https://github.com/flynn33/Mirmir/blob/hrafen/stabilization-1.7.2/docs/stabilization/evidence/export-boundaries-02/github-download-build.json).
+
 The full macOS 26 guest suite executed 1,197 cases: **1,170 passed, five failed, 22 skipped**. Two tests encoded older completion/locking behavior; their corrected assertions passed with six adjacent cases against the unchanged application. The other three native test bodies passed on the physical Mac. The full physical hosted suite has not run; its separate Foundation preflight stopped at removable-volume consent. These scoped results do not turn the original guest run into a full pass.
 
 Direct deterministic export now validates the authenticated processed track before replacing the destination. Verified QuickTime text and MP4 tx3g exports retain terminal subtitle samples. Automatic 4× has a narrowly tested fallback for reproduced Apple startup/first-frame refusals; explicit selections retain their failures.
