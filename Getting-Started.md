@@ -1,28 +1,41 @@
 # Getting Started
 
-Mirmir 1.7.2 requires macOS 15.4 or later. A Metal-capable Mac is required for
+The local stabilization candidate is **Mirmir 1.7.2 (20)**; release acceptance
+is unfinished. Mirmir requires macOS 15.4 or later. A Metal-capable Mac is required for
 GPU-backed routes. VideoToolbox enhancement routes require macOS 26 or later
 and may require an Apple-managed model download.
 
 ## Build from source
 
-Install Xcode 26 or later, clone the repository, and open
-`Mirmir.xcodeproj`. Select the `Mirmir` scheme and run it, or use:
+The current candidate is verified with Xcode 27. Clone or download the repository
+and open `Mirmir.xcodeproj`. The project includes its deterministic runtime assets
+and FFmpeg 8.1.3 libraries, matching headers, source archive, recipes and notices;
+normal project builds do not require a dependency download or package manager.
+The final fresh GitHub download of this candidate has not yet been built.
+
+Select the `Mirmir` scheme and run it, or use:
 
 ```bash
 ./script/build_and_run.sh
 ```
 
-For a non-launching build:
+For a non-launching universal Release build using the bundled dependencies:
 
 ```bash
 xcodebuild \
   -project Mirmir.xcodeproj \
   -scheme Mirmir \
-  -configuration Debug \
-  -destination 'platform=macOS' \
+  -configuration Release \
+  -destination 'generic/platform=macOS' \
+  -disableAutomaticPackageResolution \
+  -skipPackageUpdates \
+  CODE_SIGNING_ALLOWED=NO \
   build
 ```
+
+This command checks buildability with signing disabled. Select your development
+team and use the appropriate signing configuration for a signed application.
+A successful build does not complete the remaining [acceptance checks](Testing-and-Verification).
 
 ## Process media
 

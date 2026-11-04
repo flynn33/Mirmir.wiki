@@ -5,6 +5,43 @@ the resources copied into that target, and the code reached by the shared
 `Mirmir` scheme. A tracked file is not product evidence unless the project
 includes it or a compiled source reaches it.
 
+## November 4 working source
+
+The compiler file lists for the default Release on source `46cb5c25…` contain 165 Swift files for arm64 and 165 for x86_64. Each list contains 164 repository Swift sources, including `MediaWorkingDirectoryV4.swift`, and one Xcode-generated asset-symbol source. The target also includes three C and two Metal files. The source authentication manifest covers 621 inputs, including the Xcode project, library and source inputs beyond the Swift compile phase. All 12 deterministic runtime payloads match the preceding build.
+
+## Retained local candidate — November 3, 2026
+
+**Mirmir 1.7.2 (20)** remains under stabilization. Internal attempt 29 is not a
+new product build. The app Sources phase currently contains **163 Swift, three C
+and two Metal files**; the app directory contains 422 Swift files. The verified
+Debug build adds generated `GeneratedAssetSymbols.swift`, yielding 164 Swift
+compiler inputs (163 repository sources plus one generated source). The production
+identity closes over 620 inputs. Historical files outside that compiled graph
+must not be described as active behavior merely because they are in the repository.
+
+| Candidate identity | Value |
+| --- | --- |
+| Production source revision | `361dc3118cfd09466ec0571d89f92a072236b0571ecadee8bff8b9d6131c6f5a` |
+| Runtime manifest | `2040b25f1df6f896ea238ec663d47e38e193bacd0568162dd9e0a236ae3e3cf2` |
+| Production manifest file SHA256 | `02a14f45f2a079dd43505ba06c43b06258cc525c1dec8d366720926bb72c1cbf` |
+| Default unsigned Release executable SHA256 | `c2424895c05accbb1913724502d58bcf379956b89dab38674e8c6f5524b86c78` |
+
+The target links and embeds universal FFmpeg 8.1.3 libraries and matching
+repository-contained headers for ordinary software decoding. The shared decoded
+contract separates original file/track/timeline facts from decoder transport and
+working pixels. Native/AVI/software admission, backend preparation, writer,
+preview and recovery consume that identity. The twelve protected deterministic
+payloads and frozen ASH/fixed-point/Metal mathematics remain unchanged.
+
+Default Debug and universal Release build without warnings/errors; the complete
+optimized hosted suite reports 1,133 passes and 19 skips. All 81 development
+markers are excluded from both Release architectures with positive controls in
+Debug/instrumented hosts. Those build/test checks are separate from application
+runtime acceptance and distribution signing. [Testing and Verification](Testing-and-Verification)
+records the unfinished UHD, physical Intel, historical error-11 attribution and
+final publication/fresh-download boundaries. Candidate source/wiki publication
+is still pending.
+
 ## Version 1.7.2 source boundary
 
 The active project includes the v4 application bootstrap, deterministic CPU

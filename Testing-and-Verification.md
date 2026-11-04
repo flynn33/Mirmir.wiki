@@ -1,14 +1,79 @@
 # Testing and Verification
 
-The current local 1.7.2 (20) bounded checkpoint reports 815 passed, zero failures, 15 explicit opt-in skips (830 total) in optimized
-non-UI Release and a warning-free universal Release build. See [the bounded
-report](Bounded-QA-2026-10-25) for exact source identities and acceptance gaps.
-The all-feature goal remains active; release is blocked. Earlier snapshot
-counts below remain historical.
+## Apple source buffers — November 4, 2026
 
-Mirmir separates implementation tests, simulator candidate qualification,
-archive audit, and any later shipping work. Passing one layer does not silently
-satisfy another.
+Mirmir 1.7.2 (20), source `c8507eaa…`, built in default Debug and universal Release without warnings or errors. On a physical M4 Pro, explicit low-latency super resolution and Automatic completed the previously failing 640×360 movie. On the macOS 26.0 guest, Automatic completed the two whole-asset export cases through MetalFX Spatial after the low-latency processor rejected the first frame. On source `f64a77f4…`, Smooth Motion reported the padded 640×360 geometry as unsupported on this M4 Pro. Five supported sizes produced 55 correctly timed frames. Explicit guest native processing and retention of a terminal subtitle sample remain open. The local candidate’s detailed results are in `docs/stabilization/STATUS.md`.
+
+## Foreground and queued cancellation — November 4, 2026
+
+Source `cacd02cf…` and runtime `d1aae1f0…` prevent a cancelled admission from publishing a job while another worker waits to claim it. Twelve focused tests passed, including cancellation during bookmark registration, a queue journal lock, and independent worker claims. The default Debug and universal Release builds compiled without warnings or errors. All 86 checked development markers are absent from both Release architectures.
+
+The macOS 26.0 guest suite reported 1,146 passes, 13 failures and 22 skips. Apple processing, native JPEG reading and AAC comparisons remain under investigation. A source-inspection test passed on rerun after installation of the checkout used to compile it. The physical Apple M4 Pro with macOS 27.0.1 completed the same low-latency conversion through the current Debug build’s production coordinator.
+
+## Active media storage and JPEG export — November 4, 2026
+
+The **1.7.2 (20)** candidate uses source `46cb5c25…` and canonical runtime `9afe8dea…`. Twenty-nine focused application tests passed without skips. The default Debug and universal Release builds compiled without warnings or errors. The 86 development-marker checks passed on both Release architectures.
+
+On macOS 26.0, both retained JPEG inputs completed deterministic CPU and Metal export and recovery in separate processes. Fifty independent media commands verified the eight outputs. Each preserved 72 frames at 24 fps, all 144,000 PCM samples at 48 kHz, both original language fields and the creation dates. An earlier Metal recovery on the same source stopped with `ENOSPC` during checkpoint publication. Fresh GitHub-download, feature-length UHD and physical Intel acceptance remain open.
+
+## Retained stabilization checkpoint — November 3, 2026
+
+The local candidate remains **1.7.2 (20)**. Internal build-attempt label 29 does
+not change the product build number. **Release acceptance is unfinished.**
+
+| Current check | Recorded result and boundary |
+| --- | --- |
+| Optimized hosted non-UI suite | **1,133 passed, zero failures, 19 opt-in skips**; both real Apple quality-processing/export gates passed. This is the instrumented test host, separate from the default Release executable. |
+| Default Debug and universal Release | arm64 and x86_64; **zero compiler warnings/errors**. Signing was disabled for these build checks; they do not establish distribution signing or runtime acceptance. |
+| Release development exclusion | All **81** markers absent from both architectures; 76 default Debug and five instrumented-host positive controls; no bundled tests or XCTest. Normal product diagnostics remain separate. |
+| Verification tools | **71 passed**, zero failures/errors/skips, including current source/runtime and authenticated tool contracts. |
+| Heartbeat classification regression | The original path failed one test with four assertions; two controls passed. After repair, 39 focused tests passed, including explicit user cancellation and preservation of an unrelated engine error. |
+| Deterministic engine | Twelve protected engine payloads and the frozen mathematics remain unchanged; historical quality/performance thresholds and locks are retained. |
+
+The production source revision is
+`361dc3118cfd09466ec0571d89f92a072236b0571ecadee8bff8b9d6131c6f5a`,
+runtime manifest identity
+`2040b25f1df6f896ea238ec663d47e38e193bacd0568162dd9e0a236ae3e3cf2`,
+and default unsigned Release executable SHA256
+`c2424895c05accbb1913724502d58bcf379956b89dab38674e8c6f5524b86c78`.
+[Active Source Boundary](Active-Source-Boundary) identifies the compiled graph.
+
+The 19 skips include historical baseline/benchmark captures, explicit fresh-model
+and allocation gates, external setup/process phases and saved-artifact replays.
+They are not 19 passing tests. Several have separate retained executions;
+those records keep their original source/executable and narrower scope.
+
+Retained production software/native format matrices, complete feature movies,
+short UHD fresh-process recovery, current full-source component readback and a
+bounded macOS 15.4 CPU/Metal publication check remain useful distinct evidence.
+Native and independent readers are both used; disagreements and original failed
+assertions remain visible. See repository reports for
+[format routing](https://github.com/flynn33/Mirmir/blob/main/docs/stabilization/RELEASE_FORMAT_MATRIX.md),
+[native formats](https://github.com/flynn33/Mirmir/blob/main/docs/stabilization/RELEASE_NATIVE_MATRIX.md),
+[full-source component readback](https://github.com/flynn33/Mirmir/blob/main/docs/stabilization/FULL_SOURCE_COMPONENT_READBACK.md),
+and [minimum-OS publication](https://github.com/flynn33/Mirmir/blob/main/docs/stabilization/RELEASE_MINIMUM_OS_PUBLICATION.md).
+
+### Remaining acceptance
+
+The latest full UHD attempt stopped at 1,200 frames after a debugger stop
+consistent with lease expiry and produced no qualified full movie. The repaired
+replacement attempt is pending. Complete feature-length UHD export and final
+movie/resource checks, physical Intel runtime qualification, exact historical
+customer error-11 attribution, final source/wiki synchronization and the fresh
+GitHub download offline build remain open. A universal build or Rosetta run does
+not establish physical Intel GPU qualification. Notarization and Store operations
+remain Jim's responsibility.
+
+[Current repository status](https://github.com/flynn33/Mirmir/blob/main/docs/stabilization/STATUS.md)
+and the [requirements ledger](https://github.com/flynn33/Mirmir/blob/main/docs/stabilization/requirements.json)
+retain the full findings. These wiki updates have not yet been published.
+
+## Historical verification checkpoints
+
+The dated sections below preserve earlier investigations, failures and results.
+Their present-tense statements describe those checkpoints, not the current
+candidate. In particular, the private-only decoder integration and earlier format
+failures are superseded by the production routing and bounded matrices above.
 
 ## October 25 continuation
 
@@ -419,7 +484,7 @@ Version 1.4.3 build 12 is published at source commit
 | Full macOS Debug scheme | 590 total: 586 passed, 0 failed, 4 explicit opt-in skips |
 | Repository Python contracts | 388/388 passed; 0 failures, errors, or skips; 27/27 commands exited zero |
 | Universal Release analysis | Succeeded with `ARCHS=arm64 x86_64` and warnings treated as errors |
-| Short-source production workflow | Named test passed; independent postvalidation passed 66/66 with 241 source/output video frames and 470 source/output audio packets; output `/Users/jimdaley/Desktop/Mirmir-1.4.3-Build12-Evidence/83-final-real-source-production-1024-green/durable-workflow-run/durable-workflow-output.mov` |
+| Short-source production workflow | Named test passed; independent postvalidation passed 66/66 with 241 source/output video frames and 470 source/output audio packets; output the retained local `durable-workflow-output.mov` |
 | Development diagnostic exports | JSON and Markdown journal exports plus current-process App Logs JSON were written by the built application's Diagnostics controls and validated |
 
 These results apply to the historical 1.4.3 source. Application building, signing,
@@ -537,12 +602,12 @@ the later simulator run below supplies the final M7 candidate metrics.
 ## Archive audit
 
 The local 1.4.1 build 10 archive at
-`/Users/jimdaley/Library/Developer/Xcode/Archives/2026-09-30/Mirmir-1.4.1-10-TestFlight.xcarchive`
+the retained local `Mirmir-1.4.1-10-TestFlight.xcarchive`
 packages `com.mirmir.app` with `arm64` and `x86_64` slices. It is signed by
 Apple Distribution for team `9AQ2C2838M`, retains the sandbox, app-scoped
 bookmark, and user-selected read/write entitlements, and passes strict
 signature verification. It has not been uploaded, notarized, installed over
-`/Volumes/DockCase/Apps/Mirmir.app`, or asserted as shipped. The previously
+the owner’s local application, or asserted as shipped. The previously
 documented Desktop path is not present.
 
 The 1.3.0 build 3 archive is universal arm64/x86_64, Developer ID signed,

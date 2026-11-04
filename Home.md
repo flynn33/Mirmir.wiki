@@ -1,14 +1,33 @@
 # Mirmir
 
 Mirmir is a native macOS video upscaler built for explicit, local processing.
-The local **1.7.2 (build 20)** QA branch includes physical chroma, progressive
-JFIF MOV and native ProRes 422 delivery repairs. Optimized non-UI Release:
-815 passed, zero failures, 15 explicit opt-in skips (830 total); default universal Release builds without warnings. Bounded
-ARM/Rosetta/macOS 15.4 and independent complete media checks pass.
-**Release remains blocked.** Broad-format decoding, customer error 11 and
-export-preservation defects remain open. [The bounded QA report](Bounded-QA-2026-10-25)
-lists exactly what was found, fixed and left unverified. These source/wiki
-changes remain local. Jim handles notarization and App Store Connect.
+The current local stabilization candidate is **1.7.2 (build 20)**. It retains
+the deterministic engine and integrates native/AVI and repository-contained
+FFmpeg 8.1.3 decoding through the shared decoded-delivery contract.
+
+**Release acceptance remains unfinished.** The current source `cacd02cf…` builds in default Debug and universal Release with zero compiler warnings or errors. Twelve focused cancellation checks pass. The default Release excludes all 86 development markers checked in both architecture slices. On the preceding managed-workspace source, both retained 4:2:2 and 4:4:4 JPEG fixtures completed CPU and Metal export and recovery in a signed development build. Independent readers verified all eight output movies. [Current testing results](Testing-and-Verification).
+
+The November 3 optimized hosted suite passed **1,133 tests, zero failures, 19 opt-in skips**, including both actual Apple
+quality-processing gates. Default Debug and universal Release compile for arm64
+and x86_64 with **zero warnings and errors**. All 81 development markers are
+absent from both Release architectures, with separate positive controls; normal
+product diagnostics remain available. These checks establish their own build and
+test boundaries rather than a shippable release.
+
+The preceding heartbeat repair reports a real lease-heartbeat failure as a failure instead of
+user cancellation, preserves private source authority, and retains explicit user
+cancellation and unrelated engine errors. The partial feature-length UHD attempt
+stopped at 1,200 frames after a debugger stop consistent with lease expiry; it
+produced no qualified full UHD movie. A replacement attempt is pending. Physical
+Intel runtime qualification, exact historical customer error-11 attribution,
+final source/wiki synchronization and a fresh GitHub download build remain open.
+Jim handles notarization and App Store Connect.
+
+See [Testing and Verification](Testing-and-Verification), the repository's
+[current stabilization status](https://github.com/flynn33/Mirmir/blob/main/docs/stabilization/STATUS.md),
+and [requirements ledger](https://github.com/flynn33/Mirmir/blob/main/docs/stabilization/requirements.json).
+Current candidate publication is pending. The [October 26 report](Bounded-Conventional-QA-2026-10-26)
+and the dated evidence below retain their historical source and executable identities.
 
 **Window > Show Main Window** (**Command-0**) remains available to reopen or
 focus the workspace. Historical verification is in [Window Lifecycle](Window-Lifecycle).
@@ -18,13 +37,15 @@ whole-asset migration repairs and bounded parallel spatial conditioning on both
 deterministic routes. Disjoint row stripes and immutable boundary rows
 retain the serial integer stencil, rounding, pixels, and controls. At 3840×1632,
 five alternating pairs after warmup measured 91.325 ms serial and 10.248 ms
-with 14 workers, an **8.91× spatial-stage speedup**. Full-movie completion time
-remains unqualified. See [Deterministic Spatial Parallelism](Deterministic-Spatial-Parallelism).
+with 14 workers, an **8.91× spatial-stage speedup**. These stage measurements
+do not establish whole-movie throughput. See
+[Deterministic Spatial Parallelism](Deterministic-Spatial-Parallelism).
 
 The earlier spatial update for **1.7.0 (17)** was published on `main` at
 [9c1dcc8](https://github.com/flynn33/Mirmir/commit/9c1dcc848716471e12dc01b53a8a096bbba25f44),
-with a verified Jim Daley signature. The current source is maintained on
-[main](https://github.com/flynn33/Mirmir/tree/main).
+with a verified Jim Daley signature. Published source history is on
+[main](https://github.com/flynn33/Mirmir/tree/main); the stabilization candidate
+and wiki updates still await final publication.
 
 It retains the 1.6.0 independent deterministic motion searches in
 bounded parallel batches, combines their results in fixed row-major order, and
@@ -86,7 +107,7 @@ playback were not repeated. See
 - Jobs are bookmark-backed and durable. Segment and temporal checkpoints
   support pause/resume, while launch recovery contains corrupt or foreign work.
 - Output is reopened and semantically verified before atomic publication.
-- One persistent development diagnostic journal retains detailed failures,
+- Product diagnostics retain detailed failures,
   session and job identity, sparse progress and process samples, recovery, and
   final publication. Progress separates source authentication, segment
   processing, and checkpoint time. **JSON…** and **Markdown…** export the same
@@ -128,7 +149,7 @@ This result is intentionally limited to simulator candidate selection. M7 does
 not require physical hardware, notarization, shipping, or distribution, and it
 does not assert that version 1.7.0 has been distributed as a binary. A historical
 universal Apple Distribution TestFlight archive exists for 1.4.2 build 11 at
-`/Users/jimdaley/Library/Developer/Xcode/Archives/2026-10-01/Mirmir-1.4.2-11-TestFlight.xcarchive`.
+the retained local `Mirmir-1.4.2-11-TestFlight.xcarchive`.
 It has not been uploaded, installed, or shipped. The historical 1.4.1 build-10
 archive remains separate. The installed `/Applications/Mirmir.app` was checked
 on October 4 as **1.4.5 (14)**. On October 6, the installed app was verified as

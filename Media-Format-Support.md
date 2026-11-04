@@ -1,52 +1,55 @@
 # Media Format Support
 
-Mirmir writes QuickTime Movie (`.mov`) output. The current native input path
-has reproduced common-format failures that remain required release repairs.
-The verified FMP4/H264 AVI projection keeps original packet payloads, audio
-and exact track ends, derives H264 display order from its bitstream, and uses
-verified content rather than a filename extension to select the AVI parser.
-It currently admits progressive H264 POC0 or MPEG4 I/P with one video and
-optional PCM audio; other POC/field modes, ASP B/S decoding and richer track
-metadata remain open compatibility work. See
-[Testing and Verification](Testing-and-Verification) for the active QA gate.
+The local **1.7.2 (20)** candidate writes QuickTime Movie (`.mov`) output.
+Production input resolution uses qualified native decoding, verified AVI
+normalization and bundled **FFmpeg 8.1.3** software decoding. Software decoding is
+integrated into ordinary source admission; it no longer requires a QA environment
+variable. Decoder selection retains the user's chosen deterministic CPU or Metal
+upscaler. A filename extension alone is not an admission contract.
 
-The local file picker now admits files for content probing instead of requiring
-a registered movie UTI. Terminal checks reproduce the old MKV/ASF/VOB filter
-exclusion on host and 15.4. This selection repair does not qualify the unfinished
-production decoder/importer integration described below.
+[Current verification](Testing-and-Verification) remains bounded; this is not a
+claim that every variant of a container or codec is qualified for shipment.
+For the retained full-range JFIF 4:2:2 and 4:4:4 MOV inputs, the ordinary resolver reads through empty sample buffers and selects the bundled decoder. Both fixtures completed CPU and Metal export and fresh-process recovery on macOS 26.0. [Verification](Testing-and-Verification).
 
-## Omitted color tags and ProRes 422
+The file picker admits local files for content probing. Actual declarations,
+encoded source facts and decoded delivery determine availability.
 
-The 1.7.2 candidate resolves omitted color tags from an actual decoded frame,
-without replacing explicit declarations. SDR output retains that resolved color
-instead of assuming BT.709. Missing H.264/HEVC range flags use the codec-defined
-video-range default. ProRes 422 enters the engine through the declared 10-bit
-P010 decode conversion; 4:2:2-to-4:2:0 chroma conversion is not lossless retention.
-Unresolvable or contradictory metadata remains unavailable. Native decoding still leaves common format failures; those are open implementation
-requirements rather than accepted release limitations.
+## Recorded production format coverage
 
-## Resumed legacy-format repairs and remaining failures
+| Input fixtures | Retained production evidence |
+| --- | --- |
+| MKV/H.264, WebM/VP9, ASF/WMV, MPEG-2 transport stream, AVI/MPEG-4 ASP, OpenDML MJPEG AVI | Complete CPU and Metal exports through ordinary software/native routing; complete independent video/audio/timing checks. |
+| Native VFR H.264/AAC, JPEG MOV, progressive and both field orders of ProRes 422 | Complete CPU and Metal native-input exports, source-derived frame schedules, audio, raw creation fields and publication checks. |
+| AVI H.264 POC2 | Bitstream-derived picture order, complete audio-bearing feature output and bounded fresh-process recovery; existing POC0 behavior retained. |
+| PAL DV | Authenticated source/component/field conversion, complete CPU/Metal export and recovery cases, and separate first-field preview checks. |
 
-Supported progressive MPEG-4 Part 2 and JFIF Motion JPEG 4:2:0 now obtain depth,
-range and sampling from their bitstream headers. MPEG-4 MOV/MP4 and Motion JPEG
-MOV/AVI fixtures complete production exports. Known PCM and OpenDML container
-wrapper rewrites preserve strict stream verification; absent AVI language is
-represented as `und` in MOV. Unknown data and format changes still fail checks.
+The repository's [software matrix](https://github.com/flynn33/Mirmir/blob/main/docs/stabilization/RELEASE_FORMAT_MATRIX.md),
+[native matrix](https://github.com/flynn33/Mirmir/blob/main/docs/stabilization/RELEASE_NATIVE_MATRIX.md),
+[AVI clock report](https://github.com/flynn33/Mirmir/blob/main/docs/stabilization/AVI_POC_CLOCK.md)
+and [PAL DV report](https://github.com/flynn33/Mirmir/blob/main/docs/stabilization/PAL_DV.md)
+identify fixtures, actual routes and original executable identities. The matrices
+are retained runtime results, not newly rerun exports of the latest build.
+Other AVI POC/field modes, richer track/metadata graphs and untested software
+HDR/alpha/interlaced variants remain separate compatibility requirements.
 
-Broad-format support remains a release blocker. H.264 MKV, Motion JPEG
-4:2:2/4:4:4 MOV, MPEG-2 transport streams, VP9 WebM and WMV ASF still need
-production repairs. The two supported AVI fixtures now complete real CPU and
-Metal workflows with correct picture order and exact audio. Import/decoder/timing repairs are still required. See
-[Testing and Verification](Testing-and-Verification).
+## Source facts and working delivery
 
-## Minimum macOS HDR qualification
+Omitted color tags may be resolved from authenticated encoded facts or an actual
+decoded frame under a declared interpretation. Explicit original declarations
+remain separate. Missing H.264/HEVC range flags use the codec-defined video-range
+default. Contradictory or unresolvable facts still fail admission.
 
-The runtime7 snapshot repairs PQ/HLG ambient encoding on macOS 15.4 while
-retaining encoded samples and strict metadata checks. Focused 43/43 tests pass
-on host and guest; the complete minimum-OS non-UI suite passes 720 tests with
-zero failures and 13 opt-in skips. Newer native metadata/H.264/receipt changes
-require fresh combined qualification. See [Testing and
-Verification](Testing-and-Verification).
+ProRes 422 deterministic processing requests native v216 transport, then uses an
+explicit progressive or field-aware conversion to 10-bit P010 working 4:2:0.
+That sampling conversion is not lossless retention of the encoded 4:2:2 samples.
+JPEG sampling variants and PAL DV use explicit conversion procedures whose
+identities also bind preparation and recovery. Original file/track facts are
+not overwritten with working-buffer interpretation.
+
+PAL DV's retained one-code native/independent decoder disagreement is explained
+for two interlaced fixtures by independent arithmetic controls. It is not a claim
+of general DV decoder conformance or Apple's undocumented internal implementation.
+See the [detailed evidence](https://github.com/flynn33/Mirmir/blob/main/docs/stabilization/PAL_DV.md).
 
 ## Deterministic P06 formats
 

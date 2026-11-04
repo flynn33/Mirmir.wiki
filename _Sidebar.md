@@ -37,6 +37,7 @@
 
 - [Media Format Support](Media-Format-Support)
 - [Security and Privacy](Security-and-Privacy)
+- [Bounded conventional QA — October 26, 2026](Bounded-Conventional-QA-2026-10-26)
 - [Testing and Verification](Testing-and-Verification)
 - [Versioning and Release Workflow](Versioning-and-Release-Workflow)
 - [Legal, Licensing, and Notices](Legal-Licensing-and-Notices)
