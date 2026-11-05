@@ -1,5 +1,7 @@
 # Mirmir
 
+Three original saved-checkpoint selectors pass separately across six CPU/Metal input cases, with complete readback of twelve new movies. The first missing-source failure and authenticated restoration into copied stores are retained. Feature-length assembly remains open. [Evidence](https://github.com/flynn33/Mirmir/blob/hrafen/development-storage-binding/docs/stabilization/evidence/current-assembly-gates-07/REPORT.md).
+
 Research now separates the physical test-host authorization failure, a standalone Apple interpolation failure in the VM, and measured long-run processing cost. Six original CPU/Metal process-death cases also pass with twelve fully verified movies. Version remains **1.7.2 (20)**; shipment qualification is unfinished. [Research and closure work](https://github.com/flynn33/Mirmir/blob/hrafen/development-storage-binding/docs/stabilization/RELEASE_GAPS.md).
 
 Current Debug internal audio-only migration passes two complete AAC/AC-3 fixture cases with native and independent preservation checks. The original checker failure and missing historical exact-fixture boundary remain documented. Version stays **1.7.2 (20)**; shipment acceptance is unfinished. [Evidence](https://github.com/flynn33/Mirmir/blob/hrafen/development-storage-binding/docs/stabilization/evidence/current-audio-only-07/REPORT.md).
