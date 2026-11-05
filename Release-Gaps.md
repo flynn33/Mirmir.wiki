@@ -7,3 +7,5 @@ The [source report](https://github.com/flynn33/Mirmir/blob/hrafen/development-st
 No product, test, dependency or Xcode inputs changed in this research checkpoint. Existing warning/error-free build evidence remains bound to those unchanged inputs; shipping acceptance remains open.
 
 Three saved-checkpoint selectors now pass separately across six copied short-job stores, with complete intermediate/final movie readback. The first missing-source failure is retained; source restoration into copies is bound to the sealed request. Feature-length finalization remains open. [Evidence](https://github.com/flynn33/Mirmir/blob/hrafen/development-storage-binding/docs/stabilization/evidence/current-assembly-gates-07/REPORT.md).
+
+Physical hosted admission now reaches the unchanged original test body using the existing isolated composition mode, then waits on a recorded macOS removable-volume authorization request. The diagnostic attempt was deliberately canceled; no admission pass or full-suite result is claimed. [Evidence](https://github.com/flynn33/Mirmir/blob/hrafen/development-storage-binding/docs/stabilization/evidence/physical-isolated-admission-05/REPORT.md).
