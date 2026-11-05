@@ -2,7 +2,7 @@
 
 Mirmir is a native macOS video upscaler. **Version 1.7.2 (20) is a stabilization candidate; shipment qualification is unfinished.** Current source and wiki checkpoints use `hrafen/development-storage-binding`.
 
-The current compiled inputs have warning/error-free Debug and universal Release build evidence, including a verified fresh GitHub download with repository-contained dependencies and excluded development monitoring. Current-source production checks cover ten native-format exports (1,344 frames), twelve software-format exports (864 frames), and four terminal-hold process-death recoveries (eight movies, 576 frames). Each result retains its fixture, executable and verification boundary.
+The current compiled inputs have warning/error-free Debug and universal Release build evidence, including a verified fresh GitHub download with repository-contained dependencies and excluded development monitoring. Current-source production checks cover ten native-format exports (1,344 frames), twelve software-format exports (864 frames), and four terminal-hold process-death recoveries (eight movies, 576 frames). Four additional JPEG/MKV process-death recoveries pass with eight reference/recovered movies (576 frames) and all 207 prior jobs unchanged. Each result retains its fixture, executable and verification boundary.
 
 The full guest suite remains recorded as 1,185 passed, four failed and 21 skipped, with eight runtime warnings. Separate corrected-input and physical tests pass; the full physical hosted suite has not started successfully. Remaining recovery, lifecycle, platform, feature-length and historical customer-error requirements remain open.
 
