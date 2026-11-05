@@ -1,5 +1,7 @@
 # Release gaps — 1.7.2 (20)
 
+Latest candidate: **1.7.2 (20)** on `hrafen/export-readiness`. Share the writer and planner codec constraints with Start/queue preflight, preserving the deterministic engine and selected source/backend. The real CPU/Metal replay and 53 affected tests pass; complete independent HEVC readback matches the baseline. Standard Debug/universal Release build without warnings/errors; all 89 development markers remain excluded. Full shipment qualification is unfinished. [Bound source and evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/export-readiness-01/REPORT.md). Fresh-download verification of this changed candidate is pending. Earlier results below retain their own source identities.
+
 Research now separates the physical test-host authorization failure, a standalone Apple interpolation failure in the VM, and measured long-run processing cost. Six original CPU/Metal process-death cases also pass with twelve fully verified movies. Version remains **1.7.2 (20)**; shipment qualification is unfinished.
 
 The [source report](https://github.com/flynn33/Mirmir/blob/hrafen/development-storage-binding/docs/stabilization/RELEASE_GAPS.md) records observed causes, remaining uncertainties, primary Apple references and the ordered closure work. It also links the original process-death gate results and retains the distinction between component tests, hosted-suite acceptance and verified final movies.
