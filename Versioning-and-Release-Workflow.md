@@ -1,5 +1,7 @@
 # Versioning and Release Workflow
 
+The latest checkpoint on `hrafen/development-storage-binding` remains **1.7.2 (20)**. Default Debug and universal Release build with zero warnings/errors; all 89 audited development markers are excluded from both Release architectures. One exact-source policy test passes with 17 expectations. The guest launcher failed during directory setup, before admission or suite execution. Full qualification and a fresh-download build of this checkpoint remain unfinished. [Checkpoint evidence](https://github.com/flynn33/Mirmir/blob/hrafen/development-storage-binding/docs/stabilization/evidence/development-storage-binding-01/REPORT.md). **Shipment is not yet qualified.**
+
 Repository identity and distribution are separate. Synchronizing version
 fields, building, signing, or even notarizing one artifact does not imply that
 it has been published.
