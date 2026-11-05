@@ -1,5 +1,7 @@
 # Mirmir
 
+Three original current Debug opt-ins pass complete four-track migration, compressed-audio and track-metadata preservation, with full native/independent readback of 213,617 frames per movie, both audio streams, chapters, timing and dates. This is pass-through component evidence; Release upscaling/recovery and broader shipment acceptance remain open. Version stays **1.7.2 (20)**. [Evidence](https://github.com/flynn33/Mirmir/blob/hrafen/development-storage-binding/docs/stabilization/evidence/current-incident-migration-07/REPORT.md).
+
 [Working-copy preparation controls](https://github.com/flynn33/Mirmir/blob/hrafen/development-storage-binding/docs/stabilization/evidence/current-working-capture-controls-07/REPORT.md) pass on host and guest without changing the running app. Full long-run authentication and final readback remain pending; 1.7.2 (20) and shipping inputs are unchanged.
 
 The latest checkpoint preserves [capture controls and external resource observations](https://github.com/flynn33/Mirmir/blob/hrafen/development-storage-binding/docs/stabilization/evidence/current-capture-resource-controls-07/REPORT.md). Small clone controls and identity rejection pass; complete long-run captures, final movies and recovery remain pending. These helpers remain outside the shipping target. Version stays **1.7.2 (20)**.
