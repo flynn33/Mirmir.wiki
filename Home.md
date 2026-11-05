@@ -1,5 +1,7 @@
 # Mirmir
 
+The [current remaining-gap review](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/release-gap-research-source67-02/REPORT.md) binds historical geometry source, test-side reader warnings, optimized development correctness and the independent older-source UHD pass. Required native/authentication, current-source suite/platform/model/performance and customer-binary attribution remain unfinished. Version remains 1.7.2 (20); shipping inputs are unchanged.
+
 Mirmir is a native macOS video upscaler. **Version 1.7.2 (build 20) is a stabilization candidate; shipment qualification is unfinished.** Current source and wiki checkpoints use `hrafen/export-readiness`.
 
 Debug and universal Release build without warnings/errors. A fresh GitHub download of `966b9fa69` verifies all 12,675 files/modes, builds with contained dependencies and excludes all 89 audited development markers. [Fresh-download evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/export-readiness-fresh-download-01/REPORT.md).
