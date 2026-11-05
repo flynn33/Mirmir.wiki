@@ -1,5 +1,7 @@
 # Testing and Verification
 
+The two original Apple model lifecycle gates now have a compiled runner, verified staged payload, stopped fresh-guest clones and slot guards. Neither model test has run. About 1.01GB of completed helper compiler caches was removed with retained binary identities and live-job checks. [Evidence](https://github.com/flynn33/Mirmir/blob/hrafen/development-storage-binding/docs/stabilization/evidence/fresh-model-preparation-07/REPORT.md).
+
 Current Debug internal audio-only migration passes two complete AAC/AC-3 fixture cases with native and independent preservation checks. The original checker failure and missing historical exact-fixture boundary remain documented. Version stays **1.7.2 (20)**; shipment acceptance is unfinished. [Evidence](https://github.com/flynn33/Mirmir/blob/hrafen/development-storage-binding/docs/stabilization/evidence/current-audio-only-07/REPORT.md).
 
 Three original current Debug opt-ins pass complete four-track migration, compressed-audio and track-metadata preservation, with full native/independent readback of 213,617 frames per movie, both audio streams, chapters, timing and dates. This is pass-through component evidence; Release upscaling/recovery and broader shipment acceptance remain open. Version stays **1.7.2 (20)**. [Evidence](https://github.com/flynn33/Mirmir/blob/hrafen/development-storage-binding/docs/stabilization/evidence/current-incident-migration-07/REPORT.md).
