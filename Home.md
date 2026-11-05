@@ -1,5 +1,7 @@
 # Mirmir
 
+The original external-source durable-workflow opt-in is running on the physical Mac with the complete 213,617-frame incident source and its default 2x deterministic Metal upscale. Final assertions and readback are pending. [Binding and continuation](https://github.com/flynn33/Mirmir/blob/hrafen/development-storage-binding/docs/stabilization/evidence/current-physical-full-source-07/REPORT.md).
+
 Three original saved-checkpoint selectors pass separately across six CPU/Metal input cases, with complete readback of twelve new movies. The first missing-source failure and authenticated restoration into copied stores are retained. Feature-length assembly remains open. [Evidence](https://github.com/flynn33/Mirmir/blob/hrafen/development-storage-binding/docs/stabilization/evidence/current-assembly-gates-07/REPORT.md).
 
 Research now separates the physical test-host authorization failure, a standalone Apple interpolation failure in the VM, and measured long-run processing cost. Six original CPU/Metal process-death cases also pass with twelve fully verified movies. Version remains **1.7.2 (20)**; shipment qualification is unfinished. [Research and closure work](https://github.com/flynn33/Mirmir/blob/hrafen/development-storage-binding/docs/stabilization/RELEASE_GAPS.md).
