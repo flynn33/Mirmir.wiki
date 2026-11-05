@@ -1,5 +1,9 @@
 # AVFoundation Media Pipeline
 
+Current candidate **1.7.2 (20)**, source `a7eb1a55`, preserves source-declared terminal holds when processed video has a nonzero media origin. The failed complete-source finalization reproduces in eight frames; all three original CPU/Metal/vImage cases,61 affected checks and53 engine/export checks now pass. Universal Release builds with zero warnings/errors and excludes89 development markers from both architectures. Full-source finalization/recovery, integrated-suite and remaining model/performance/hardware acceptance remain open. [Current research and evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/nonzero-terminal-hold-01/REPORT.md). The full Debug test target compiles for both architectures with zero warnings/errors; integrated execution remains open. Fresh-download verification of changed sourcea7 is pending.
+
+## Earlier source-bound snapshots
+
 The v4 media pipeline executes a precomputed whole-asset plan. AVFoundation
 owns reading, writing, timing, format descriptions, and container integration;
 the selected backend owns planned video-frame transformation.

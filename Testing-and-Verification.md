@@ -1,5 +1,9 @@
 # Testing and Verification
 
+Current candidate **1.7.2 (20)**, source `a7eb1a55`, preserves source-declared terminal holds when processed video has a nonzero media origin. The failed complete-source finalization reproduces in eight frames; all three original CPU/Metal/vImage cases,61 affected checks and53 engine/export checks now pass. Universal Release builds with zero warnings/errors and excludes89 development markers from both architectures. Full-source finalization/recovery, integrated-suite and remaining model/performance/hardware acceptance remain open. [Current research and evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/nonzero-terminal-hold-01/REPORT.md). The full Debug test target compiles for both architectures with zero warnings/errors; integrated execution remains open. Fresh-download verification of changed sourcea7 is pending.
+
+## Earlier source-bound snapshots
+
 [Complete UHD movie readback](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/uhd-movie-readback-closure-01/REPORT.md): 129,600 frames and 259,200,000 valid audio samples pass native and independent readers with preserved declarations. Closed-store native authentication and current-source acceptance remain open. Original physical source2958 has persisted all 213,617 frames and is in checkpoint verification.
 
 The [current remaining-gap review](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/release-gap-research-source67-02/REPORT.md) binds historical geometry source, test-side reader warnings, optimized development correctness and the independent older-source UHD pass. Required native/authentication, current-source suite/platform/model/performance and customer-binary attribution remain unfinished. Version remains 1.7.2 (20); shipping inputs are unchanged.

@@ -1,14 +1,8 @@
 # Mirmir
 
-The [current remaining-gap review](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/release-gap-research-source67-02/REPORT.md) binds historical geometry source, test-side reader warnings, optimized development correctness and the independent older-source UHD pass. Required native/authentication, current-source suite/platform/model/performance and customer-binary attribution remain unfinished. Version remains 1.7.2 (20); shipping inputs are unchanged.
+Current candidate **1.7.2 (20)**, source `a7eb1a55`, preserves source-declared terminal holds when processed video has a nonzero media origin. The failed complete-source finalization reproduces in eight frames; all three original CPU/Metal/vImage cases,61 affected checks and53 engine/export checks now pass. Universal Release builds with zero warnings/errors and excludes89 development markers from both architectures. Full-source finalization/recovery, integrated-suite and remaining model/performance/hardware acceptance remain open. [Current research and evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/nonzero-terminal-hold-01/REPORT.md).
 
-Mirmir is a native macOS video upscaler. **Version 1.7.2 (build 20) is a stabilization candidate; shipment qualification is unfinished.** Current source and wiki checkpoints use `hrafen/export-readiness`.
-
-Debug and universal Release build without warnings/errors. A fresh GitHub download of `966b9fa69` verifies all 12,675 files/modes, builds with contained dependencies and excludes all 89 audited development markers. [Fresh-download evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/export-readiness-fresh-download-01/REPORT.md).
-
-The latest product repair rejects unsupported codec/storage and alpha combinations before Start or queue admission. The real CPU/Metal replay, 53 affected tests and complete HEVC regression comparison pass. Deterministic mathematics and frozen runtime payloads remain unchanged. [Repair evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/export-readiness-01/REPORT.md).
-
-The [qualification ledger](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/STATUS.md) records original failures and remaining full-suite, complete-movie/recovery, model, performance and hardware requirements. Earlier results retain their original source/executable identities. The [research and closure plan](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/RELEASE_GAPS.md) and [current gate preparation](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/current-gates-preparation-67-01/REPORT.md) distinguish preparation from runtime acceptance.
+The full Debug test target compiles for both architectures with zero warnings/errors; integrated execution remains open. A fresh-download build of this repair is pending. Earlier published results retain their original source identities; the prior source67 fresh build is separate. Notarization, App Store Connect and release remain operator actions.
 
 ## Start here
 
