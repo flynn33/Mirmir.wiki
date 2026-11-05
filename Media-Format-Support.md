@@ -1,5 +1,7 @@
 # Media Format Support
 
+The same default Release now also passes twelve short CPU/Metal exports across six software formats (864 frames), plus actual process-death recovery for JPEG/CPU and MKV/Metal. Complete native and independent checks retain exact paired pixels/timing and the verified audio payloads or edit schedules. Existing jobs remain intact; observer failures are recorded. [Format matrix](https://github.com/flynn33/Mirmir/blob/hrafen/stabilization-1.7.2/docs/stabilization/evidence/default-release-formats-03/observation.json) · [Default Release recovery](https://github.com/flynn33/Mirmir/blob/hrafen/stabilization-1.7.2/docs/stabilization/evidence/default-release-recovery-03/observation.json).
+
 ## Current stabilization checkpoint
 
 Source `ac9aebf1…`, version 1.7.2 (20), verifies terminal subtitle preservation for the retained QuickTime text and actual MP4 tx3g cases. CPU, Metal and vImage each exported the 72-frame MP4 fixture with exact native/raw subtitle samples and complete independent A/V decoding. This scoped result does not qualify every container or subtitle format. [Evidence](https://github.com/flynn33/Mirmir/blob/hrafen/stabilization-1.7.2/docs/stabilization/evidence/export-boundaries-02/tx3g-movies.json).
