@@ -2,6 +2,8 @@
 
 Current candidate **1.7.2 (20)**, source `a7eb1a55`, passes both original fresh-model lifecycle tests and the current-source physical Apple quality processing tests. Complete native/independent readback verifies 483 output frames. The ready-model guest refusal is independently reproduced through Apple-only session calls. Optimized correctness and four diagnostic capture selectors pass; controlled paired release-performance qualification remains open, alongside integrated-host, complete-candidate scale/recovery, physical Intel and incident-attribution requirements. [Results and boundaries](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/current-model-gates-a7-01/REPORT.md). Existing fresh-download build/dependency/development-exclusion evidence remains bound to unchanged shipping inputs.
 
+[Current gap research](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/release-gap-research-a7-03/REPORT.md) reproduces the historical performance tool rejecting the exact default Release and defines external-capture, signed-host admission and platform/scale closure experiments. The 39 passing tool tests do not certify application performance; shipping inputs remain unchanged.
+
 ## Earlier source-bound snapshots
 
 [Complete UHD movie readback](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/uhd-movie-readback-closure-01/REPORT.md): 129,600 frames and 259,200,000 valid audio samples pass native and independent readers with preserved declarations. Closed-store native authentication and current-source acceptance remain open. Original physical source2958 has persisted all 213,617 frames and is in checkpoint verification.
