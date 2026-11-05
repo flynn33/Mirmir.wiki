@@ -1,5 +1,7 @@
 # Testing and Verification
 
+The [current minimum-macOS package](https://github.com/flynn33/Mirmir/blob/hrafen/development-storage-binding/docs/stabilization/evidence/current-minimum-os-preparation-07/REPORT.md) is prepared offline with exact app/source identities and a compiled native reader. Both running macOS guests are preserved; no new minimum-OS runtime pass is claimed. Version remains 1.7.2 (20).
+
 [Working-copy preparation controls](https://github.com/flynn33/Mirmir/blob/hrafen/development-storage-binding/docs/stabilization/evidence/current-working-capture-controls-07/REPORT.md) pass on host and guest without changing the running app. Full long-run authentication and final readback remain pending; 1.7.2 (20) and shipping inputs are unchanged.
 
 The latest checkpoint preserves [capture controls and external resource observations](https://github.com/flynn33/Mirmir/blob/hrafen/development-storage-binding/docs/stabilization/evidence/current-capture-resource-controls-07/REPORT.md). Small clone controls and identity rejection pass; complete long-run captures, final movies and recovery remain pending. These helpers remain outside the shipping target. Version stays **1.7.2 (20)**.
