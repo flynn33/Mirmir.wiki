@@ -1,5 +1,7 @@
 # Direct export edit restoration
 
+The current direct-edit repair's default Release passes twelve CPU/Metal exports with both audio policies: **864 frames**, complete native/independent readback, correct stored-versus-edited terminal timing, native held-image playback, and all 157 prior jobs unchanged. Version remains **1.7.2 (20)**. Current-source fresh-process recovery, full-suite qualification, startup scaling and shipment acceptance remain open. [Current Release evidence](https://github.com/flynn33/Mirmir/blob/hrafen/direct-timing-repair/docs/stabilization/evidence/default-release-direct-edit-05/REPORT.md).
+
 The direct-export edit restoration checkpoint is on `hrafen/direct-timing-repair`, version **1.7.2 (20)**. Fifteen original media tests pass; complete native and independent readback preserves the 13-second authored hold, all 72 stored frames and original PCM. Universal Debug and Release build without warnings or errors. Component tests do not establish new-source default Release runtime or shipment acceptance. [Report and preserved evidence](https://github.com/flynn33/Mirmir/blob/hrafen/direct-timing-repair/docs/stabilization/evidence/direct-edit-restoration-01/REPORT.md).
 
 The shared migration executor now restores authored edits for ordinary decoded-video hooks using its existing authenticated edit-map rebuilding path. The captured baseline retained three seconds of media but incorrectly shortened a thirteen-second presentation. Source/checkpoint schemas and deterministic engine payloads remain unchanged.
