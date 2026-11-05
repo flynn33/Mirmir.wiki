@@ -7,6 +7,8 @@ includes it or a compiled source reaches it.
 
 ## Journal replay candidate
 
+A fresh GitHub download of `e2d11afb4` builds universal **Release 1.7.2 (20)** with zero warnings or errors. All 9,215 files and modes match Git, dependency inputs remain repository-contained, and both Release architectures exclude the audited development instrumentation. This verifies the journal-repair source; fresh-process recovery and full shipment acceptance remain open. [Fresh-download evidence](https://github.com/flynn33/Mirmir/blob/hrafen/journal-replay-repair/docs/stabilization/evidence/fresh-download-journal-repair-01/REPORT.md).
+
 Version **1.7.2 (20)** on `hrafen/journal-replay-repair` binds production source `194ff3414ef3fb86a40b30447970a4fac2ccead575b61b0bd8d3705e3b1ea4a7` and runtime `8973b94410cdac5f69c09dc91e5239014de0cf87e66e1e840fc111773160e09a`. The only production behavior change is exact-byte journal replay reuse. All twelve deterministic runtime payloads remain identical; universal builds and 100 selected component tests pass. [Native startup comparison and exact scope](https://github.com/flynn33/Mirmir/blob/hrafen/journal-replay-repair/docs/stabilization/evidence/journal-replay-cache-01/REPORT.md). Shipment acceptance remains open.
 
 ## November 4 working source
