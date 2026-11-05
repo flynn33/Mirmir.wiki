@@ -2,6 +2,8 @@
 
 ## Export-boundary checkpoint — November 4, 2026
 
+The original physical 8K allocation opt-in passed against the current Debug library: one CPU frame from 4096×2160 to 8192×4320 with all DEBUG allocation assertions intact. This does not qualify 8K movie processing or performance. [Result](https://github.com/flynn33/Mirmir/blob/hrafen/stabilization-1.7.2/docs/stabilization/evidence/current-platforms-03/physical-8k.json).
+
 The additional hosted ProRes/Metal process-death replay passed with 144 frames and 144,000 PCM samples matching the uninterrupted reference under native and independent readers. The unchanged retained two-hour source also passes exact fractional-geometry admission and native delivery against the current Debug library. Its complete current 4× export and historical incident attribution remain open. [Recovery](https://github.com/flynn33/Mirmir/blob/hrafen/stabilization-1.7.2/docs/stabilization/evidence/recovery-audio-05/observation.json) · [Retained-source admission](https://github.com/flynn33/Mirmir/blob/hrafen/stabilization-1.7.2/docs/stabilization/evidence/current-incident-admission-01/observation.json).
 
 Mirmir **1.7.2 (build 20)** remains a stabilization candidate. Source `ac9aebf1…` builds in default universal Debug and Release without warnings or errors. Both Release architectures exclude all 86 audited development markers. The twelve deterministic engine payloads retain their established hashes.
