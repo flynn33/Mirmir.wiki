@@ -1,5 +1,7 @@
 # Mirmir
 
+[Working-copy preparation controls](https://github.com/flynn33/Mirmir/blob/hrafen/development-storage-binding/docs/stabilization/evidence/current-working-capture-controls-07/REPORT.md) pass on host and guest without changing the running app. Full long-run authentication and final readback remain pending; 1.7.2 (20) and shipping inputs are unchanged.
+
 The latest checkpoint preserves [capture controls and external resource observations](https://github.com/flynn33/Mirmir/blob/hrafen/development-storage-binding/docs/stabilization/evidence/current-capture-resource-controls-07/REPORT.md). Small clone controls and identity rejection pass; complete long-run captures, final movies and recovery remain pending. These helpers remain outside the shipping target. Version stays **1.7.2 (20)**.
 
 Mirmir is a native macOS video upscaler. **Version 1.7.2 (20) is a stabilization candidate; shipment qualification is unfinished.** Current source and wiki checkpoints use `hrafen/development-storage-binding`.

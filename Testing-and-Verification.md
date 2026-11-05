@@ -1,5 +1,7 @@
 # Testing and Verification
 
+[Working-copy preparation controls](https://github.com/flynn33/Mirmir/blob/hrafen/development-storage-binding/docs/stabilization/evidence/current-working-capture-controls-07/REPORT.md) pass on host and guest without changing the running app. Full long-run authentication and final readback remain pending; 1.7.2 (20) and shipping inputs are unchanged.
+
 The latest checkpoint preserves [capture controls and external resource observations](https://github.com/flynn33/Mirmir/blob/hrafen/development-storage-binding/docs/stabilization/evidence/current-capture-resource-controls-07/REPORT.md). Small clone controls and identity rejection pass; complete long-run captures, final movies and recovery remain pending. These helpers remain outside the shipping target. Version stays **1.7.2 (20)**.
 
 The current **1.7.2 (20)** default Release passes authored 10-bit VFR process-death recovery on CPU/video range and Metal/full range. Both jobs resume their original 60-frame checkpoints in fresh processes and complete all 72 frames. Complete native and independent readback verifies four reference/recovered movies (288 frames), exact authored intervals and the 2.694-second endpoint. All 231 prior jobs remain unchanged; the store now contains 235 completed jobs. The earlier observer failure remains recorded. Broader shipment acceptance is unfinished. [VFR recovery evidence](https://github.com/flynn33/Mirmir/blob/hrafen/development-storage-binding/docs/stabilization/evidence/current-variable-recovery-07/REPORT.md).
