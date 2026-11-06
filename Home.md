@@ -1,5 +1,7 @@
 # Mirmir
 
+A fresh GitHub copy of checkpoint `099374206` verifies all 13,278 tracked files/modes and builds default universal Release **1.7.2 (20)** with **zero warnings/errors**. Dependency containment and exclusion of all 89 audited development markers pass. The current full-length recovery run remains unfinished; strict performance capture remains unqualified. [Build and capture evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/github-release-and-capture-boundary-a7-06/REPORT.md).
+
 Current **1.7.2 (20)**: the test-owned native readback repair passes **98 affected tests, zero failures/skips/runtime warnings**, with runtime checkers loaded. Complete native and independent verification now passes all **213,617 frames** of the preserved 4× finalizer replay. The preceding complete target remains **1,195 passed, 3 failed, 21 skipped**; fresh current-engine scale/recovery and other shipment gates remain open. [Results and scope](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/native-readback-and-4x-complete-a7-04/REPORT.md).
 
 Fresh unchanged default Release processing has now paused at 300 frames and resumed the same job in a different process, reaching 900 committed frames with its original segment prefix unchanged. The full-length run and complete movie verification remain unfinished. [Partial restart evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/current-release-feature-restart-a7-05/REPORT.md).
