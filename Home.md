@@ -14,6 +14,8 @@ The configured native closed-store verifier now passes six retained completed a7
 
 The native ownership follow-up now validates four real values after ordinary Release completion and successfully prepares/finishes the retained Metal backend. Both readers verify four tiny outputs (12 frames). Exact guards still reject the debugger’s unusable async timing projection; frame capture/process, strict performance and shipment acceptance remain open. Shipping inputs and the original full export are unchanged. [Exact failure and scope](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/native-preparation-ownership-a7-32/REPORT.md).
 
+The independent small-value ownership control passes with three exact buffer lifetimes and 12 negative controls. Five ordinary Release exports pass both readers (15 frames), while native actor identity checks still reject the debugger continuation projection before any extra frame-process call. Preserve that failure; strict performance and shipment acceptance stay open. Only completed caches are removed (628.3 MB logical). Shipping inputs remain unchanged. [Evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/native-frame-capture-boundary-a7-38/REPORT.md).
+
 ## Start here
 
 - [Getting Started](Getting-Started)
