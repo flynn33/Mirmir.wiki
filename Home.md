@@ -12,6 +12,8 @@ The three unchanged native AVI, Apple interpolation and supported-geometry super
 
 The configured native closed-store verifier now passes six retained completed a7 jobs and nine negative controls, with zero compile warnings/errors and original capture files unchanged. The still-running full job is rejected before authentication; its final movie/store remain unqualified. [Verifier evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/closed-store-verifier-current-a7-14/REPORT.md).
 
+The isolated default Release ownership attempt rejects before processing because LLDB cannot load a system framework for its Swift admission expression. Zero captures, priming jobs or timing samples are accepted; the private app quits normally and its VM shuts down. Shipping inputs and the existing full export remain unchanged. [Exact failure and scope](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/default-release-copy-admission-a7-19/REPORT.md).
+
 ## Start here
 
 - [Getting Started](Getting-Started)

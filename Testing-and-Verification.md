@@ -16,6 +16,8 @@ The configured native closed-store verifier now passes six retained completed a7
 
 Native value-witness ownership controls pass standalone and with current Mirmir request/timing types in an external component. No default Release app capture, engine call or timing sample is certified. [Control evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/value-witness-copy-control-a7-18/REPORT.md).
 
+The isolated default Release ownership attempt rejects before processing because LLDB cannot load a system framework for its Swift admission expression. Zero captures, priming jobs or timing samples are accepted; the private app quits normally and its VM shuts down. Shipping inputs and the existing full export remain unchanged. [Exact failure and scope](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/default-release-copy-admission-a7-19/REPORT.md).
+
 ## Earlier source-bound snapshots
 
 [Complete UHD movie readback](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/uhd-movie-readback-closure-01/REPORT.md): 129,600 frames and 259,200,000 valid audio samples pass native and independent readers with preserved declarations. Closed-store native authentication and current-source acceptance remain open. Original physical source2958 has persisted all 213,617 frames and is in checkpoint verification.
