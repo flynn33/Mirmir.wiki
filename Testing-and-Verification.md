@@ -14,6 +14,8 @@ The three unchanged native AVI, Apple interpolation and supported-geometry super
 
 The configured native closed-store verifier now passes six retained completed a7 jobs and nine negative controls, with zero compile warnings/errors and original capture files unchanged. The still-running full job is rejected before authentication; its final movie/store remain unqualified. [Verifier evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/closed-store-verifier-current-a7-14/REPORT.md).
 
+Native value-witness ownership controls pass standalone and with current Mirmir request/timing types in an external component. No default Release app capture, engine call or timing sample is certified. [Control evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/value-witness-copy-control-a7-18/REPORT.md).
+
 ## Earlier source-bound snapshots
 
 [Complete UHD movie readback](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/uhd-movie-readback-closure-01/REPORT.md): 129,600 frames and 259,200,000 valid audio samples pass native and independent readers with preserved declarations. Closed-store native authentication and current-source acceptance remain open. Original physical source2958 has persisted all 213,617 frames and is in checkpoint verification.
