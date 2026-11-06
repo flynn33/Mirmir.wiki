@@ -1,8 +1,8 @@
 # Mirmir
 
-**1.7.2 (20)** now also passes the default universal Xcode Archive action with **zero warnings/errors**, sandbox/hardened runtime enabled, no debugger entitlement and all 89 audited development markers excluded. It is a local development-signed archive. The complete updated non-UI target and current Release movie run remain unfinished; shipment acceptance is open. [Evidence and scope](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/archive-and-integrated-followup-a7-07/REPORT.md).
+**1.7.2 (20)** passes the fresh-download universal Release build and default Xcode Archive action with **zero warnings/errors** and all 89 audited development markers excluded. The complete updated non-UI target finishes with **1,195 passed, 3 failed, 21 skipped and zero runtime warnings**, with both checkers loaded. The current full-length Release movie/recovery and other required acceptance remain open. [Completed-target evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/updated-full-target-a7-08/REPORT.md).
 
-The preceding complete target remains **1,195 passed, 3 failed, 21 skipped**. The updated 98-test scope passes; the new full target is pending with both runtime checkers actually loaded. Archive, runtime, performance and shipment evidence remain separate.
+The complete test-readback repair removes the eight previously recorded runtime warnings. All three native-media/Apple-processing failures, 21 skips and separate physical fixture failures remain explicit. Build, archive, runtime, performance and shipment evidence retain their own boundaries.
 
 ## Start here
 
