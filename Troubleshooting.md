@@ -1,5 +1,9 @@
 # Troubleshooting
 
+Latest candidate **1.7.2 (20)** binds compiled source `fdf6e01d` and runtime `37d8db73`. Reuse authenticated runtime metadata while checking trust, filesystem inventory, size bounds and artifact hashes on every load; all 12 engine payloads remain unchanged. Normal Debug/universal Release builds and the default Xcode Archive pass with **zero warnings/errors**. Affected development Xcode tests: **180 passed, zero failed, 11 opt-ins skipped**, zero runtime warnings. The optimized diagnostic reduces aggregate export time from 516.406 to 462.785 ms with exact preceding-current pixels, but its P05 ratio **0.8184** (95% upper **0.8378**) still fails the unchanged **≤0.80** requirement. Strict performance and shipment qualification remain open. [Repair, profiles and evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/runtime-metadata-cache-fdf-51/REPORT.md).
+
+## Earlier recorded qualification
+
 Start with the exact availability, planning, verification, or recovery message.
 Mirmir fails closed instead of silently changing route, format, or preservation
 policy.
