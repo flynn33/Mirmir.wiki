@@ -12,6 +12,8 @@ A fresh GitHub `2147e71fc` copy verifies all 13,538 files/modes and builds defau
 
 The three unchanged native AVI, Apple interpolation and supported-geometry super-resolution tests now also pass against current `a7eb1a55` on the physical M4 Pro: 3 passed, zero failures/exceptions/skips, all available processing branches exercised. The complete guest target retains its 3 failures/21 skips; this component result is separate from integrated/default Release and shipment acceptance. [Current physical evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/physical-native-current-a7-12/REPORT.md).
 
+The configured native closed-store verifier now passes six retained completed a7 jobs and nine negative controls, with zero compile warnings/errors and original capture files unchanged. The still-running full job is rejected before authentication; its final movie/store remain unqualified. [Verifier evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/closed-store-verifier-current-a7-14/REPORT.md).
+
 ## Earlier source-bound snapshots
 
 [Complete UHD movie readback](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/uhd-movie-readback-closure-01/REPORT.md): 129,600 frames and 259,200,000 valid audio samples pass native and independent readers with preserved declarations. Closed-store native authentication and current-source acceptance remain open. Original physical source2958 has persisted all 213,617 frames and is in checkpoint verification.
