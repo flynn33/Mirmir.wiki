@@ -20,6 +20,8 @@ The native ownership follow-up now validates four real values after ordinary Rel
 
 The independent small-value ownership control passes with three exact buffer lifetimes and 12 negative controls. Five ordinary Release exports pass both readers (15 frames), while native actor identity checks still reject the debugger continuation projection before any extra frame-process call. Preserve that failure; strict performance and shipment acceptance stay open. Only completed caches are removed (628.3 MB logical). Shipping inputs remain unchanged. [Evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/native-frame-capture-boundary-a7-38/REPORT.md).
 
+The current full job now has guarded closing verification prepared: 16 readback rejection controls, actual unfinished-run rejection and APFS clone isolation pass. Its live worker waits for both full readers before normal closure and native authentication of a copied store. Full movie/store and shipment acceptance remain pending. [Evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/current-closed-store-preparation-a7-39/REPORT.md).
+
 ## Earlier source-bound snapshots
 
 [Complete UHD movie readback](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/uhd-movie-readback-closure-01/REPORT.md): 129,600 frames and 259,200,000 valid audio samples pass native and independent readers with preserved declarations. Closed-store native authentication and current-source acceptance remain open. Original physical source2958 has persisted all 213,617 frames and is in checkpoint verification.
