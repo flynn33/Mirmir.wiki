@@ -1,5 +1,10 @@
 # Testing and Verification
 
+Latest candidate **1.7.2 (20)** binds compiled source `6c4aa50d` and runtime `5d85865a`. Reuse verified writer calibration through a bounded 16-entry cache keyed by the complete contract. All 12 engine payloads remain unchanged. Normal Debug/universal Release and Archive pass with **zero compiler warnings/errors**; affected physical Xcode tests: **258 passed, zero failed, 14 opt-in skips**, zero runtime warnings. Optimized diagnostic export median falls 462.8→329.4 ms with identical decoded pixels; unchanged numerical bounds pass, while strict shipping performance and shipment acceptance remain open. [Current evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/calibration-reuse-6c4-58/REPORT.md).
+
+## Prior qualification
+
+
 **1.7.2 (20)** passes the fresh-download universal Release build and default Xcode Archive action with **zero warnings/errors** and all 89 audited development markers excluded. The complete updated non-UI target finishes with **1,195 passed, 3 failed, 21 skipped and zero runtime warnings**, with both checkers loaded. The current full-length Release movie/recovery and other required acceptance remain open. [Completed-target evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/updated-full-target-a7-08/REPORT.md).
 
 The complete test-readback repair removes the eight previously recorded runtime warnings. All three native-media/Apple-processing failures, 21 skips and separate physical fixture failures remain explicit. Build, archive, runtime, performance and shipment evidence retain their own boundaries.
