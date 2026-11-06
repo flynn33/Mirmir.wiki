@@ -4,6 +4,8 @@
 
 The complete test-readback repair removes the eight previously recorded runtime warnings. All three native-media/Apple-processing failures, 21 skips and separate physical fixture failures remain explicit. Build, archive, runtime, performance and shipment evidence retain their own boundaries.
 
+The current default Release restart comparison also passes: temporal state is byte-identical after frames 360 and 600; native and independent readers match pixels/timing at all 120 checked frame positions around the real fresh-process resume. This bounded result leaves complete current-movie and shipment acceptance open. [Evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/current-restart-equivalence-a7-09/REPORT.md).
+
 ## Earlier source-bound snapshots
 
 [Complete UHD movie readback](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/uhd-movie-readback-closure-01/REPORT.md): 129,600 frames and 259,200,000 valid audio samples pass native and independent readers with preserved declarations. Closed-store native authentication and current-source acceptance remain open. Original physical source2958 has persisted all 213,617 frames and is in checkpoint verification.

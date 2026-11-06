@@ -4,6 +4,8 @@
 
 The complete test-readback repair removes the eight previously recorded runtime warnings. All three native-media/Apple-processing failures, 21 skips and separate physical fixture failures remain explicit. Build, archive, runtime, performance and shipment evidence retain their own boundaries.
 
+The current default Release restart comparison also passes: temporal state is byte-identical after frames 360 and 600; native and independent readers match pixels/timing at all 120 checked frame positions around the real fresh-process resume. This bounded result leaves complete current-movie and shipment acceptance open. [Evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/current-restart-equivalence-a7-09/REPORT.md).
+
 ## Start here
 
 - [Getting Started](Getting-Started)
