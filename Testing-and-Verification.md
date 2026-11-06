@@ -8,6 +8,8 @@ The current default Release restart comparison also passes: temporal state is by
 
 The [external capture feasibility follow-up](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/debugger-capture-feasibility-a7-10/REPORT.md) passes an isolated Swift ownership control but accepts zero actual application copies/timing samples. The precise optimized-out-local failure, private expression crash and nine unmeasured priming frames are retained. Strict performance, original thresholds and shipment requirements remain open; shipping inputs are unchanged.
 
+A fresh GitHub `2147e71fc` copy verifies all 13,538 files/modes and builds default universal Release **1.7.2 (20)** with zero warnings/errors, contained dependencies and all 89 development markers excluded. The local candidate project is `/Volumes/DockCase/Codex/worktrees/mirmir-export-readiness/Mirmir.xcodeproj`; the older dirty primary checkout remains preserved. [Exact build and scope](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/current-download-build-a7-11/REPORT.md).
+
 ## Earlier source-bound snapshots
 
 [Complete UHD movie readback](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/uhd-movie-readback-closure-01/REPORT.md): 129,600 frames and 259,200,000 valid audio samples pass native and independent readers with preserved declarations. Closed-store native authentication and current-source acceptance remain open. Original physical source2958 has persisted all 213,617 frames and is in checkpoint verification.

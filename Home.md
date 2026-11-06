@@ -6,6 +6,8 @@ The complete test-readback repair removes the eight previously recorded runtime 
 
 The current default Release restart comparison also passes: temporal state is byte-identical after frames 360 and 600; native and independent readers match pixels/timing at all 120 checked frame positions around the real fresh-process resume. This bounded result leaves complete current-movie and shipment acceptance open. [Evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/current-restart-equivalence-a7-09/REPORT.md).
 
+A fresh GitHub `2147e71fc` copy verifies all 13,538 files/modes and builds default universal Release **1.7.2 (20)** with zero warnings/errors, contained dependencies and all 89 development markers excluded. The local candidate project is `/Volumes/DockCase/Codex/worktrees/mirmir-export-readiness/Mirmir.xcodeproj`; the older dirty primary checkout remains preserved. [Exact build and scope](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/current-download-build-a7-11/REPORT.md).
+
 ## Start here
 
 - [Getting Started](Getting-Started)
