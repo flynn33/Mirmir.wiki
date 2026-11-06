@@ -16,7 +16,7 @@ The configured native closed-store verifier now passes six retained completed a7
 
 Earlier native value-witness ownership controls pass standalone and with current Mirmir request/timing types in an external component. Those controls alone certify no default Release app capture or timing sample; the later single-request application result retains its separate boundary. [Control evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/value-witness-copy-control-a7-18/REPORT.md).
 
-One real default Release request is now copied with validated native value witnesses, checked after ordinary three-frame Metal completion, and destroyed/freed. Native and independent readers verify the tiny output. This closes one ownership check; preparation/frame capture, strict performance and shipment acceptance remain open. Earlier tool failures are retained; shipping inputs and the original full export remain unchanged. [Exact failure and scope](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/default-release-request-copy-a7-23/REPORT.md).
+The native ownership follow-up now validates four real values after ordinary Release completion and successfully prepares/finishes the retained Metal backend. Both readers verify four tiny outputs (12 frames). Exact guards still reject the debugger’s unusable async timing projection; frame capture/process, strict performance and shipment acceptance remain open. Shipping inputs and the original full export are unchanged. [Exact failure and scope](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/native-preparation-ownership-a7-32/REPORT.md).
 
 ## Earlier source-bound snapshots
 

@@ -12,7 +12,7 @@ The three unchanged native AVI, Apple interpolation and supported-geometry super
 
 The configured native closed-store verifier now passes six retained completed a7 jobs and nine negative controls, with zero compile warnings/errors and original capture files unchanged. The still-running full job is rejected before authentication; its final movie/store remain unqualified. [Verifier evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/closed-store-verifier-current-a7-14/REPORT.md).
 
-One real default Release request is now copied with validated native value witnesses, checked after ordinary three-frame Metal completion, and destroyed/freed. Native and independent readers verify the tiny output. This closes one ownership check; preparation/frame capture, strict performance and shipment acceptance remain open. Earlier tool failures are retained; shipping inputs and the original full export remain unchanged. [Exact failure and scope](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/default-release-request-copy-a7-23/REPORT.md).
+The native ownership follow-up now validates four real values after ordinary Release completion and successfully prepares/finishes the retained Metal backend. Both readers verify four tiny outputs (12 frames). Exact guards still reject the debugger’s unusable async timing projection; frame capture/process, strict performance and shipment acceptance remain open. Shipping inputs and the original full export are unchanged. [Exact failure and scope](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/native-preparation-ownership-a7-32/REPORT.md).
 
 ## Start here
 
