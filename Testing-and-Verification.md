@@ -16,7 +16,7 @@ The configured native closed-store verifier now passes six retained completed a7
 
 Native value-witness ownership controls pass standalone and with current Mirmir request/timing types in an external component. No default Release app capture, engine call or timing sample is certified. [Control evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/value-witness-copy-control-a7-18/REPORT.md).
 
-The isolated default Release ownership attempt rejects before processing because LLDB cannot load a system framework for its Swift admission expression. Zero captures, priming jobs or timing samples are accepted; the private app quits normally and its VM shuts down. Shipping inputs and the existing full export remain unchanged. [Exact failure and scope](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/default-release-copy-admission-a7-19/REPORT.md).
+The isolated capture follow-up restores the working framework import configuration, then preserves two callback-link rejections and a host LLDB import crash. Zero captures, priming jobs or timing samples are accepted. Private apps/VM close normally; shipping inputs and the original full export remain unchanged. [Exact failure and scope](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/default-release-copy-toolchain-a7-22/REPORT.md).
 
 ## Earlier source-bound snapshots
 
