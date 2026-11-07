@@ -11,7 +11,11 @@ The current candidate is verified with Xcode 27. Clone or download the repositor
 and open `Mirmir.xcodeproj`. The project includes its deterministic runtime assets
 and FFmpeg 8.1.3 libraries, matching headers, source archive, recipes and notices;
 normal project builds do not require a dependency download or package manager.
-The final fresh GitHub download of this candidate has not yet been built.
+Fresh GitHub source `263797ec3` verifies all 14,537 files/modes and builds default
+universal Release 1.7.2 (20) with zero compiler warnings/errors. Dependencies
+are contained and development/test observers are excluded. This is build
+evidence; shipment acceptance remains unfinished.
+[Exact build and boundaries](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/fresh-download-qualification-2637-72/REPORT.md).
 
 Select the `Mirmir` scheme and run it, or use:
 

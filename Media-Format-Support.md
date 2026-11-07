@@ -1,12 +1,21 @@
 # Media Format Support
 
+Current candidate **1.7.2 (20)** binds production source `6c4aa50d` and runtime
+`5d85865a`. The ordinary native/software decoder integration is present;
+required format/platform and complete-movie qualification remains governed by
+the [current ledger](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/STATUS.md).
+The results below retain their individual source identities and do not
+automatically qualify a later source or every codec/container variant.
+
+## Retained format qualification by source
+
 The current default Release passes twelve CPU/Metal exports across six software-decoded formats: MKV/H.264, WebM/VP9, ASF/WMV, MPEG-2 transport stream, MPEG-4 ASP AVI and legacy MJPEG AVI. Complete native and independent checks verify 864 output frames, copied audio payloads, selected transcoded-audio edits and original A/V offsets. All 195 prior jobs remain unchanged. Version remains **1.7.2 (20)**; shipment qualification is unfinished. [Current software matrix](https://github.com/flynn33/Mirmir/blob/hrafen/development-storage-binding/docs/stabilization/evidence/current-software-matrix-07/REPORT.md).
 
 The current default Release also passes ten native-input CPU/Metal exports: VFR H.264, JPEG and progressive/interlaced ProRes. Complete native and independent readers verify all 1,344 output frames, original presentation intervals, copied audio and structural dates. All 185 prior jobs remain unchanged. Version stays **1.7.2 (20)**; full shipment qualification remains open. [Current native matrix](https://github.com/flynn33/Mirmir/blob/hrafen/development-storage-binding/docs/stabilization/evidence/current-native-matrix-07/REPORT.md).
 
 The same default Release now also passes twelve short CPU/Metal exports across six software formats (864 frames), plus actual process-death recovery for JPEG/CPU and MKV/Metal. Complete native and independent checks retain exact paired pixels/timing and the verified audio payloads or edit schedules. Existing jobs remain intact; observer failures are recorded. [Format matrix](https://github.com/flynn33/Mirmir/blob/hrafen/stabilization-1.7.2/docs/stabilization/evidence/default-release-formats-03/observation.json) · [Default Release recovery](https://github.com/flynn33/Mirmir/blob/hrafen/stabilization-1.7.2/docs/stabilization/evidence/default-release-recovery-03/observation.json).
 
-## Current stabilization checkpoint
+## Earlier ac9 stabilization checkpoint
 
 Source `ac9aebf1…`, version 1.7.2 (20), verifies terminal subtitle preservation for the retained QuickTime text and actual MP4 tx3g cases. CPU, Metal and vImage each exported the 72-frame MP4 fixture with exact native/raw subtitle samples and complete independent A/V decoding. This scoped result does not qualify every container or subtitle format. [Evidence](https://github.com/flynn33/Mirmir/blob/hrafen/stabilization-1.7.2/docs/stabilization/evidence/export-boundaries-02/tx3g-movies.json).
 

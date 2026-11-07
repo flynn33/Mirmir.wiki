@@ -1,5 +1,7 @@
 # Testing and Verification
 
+Fresh GitHub source `263797ec3` verifies all **14,537 files/modes** and builds default universal Release **1.7.2 (20)** with **zero compiler warnings/errors** in 117.95 seconds. Compiled inputs and all five FFmpeg libraries are contained; all 95 audited development/test markers and three additional native-observer markers are excluded. Shipment acceptance remains unfinished. [Fresh build evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/fresh-download-qualification-2637-72/REPORT.md).
+
 Candidate **1.7.2 (20)** remains buildable; shipment acceptance is unfinished.
 Production source `6c4aa50d` and runtime `5d85865a` are unchanged. The only new
 code in this checkpoint is one opt-in Metal8K test; all existing test bytes and

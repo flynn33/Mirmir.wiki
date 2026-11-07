@@ -4,8 +4,15 @@ Version 1.7.2 retains cache management and the existing persistent, exportable
 diagnostic journal through the primary Diagnostics destination. Routine
 collection is sparse; failures retain the context needed to locate the failing
 operation. Diagnostic records are support evidence and do not by themselves
-prove that a job completed correctly. Shipping telemetry policy remains a
-separate decision.
+prove that a job completed correctly. Extra development monitoring is excluded from shipping builds.
+
+The current development-only native filesystem observer is external to the
+application. Its controls ran, but it did not load in the blocked physical test
+host. The fresh 1.7.2 (20) Release excludes all 95 audited development/test
+markers and three additional observer markers. This does not remove the
+product's existing user-facing diagnostics. See
+[the actual observer boundary](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/native-startup-observer-69/REPORT.md)
+and [Release exclusion evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/fresh-download-qualification-2637-72/REPORT.md).
 
 ## Workflow cache
 
