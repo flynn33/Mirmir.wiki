@@ -23,6 +23,8 @@ passes204 current and120 historical tests across the recorded cohorts. These
 results do not close the full application suite, required opt-ins, current UHD,
 strict shipping-performance or customer-incident requirements. [Minimum-OS evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/minimum-arm64-build21-82/REPORT.md) · [Tool evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/arm64-release-consumers-81/REPORT.md).
 
+Removed one redundant extracted test store after verifying all 14,264 files against its retained archive manifest: **81.4 GB logical bytes**. DockCase reports about **273.5 GiB free** afterward. The authenticated archive, original jobs, failures and replay results remain; application inputs and version/build are unchanged. [Cleanup evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/verified-duplicate-cleanup-84/REPORT.md).
+
 ## Start here
 
 - [Getting Started](Getting-Started)
