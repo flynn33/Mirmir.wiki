@@ -1,5 +1,7 @@
 # Remaining shipment requirements
 
+**Shipment qualification is blocked** by required capacity/hardware and unresolved admission/incident evidence. Version 1.7.2 (20) remains buildable; no release approval is claimed. [Handoff and exact gates](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/QUALIFICATION_HANDOFF.md).
+
 Candidate **1.7.2 (20)** is buildable, but required acceptance remains open.
 Production source is `6c4aa50d`, runtime `5d85865a`; historical results retain
 their own source identities. This is a list of missing evidence and unresolved

@@ -1,5 +1,7 @@
 # Mirmir
 
+**Shipment qualification is blocked** by required capacity/hardware and unresolved admission/incident evidence. Version 1.7.2 (20) remains buildable; no release approval is claimed. [Handoff and exact gates](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/QUALIFICATION_HANDOFF.md).
+
 Fresh GitHub source `263797ec3` verifies all **14,537 files/modes** and builds default universal Release **1.7.2 (20)** with **zero compiler warnings/errors** in 117.95 seconds. Compiled inputs and all five FFmpeg libraries are contained; all 95 audited development/test markers and three additional native-observer markers are excluded. Shipment acceptance remains unfinished. [Fresh build evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/fresh-download-qualification-2637-72/REPORT.md).
 
 Candidate **1.7.2 (20)** remains buildable; shipment acceptance is unfinished.
