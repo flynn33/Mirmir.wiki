@@ -1,12 +1,39 @@
 # Testing and Verification
 
-Fresh GitHub source `b717ce258` now verifies all **14,429 files/modes** and builds default universal Release **1.7.2 (20)** with **zero warnings/errors**. Compiled inputs and all five FFmpeg libraries are contained; all 95 audited development/test markers are excluded. The documented archive restore also passes for all 283 original members. Shipment acceptance remains unfinished. [Fresh-download evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/fresh-download-verifier-b717-63/REPORT.md).
+Candidate **1.7.2 (20)** remains buildable; shipment acceptance is unfinished.
+Production source `6c4aa50d` and runtime `5d85865a` are unchanged. The only new
+code in this checkpoint is one opt-in Metal8K test; all existing test bytes and
+all twelve engine payloads are preserved.
 
-Current verification tooling now separates native diagnostic stderr from structured JSON/path output. All 42 candidate-tool tests and the native three-run Metal compile pass; current/historical verifier contexts pass without changing frozen requirements. Eight original remount/HFS cases pass on the existing macOS26 guest with unchanged app/store files and both runtime checkers. The current physical full-target run remains in progress; its image-mount failures remain recorded. Version **1.7.2 (20)** and production source `6c4aa50d` are unchanged. [Verified tool repair](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/verification-tools-and-evidence-61/REPORT.md) · [Guest remount cases](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/filesystem-remount-current-6c4-62/REPORT.md).
+The original **1,223-case roster** is fully accounted for across three actions:
+**1,197 passed, 18 skipped, eight physical fixture-mount failures**. This is not
+one uninterrupted green target. All eight unchanged cases pass separately on
+the qualified macOS26 guest. Both finalized physical follow-ups have zero
+runtime warnings and actual checker-image records; the interrupted prefix has
+no finalized warning state. [Case reconciliation](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/current-case-coverage-6c4-66/REPORT.md).
 
-Package 280 large verification records losslessly, preserving 1,159,843 lines of original evidence in a verified archive with a restore index. Remove only 10.71 GB logical closed compiler/SDK/stat caches; retain original apps, movies, jobs, VM images and test results. Shipment acceptance remains unfinished. [Restore index](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/ARCHIVED_RECORDS.md).
+Complete native and independent readback passes **483 current Apple-quality
+output frames**, including exact timing and audio checks.
+[Media evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/current-quality-readback-6c4-65/REPORT.md).
+The added Metal8K constant-field/allocation test and four existing engine cases
+pass on the macOS26 guest. Physical startup fails before runner connection;
+physical Metal8K remains unexecuted.
+[Test and startup boundaries](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/metal8k-guest-and-startup-6c4-68/REPORT.md).
 
-Latest candidate **1.7.2 (20)** binds compiled source `6c4aa50d` and runtime `5d85865a`. Reuse verified writer calibration through a bounded 16-entry cache keyed by the complete contract. All 12 engine payloads remain unchanged. Normal Debug/universal Release and Archive pass with **zero compiler warnings/errors**; affected physical Xcode tests: **258 passed, zero failed, 14 opt-in skips**, zero runtime warnings. Optimized diagnostic export median falls 462.8→329.4 ms with identical decoded pixels; unchanged numerical bounds pass, while strict shipping performance and shipment acceptance remain open. [Current evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/calibration-reuse-6c4-58/REPORT.md).
+The external development directory observer builds and passes six native
+controls, but the sampled Mirmir startup blocks in dyld native file opening
+before loading it. Its configuration is not proof of monitoring.
+[Actual diagnostic evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/native-startup-observer-69/REPORT.md).
+Another **12.74 GB logical** of closed compiler caches is removed with original
+media/jobs/results/VMs retained; APFS physical reclamation is not inferred.
+[Cleanup](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/closed-cache-cleanup-64/REPORT.md).
+
+Fresh GitHub source `b717ce258` verifies **14,429 files/modes** and builds default
+universal Release **1.7.2 (20)** with **zero compiler warnings/errors**, contained
+inputs and all **95 audited development/test markers excluded**. All 283 archived
+original members restore exactly. That build's production/project/dependency
+inputs are unchanged here; the added test has its own clean Debug build.
+[Fresh-download build](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/fresh-download-verifier-b717-63/REPORT.md).
 
 ## Prior qualification
 
