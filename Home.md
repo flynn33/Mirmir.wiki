@@ -12,6 +12,8 @@ preserves all twelve deterministic engine payloads byte for byte. Current
 archive/support checks pass; legacy distribution/recovery policy migration and
 remaining processing, scale, platform and incident work stay open.
 
+Fresh GitHub source `37971d08c` verifies all 14,639 files/modes and builds default Apple silicon Release **1.7.2 (21)** in 104.49 seconds with zero compiler warnings/errors. Dependencies are contained and development observers are excluded. Shipment acceptance remains unfinished. [Evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/fresh-download-apple-silicon-80/REPORT.md).
+
 ## Start here
 
 - [Getting Started](Getting-Started)

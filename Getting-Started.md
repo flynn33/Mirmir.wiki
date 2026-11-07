@@ -11,7 +11,7 @@ The current candidate is verified with Xcode 27. Clone or download the repositor
 and open `Mirmir.xcodeproj`. The project includes its deterministic runtime assets
 and FFmpeg 8.1.3 libraries, matching headers, source archive, recipes and notices;
 normal project builds do not require a dependency download or package manager.
-The current Xcode project selects arm64 for Debug, Release and Archive. Earlier universal build20 verification remains historical; the new candidate needs its own download verification.
+The current Xcode project selects arm64 for Debug, Release and Archive. Fresh GitHub source `37971d08c` verifies all 14,639 files/modes and builds default Apple silicon Release **1.7.2 (21)** in 104.49 seconds with zero compiler warnings/errors. Dependencies are contained and development observers are excluded. Shipment acceptance remains unfinished.
 
 Select the `Mirmir` scheme and run it, or use:
 
