@@ -17,9 +17,11 @@ no finalized warning state. [Case reconciliation](https://github.com/flynn33/Mir
 Complete native and independent readback passes **483 current Apple-quality
 output frames**, including exact timing and audio checks.
 [Media evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/current-quality-readback-6c4-65/REPORT.md).
-The added Metal8K constant-field/allocation test and four existing engine cases
-pass on the macOS26 guest. Physical startup fails before runner connection;
-physical Metal8K remains unexecuted.
+The added Metal8K constant-field/allocation test and three coupled parity/reset/
+checkpoint cases now also pass on the physical M4 Pro through the strictly verified
+native XCTest runner, with both checkers mapped and unchanged app/test files.
+CoreData Contacts-service diagnostics remain; no warning-free lane is claimed.
+Original application-host startup remains separate. [Physical execution](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/physical-metal8k-native-6c4-75/REPORT.md).
 [Test and startup boundaries](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/metal8k-guest-and-startup-6c4-68/REPORT.md).
 
 The external development directory observer builds and passes six native
