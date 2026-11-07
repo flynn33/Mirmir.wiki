@@ -1,6 +1,6 @@
 # Troubleshooting
 
-The 1.7.2 (20) candidate uses production source `6c4aa50d` and runtime `5d85865a`. Required acceptance remains open. Physical test-host startup failures are preserved separately from guest passes; the external observer has not loaded in the blocked process. See [Release Gaps](Release-Gaps) and [Testing and Verification](Testing-and-Verification) for current facts.
+The current 1.7.2 (21) candidate requires Apple silicon. Intel/Rosetta is unsupported by owner instruction. Remaining processing, admission and incident problems are tracked in [Release Gaps](Release-Gaps).
 
 ## Earlier recorded qualification
 

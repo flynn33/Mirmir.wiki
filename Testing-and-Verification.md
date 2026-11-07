@@ -1,45 +1,18 @@
 # Testing and Verification
 
-One original HFS case also fails fixture mounting through the native runner, before production assertions. The suggested diskutil replacement times out, so no test/app code changes follow. Exact-PID privacy records narrow the development-host Contacts-warning context without proving a complete IPC cause. [Admission investigation](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/native-filesystem-admission-6c4-76/REPORT.md).
+Mirmir is a native macOS video upscaler for Macs with **Apple silicon**.
+The current candidate is **1.7.2 (21)**. Debug and Release target **arm64 only**;
+Intel and Rosetta are outside the supported product scope by the owner's
+November 6, 2026 instruction. Earlier universal results remain historical.
 
-Fresh GitHub source `263797ec3` verifies all **14,537 files/modes** and builds default universal Release **1.7.2 (20)** with **zero compiler warnings/errors** in 117.95 seconds. Compiled inputs and all five FFmpeg libraries are contained; all 95 audited development/test markers and three additional native-observer markers are excluded. Shipment acceptance remains unfinished. [Fresh build evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/fresh-download-qualification-2637-72/REPORT.md).
+Default Debug build-for-testing, Release build and Release Archive pass with
+zero compiler warnings/errors. All three arm64 application signatures verify
+strictly; the Archive has no debugger entitlement. The authenticated binding
+preserves all twelve deterministic engine payloads byte for byte. Current
+archive/support checks pass; legacy distribution/recovery policy migration and
+remaining processing, scale, platform and incident work stay open.
 
-Candidate **1.7.2 (20)** remains buildable; shipment acceptance is unfinished.
-Production source `6c4aa50d` and runtime `5d85865a` are unchanged. The only new
-code in this checkpoint is one opt-in Metal8K test; all existing test bytes and
-all twelve engine payloads are preserved.
-
-The original **1,223-case roster** is fully accounted for across three actions:
-**1,197 passed, 18 skipped, eight physical fixture-mount failures**. This is not
-one uninterrupted green target. All eight unchanged cases pass separately on
-the qualified macOS26 guest. Both finalized physical follow-ups have zero
-runtime warnings and actual checker-image records; the interrupted prefix has
-no finalized warning state. [Case reconciliation](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/current-case-coverage-6c4-66/REPORT.md).
-
-Complete native and independent readback passes **483 current Apple-quality
-output frames**, including exact timing and audio checks.
-[Media evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/current-quality-readback-6c4-65/REPORT.md).
-The added Metal8K constant-field/allocation test and three coupled parity/reset/
-checkpoint cases now also pass on the physical M4 Pro through the strictly verified
-native XCTest runner, with both checkers mapped and unchanged app/test files.
-CoreData Contacts-service diagnostics remain; no warning-free lane is claimed.
-Original application-host startup remains separate. [Physical execution](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/physical-metal8k-native-6c4-75/REPORT.md).
-[Test and startup boundaries](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/metal8k-guest-and-startup-6c4-68/REPORT.md).
-
-The external development directory observer builds and passes six native
-controls, but the sampled Mirmir startup blocks in dyld native file opening
-before loading it. Its configuration is not proof of monitoring.
-[Actual diagnostic evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/native-startup-observer-69/REPORT.md).
-Another **12.74 GB logical** of closed compiler caches is removed with original
-media/jobs/results/VMs retained; APFS physical reclamation is not inferred.
-[Cleanup](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/closed-cache-cleanup-64/REPORT.md).
-
-Fresh GitHub source `b717ce258` verifies **14,429 files/modes** and builds default
-universal Release **1.7.2 (20)** with **zero compiler warnings/errors**, contained
-inputs and all **95 audited development/test markers excluded**. All 283 archived
-original members restore exactly. That build's production/project/dependency
-inputs are unchanged here; the added test has its own clean Debug build.
-[Fresh-download build](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/fresh-download-verifier-b717-63/REPORT.md).
+Earlier evidence below retains its original source/build/platform scope.
 
 ## Prior qualification
 
@@ -829,3 +802,7 @@ Contracts:
 [current qualification status](https://github.com/flynn33/Mirmir/blob/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/docs/v4/CURRENT_QUALIFICATION_STATUS.md)
 and
 [development diagnostics](https://github.com/flynn33/Mirmir/blob/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/docs/DEVELOPMENT_DIAGNOSTICS.md).
+
+Current build 21 default Debug, Release and Archive compile without warnings/errors. The Archive is arm64 only, strictly signed, sandboxed and has no debugger entitlement. Verification-tool tests preserve historical replay separately; legacy distribution/recovery policies still need current scope migration. [Source evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/apple-silicon-only-78/REPORT.md).
+
+Development cleanup removed 85 closed intermediate/index directories (19,238,082,556 logical bytes), retaining source, products, archives, jobs, media and VM disks. This is a logical file total, not a physical disk-reclamation claim.

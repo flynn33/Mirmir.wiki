@@ -1,6 +1,16 @@
 # Versioning and Release Workflow
 
-Current candidate **1.7.2 (20)** uses production source `6c4aa50d` and runtime `5d85865a`. Fresh GitHub source `263797ec3` verifies all 14,537 files/modes and builds default universal Release in 117.95 seconds with zero compiler warnings/errors, contained dependencies and excluded development/test observers. Shipment acceptance remains unfinished; no new release number or distribution action is implied. [Fresh build](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/fresh-download-qualification-2637-72/REPORT.md) · [Remaining requirements](Release-Gaps).
+Mirmir is a native macOS video upscaler for Macs with **Apple silicon**.
+The current candidate is **1.7.2 (21)**. Debug and Release target **arm64 only**;
+Intel and Rosetta are outside the supported product scope by the owner's
+November 6, 2026 instruction. Earlier universal results remain historical.
+
+Default Debug build-for-testing, Release build and Release Archive pass with
+zero compiler warnings/errors. All three arm64 application signatures verify
+strictly; the Archive has no debugger entitlement. The authenticated binding
+preserves all twelve deterministic engine payloads byte for byte. Current
+archive/support checks pass; legacy distribution/recovery policy migration and
+remaining processing, scale, platform and incident work stay open.
 
 ## Earlier source-bound snapshots
 
@@ -21,9 +31,9 @@ it has been published.
 | Field | Value |
 | --- | --- |
 | Canonical marketing version | 1.7.2 |
-| Canonical build number (`BUILD_NUMBER`) | 20 |
+| Canonical build number (`BUILD_NUMBER`) | 21 |
 | Xcode `MARKETING_VERSION` | 1.7.2 |
-| Xcode `CURRENT_PROJECT_VERSION` | 20 |
+| Xcode `CURRENT_PROJECT_VERSION` | 21 |
 | Application bundle identifier | `com.mirmir.app` |
 | Historical signed 1.7.1 source commit | [47219b17](https://github.com/flynn33/Mirmir/commit/47219b17961551230eec5203db470d166e205a7f) |
 | Historical 1.6.0 source on `main` | [817f1f2](https://github.com/flynn33/Mirmir/commit/817f1f2f56f5b59a5d36818505c368e12069bf48) |

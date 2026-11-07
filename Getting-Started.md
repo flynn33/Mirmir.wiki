@@ -1,6 +1,6 @@
 # Getting Started
 
-The local stabilization candidate is **Mirmir 1.7.2 (20)**; release acceptance
+The Apple silicon-only stabilization candidate is **Mirmir 1.7.2 (21)**; release acceptance
 is unfinished. Mirmir requires macOS 15.4 or later. A Metal-capable Mac is required for
 GPU-backed routes. VideoToolbox enhancement routes require macOS 26 or later
 and may require an Apple-managed model download.
@@ -11,11 +11,7 @@ The current candidate is verified with Xcode 27. Clone or download the repositor
 and open `Mirmir.xcodeproj`. The project includes its deterministic runtime assets
 and FFmpeg 8.1.3 libraries, matching headers, source archive, recipes and notices;
 normal project builds do not require a dependency download or package manager.
-Fresh GitHub source `263797ec3` verifies all 14,537 files/modes and builds default
-universal Release 1.7.2 (20) with zero compiler warnings/errors. Dependencies
-are contained and development/test observers are excluded. This is build
-evidence; shipment acceptance remains unfinished.
-[Exact build and boundaries](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/fresh-download-qualification-2637-72/REPORT.md).
+The current Xcode project selects arm64 for Debug, Release and Archive. Earlier universal build20 verification remains historical; the new candidate needs its own download verification.
 
 Select the `Mirmir` scheme and run it, or use:
 
@@ -23,7 +19,7 @@ Select the `Mirmir` scheme and run it, or use:
 ./script/build_and_run.sh
 ```
 
-For a non-launching universal Release build using the bundled dependencies:
+For a non-launching Apple silicon Release build using the bundled dependencies:
 
 ```bash
 xcodebuild \

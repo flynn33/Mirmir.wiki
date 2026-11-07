@@ -1,11 +1,6 @@
 # Media Format Support
 
-Current candidate **1.7.2 (20)** binds production source `6c4aa50d` and runtime
-`5d85865a`. The ordinary native/software decoder integration is present;
-required format/platform and complete-movie qualification remains governed by
-the [current ledger](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/STATUS.md).
-The results below retain their individual source identities and do not
-automatically qualify a later source or every codec/container variant.
+Current candidate **1.7.2 (21)** supports Apple silicon only. Production source `b1a6a694`, runtime `3533f854`; all twelve engine payloads are preserved. Earlier format results below remain tied to their original source/build and do not establish complete current-candidate acceptance.
 
 ## Retained format qualification by source
 
