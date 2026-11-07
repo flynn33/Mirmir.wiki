@@ -25,6 +25,8 @@ strict shipping-performance or customer-incident requirements. [Minimum-OS evide
 
 Removed one redundant extracted test store after verifying all 14,264 files against its retained archive manifest: **81.4 GB logical bytes**. DockCase reports about **273.5 GiB free** afterward. The authenticated archive, original jobs, failures and replay results remain; application inputs and version/build are unchanged. [Cleanup evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/verified-duplicate-cleanup-84/REPORT.md).
 
+The current default Release has started the full **129,600-frame UHD job** through normal source selection and Start. Its frozen progress record contains **480 video frames / eight segments**; native and independent final-movie checks and closed-store authentication remain pending. The phased storage workflow preserves the original job and avoids three full copies. [Running job](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/current-uhd-build21-running-85/REPORT.md).
+
 ## Start here
 
 - [Getting Started](Getting-Started)
