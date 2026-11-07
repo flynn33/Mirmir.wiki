@@ -27,6 +27,10 @@ Removed one redundant extracted test store after verifying all 14,264 files agai
 
 The current default Release has started the full **129,600-frame UHD job** through normal source selection and Start. Its frozen progress record contains **480 video frames / eight segments**; native and independent final-movie checks and closed-store authentication remain pending. The phased storage workflow preserves the original job and avoids three full copies. [Running job](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/current-uhd-build21-running-85/REPORT.md).
 
+Compacted nine detached historical test images from 4.83 GB into a byte-verified 21.36 MB archive and removed 35.77 GB logical disposable VM download-cache files. DockCase reports about 251 GiB free afterward; APFS sharing and concurrent jobs prevent equating logical removals with physical reclamation. Original failure bytes, source, saved jobs, current builds and running qualifications remain intact. [Cleanup evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/detached-image-and-cache-cleanup-89/REPORT.md).
+
+Current build21 physical checks pass: the 8K Metal allocation case and three parity/reset/checkpoint cases, plus native AVI and two Apple-processing test methods. The Apple methods permit unavailable/model-download branches; capability attachments were not retained, so their passes do not establish actual frame processing. The full guest target is still running and retains its native AVI failure; ordinary production software AVI export passes separately. No app/Xcode/version inputs change. [8K/engine evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/physical-current-build21-engine-88/REPORT.md) · [Media test boundary](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/physical-current-build21-media-90/REPORT.md).
+
 ## Prior qualification
 
 
