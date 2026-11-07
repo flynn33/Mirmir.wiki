@@ -9,8 +9,9 @@ Default Debug build-for-testing, Release build and Release Archive pass with
 zero compiler warnings/errors. All three arm64 application signatures verify
 strictly; the Archive has no debugger entitlement. The authenticated binding
 preserves all twelve deterministic engine payloads byte for byte. Current
-archive/support checks pass; legacy distribution/recovery policy migration and
-remaining processing, scale, platform and incident work stay open.
+archive/support checks pass. Current release consumers now use explicit arm64
+policy, with historical contracts retained; remaining processing, scale,
+platform and incident work stays open.
 
 ## Earlier source-bound snapshots
 

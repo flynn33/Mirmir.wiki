@@ -9,10 +9,19 @@ Default Debug build-for-testing, Release build and Release Archive pass with
 zero compiler warnings/errors. All three arm64 application signatures verify
 strictly; the Archive has no debugger entitlement. The authenticated binding
 preserves all twelve deterministic engine payloads byte for byte. Current
-archive/support checks pass; legacy distribution/recovery policy migration and
-remaining processing, scale, platform and incident work stay open.
+archive/support checks pass. Current release consumers now use explicit arm64
+policy, with historical contracts retained; remaining processing, scale,
+platform and incident work stays open.
 
 Earlier evidence below retains its original source/build/platform scope.
+
+Build 21 completes the selected macOS15.4 CPU/Metal JPEG, interlaced ProRes and
+software-ASF matrix: six normal exports,576 output frames, complete native and
+independent media/preservation reads, and native copied-document authentication.
+All124 raw captured store files remain unchanged. Current release tooling also
+passes204 current and120 historical tests across the recorded cohorts. These
+results do not close the full application suite, required opt-ins, current UHD,
+strict shipping-performance or customer-incident requirements. [Minimum-OS evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/minimum-arm64-build21-82/REPORT.md) · [Tool evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/arm64-release-consumers-81/REPORT.md).
 
 ## Prior qualification
 
@@ -803,6 +812,6 @@ Contracts:
 and
 [development diagnostics](https://github.com/flynn33/Mirmir/blob/cc0f9b2e47e212d9a98c7b28dad906ed2ec0e0ea/docs/DEVELOPMENT_DIAGNOSTICS.md).
 
-Current build 21 default Debug, Release and Archive compile without warnings/errors. The Archive is arm64 only, strictly signed, sandboxed and has no debugger entitlement. Verification-tool tests preserve historical replay separately; legacy distribution/recovery policies still need current scope migration. [Source evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/apple-silicon-only-78/REPORT.md).
+Current build 21 default Debug, Release and Archive compile without warnings/errors. The Archive is arm64 only, strictly signed, sandboxed and has no debugger entitlement. Verification-tool tests preserve historical replay separately; current release consumers use explicit arm64 policy while historical contracts retain their original scope. [Source evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/apple-silicon-only-78/REPORT.md).
 
 Development cleanup removed 85 closed intermediate/index directories (19,238,082,556 logical bytes), retaining source, products, archives, jobs, media and VM disks. This is a logical file total, not a physical disk-reclamation claim.

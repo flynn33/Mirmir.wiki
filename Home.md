@@ -9,10 +9,19 @@ Default Debug build-for-testing, Release build and Release Archive pass with
 zero compiler warnings/errors. All three arm64 application signatures verify
 strictly; the Archive has no debugger entitlement. The authenticated binding
 preserves all twelve deterministic engine payloads byte for byte. Current
-archive/support checks pass; legacy distribution/recovery policy migration and
-remaining processing, scale, platform and incident work stay open.
+archive/support checks pass. Current release consumers now use explicit arm64
+policy, with historical contracts retained; remaining processing, scale,
+platform and incident work stays open.
 
 Fresh GitHub source `37971d08c` verifies all 14,639 files/modes and builds default Apple silicon Release **1.7.2 (21)** in 104.49 seconds with zero compiler warnings/errors. Dependencies are contained and development observers are excluded. Shipment acceptance remains unfinished. [Evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/fresh-download-apple-silicon-80/REPORT.md).
+
+Build 21 completes the selected macOS15.4 CPU/Metal JPEG, interlaced ProRes and
+software-ASF matrix: six normal exports,576 output frames, complete native and
+independent media/preservation reads, and native copied-document authentication.
+All124 raw captured store files remain unchanged. Current release tooling also
+passes204 current and120 historical tests across the recorded cohorts. These
+results do not close the full application suite, required opt-ins, current UHD,
+strict shipping-performance or customer-incident requirements. [Minimum-OS evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/minimum-arm64-build21-82/REPORT.md) · [Tool evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/arm64-release-consumers-81/REPORT.md).
 
 ## Start here
 
