@@ -1,5 +1,7 @@
 # Testing and Verification
 
+One original HFS case also fails fixture mounting through the native runner, before production assertions. The suggested diskutil replacement times out, so no test/app code changes follow. Exact-PID privacy records narrow the development-host Contacts-warning context without proving a complete IPC cause. [Admission investigation](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/native-filesystem-admission-6c4-76/REPORT.md).
+
 Fresh GitHub source `263797ec3` verifies all **14,537 files/modes** and builds default universal Release **1.7.2 (20)** with **zero compiler warnings/errors** in 117.95 seconds. Compiled inputs and all five FFmpeg libraries are contained; all 95 audited development/test markers and three additional native-observer markers are excluded. Shipment acceptance remains unfinished. [Fresh build evidence](https://github.com/flynn33/Mirmir/blob/hrafen/export-readiness/docs/stabilization/evidence/fresh-download-qualification-2637-72/REPORT.md).
 
 Candidate **1.7.2 (20)** remains buildable; shipment acceptance is unfinished.
