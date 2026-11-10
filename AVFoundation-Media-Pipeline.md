@@ -2,7 +2,9 @@
 
 The v4 media pipeline executes a precomputed whole-asset plan. AVFoundation
 owns reading, writing, timing, format descriptions, and container integration;
-the selected backend owns planned video-frame transformation.
+the selected backend owns planned video-frame transformation. When that backend
+is a deterministic ASH route, frame transformation follows the authenticated
+P06 plan—see [ASH and Mirmir](ASH-and-Mirmir).
 
 ```mermaid
 flowchart TD

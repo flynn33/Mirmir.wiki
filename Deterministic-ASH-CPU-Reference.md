@@ -4,6 +4,19 @@ The CPU route is the readable P06 implementation of Mirmir's canonical
 fixed-point spatial and temporal contract. It is an explicit product route,
 not a P05 preview and not an Automatic fallback.
 
+```mermaid
+flowchart LR
+  ASH["ASH-Model semantics"] --> P06["Authenticated P06 bundle"]
+  P06 --> CPU["CPU Reference executor"]
+  CPU --> OUT["Deterministic planes + controls"]
+```
+
+This route is the production-facing **CPU reference** that mirrors the ASH
+integration order: measure → hysteresis → parity → branch → operators → score →
+prune, under one hashed execution plan. Background: [ASH Model](ASH-Model) ·
+[ASH and Mirmir](ASH-and-Mirmir) ·
+[integration contract](https://github.com/flynn33/ASH-Model/blob/main/docs/mirmir-integration.md).
+
 ## Runtime admission
 
 Preparation verifies the bundled P06 manifest and every authenticated runtime

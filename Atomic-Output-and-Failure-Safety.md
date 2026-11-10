@@ -2,7 +2,19 @@
 
 Mirmir does not expose partially processed media at the requested destination.
 Work is written to registered sibling artifacts, assembled, reopened, and
-semantically verified before publication.
+semantically verified before publication. Checkpoints retain ASH
+measurement/hysteresis state so resume preserves deterministic semantics.
+
+```mermaid
+flowchart TD
+  W["Registered work artifacts"] --> S["Segment write + ASH checkpoint"]
+  S --> A["Assemble planned asset"]
+  A --> V["Reopen + semantic verify"]
+  V -->|pass| P["Atomic publish"]
+  V -->|fail| C["Contain / discard owned work"]
+  S -->|pause / crash| R["Resume only if identities match"]
+  R --> S
+```
 
 ## Publication contract
 

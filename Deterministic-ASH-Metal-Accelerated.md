@@ -3,6 +3,19 @@
 The current Metal route is the P06 accelerated executor. Version 1.3.0 removed
 the P05 preview product contract.
 
+```mermaid
+flowchart LR
+  PLAN["Same ASHExecutionPlan"] --> MTL["Metal Accelerated executor"]
+  PLAN --> CPU["CPU Reference"]
+  MTL --> EQ["Visible-plane parity gate"]
+  CPU --> EQ
+```
+
+Metal accelerates ASH semantics; it does not redefine them. Device, library, or
+execution failure does **not** authorize silent CPU substitution. Background:
+[ASH Model](ASH-Model) · [ASH and Mirmir](ASH-and-Mirmir) ·
+[CPU Reference](Deterministic-ASH-CPU-Reference).
+
 ## Shared semantics
 
 CPU and Metal consume one immutable execution plan, coefficient set, fixed-point

@@ -1,5 +1,18 @@
 # Frequently Asked Questions
 
+## What is the ASH Model, and how does it relate to Mirmir?
+
+ASH (Adinkra-Stabilized Hypercube Model) is a deterministic finite-state
+framework for 9-bit hypercube mathematics, a `[9,4,4]` code, and image/video
+state mapping. Mirmir is a macOS video product that implements those
+deterministic semantics as authenticated P06 CPU and Metal executors, plus the
+planning, durability, and verification shell around them.
+
+In short: **ASH specifies the semantic kernel; Mirmir proves that kernel can
+drive real software.** See [ASH Model](ASH-Model) and
+[ASH and Mirmir](ASH-and-Mirmir). Cosmology / interpretive ASH-Physics claims are
+research work in the ASH-Model repository and are not Mirmir product claims.
+
 ## What is the current source version?
 
 Current source identity is **1.7.1 (19)**. It adds **Window > Show Main Window**

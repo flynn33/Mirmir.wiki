@@ -2,7 +2,18 @@
 
 Introduced in Mirmir **1.6.0 build 16**, this implementation runs independent motion searches concurrently within
 one frame. It keeps the corrected exact cadence, canonical candidate selection,
-integer arithmetic, and sequential frame history.
+integer arithmetic, and sequential frame history. Parallel search is an
+implementation detail under the same ASH temporal contract; history ownership
+stays sequential.
+
+```mermaid
+flowchart TD
+  F["Current frame"] --> B["Partition blocks into bounded batches"]
+  B --> P["Parallel searches<br/>immutable shared samples"]
+  P --> M["Merge in fixed row-major order"]
+  M --> T["Temporal reconstruction"]
+  T --> H["Sequential history / checkpoint"]
+```
 
 ## Bounded batches and fixed results
 

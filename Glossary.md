@@ -2,8 +2,26 @@
 
 ### ASH
 
-The finite algebra, measurement projection, branch program, scoring, and
-recovery vocabulary used by Mirmir's deterministic engine.
+**Adinkra-Stabilized Hypercube Model.** A deterministic reference framework for
+a 9-bit hypercube, doubly-even `[9,4,4]` code actions, Adinkra quotients,
+bounded branching, and image/video state mapping. In Mirmir, ASH names the
+finite algebra, measurement projection, branch program, scoring, and recovery
+vocabulary used by the deterministic P06 engine.
+
+Authoritative research repository: [flynn33/ASH-Model](https://github.com/flynn33/ASH-Model).
+Product framing: [ASH Model](ASH-Model) · [ASH and Mirmir](ASH-and-Mirmir).
+
+### ASHExecutionPlan
+
+The canonical, hash-addressed plan that binds media facts, P06 runtime
+identity, geometry, track actions, temporal policy, and verification
+obligations for a deterministic job.
+
+### Application integrity hyperplane
+
+The 256-state subset of `F_2^9` where coordinate 9 equals the XOR of
+coordinates 1–8. Image/video mapping targets this hyperplane; states outside it
+fail integrity.
 
 ### Automatic
 
@@ -39,9 +57,9 @@ publication.
 
 ### Execution plan
 
-The canonical, hash-addressed record binding source semantics, target,
-runtime, geometry, track actions, executor, temporal policy, and verification
-obligations.
+See **ASHExecutionPlan**. The canonical, hash-addressed record binding source
+semantics, target, runtime, geometry, track actions, executor, temporal policy,
+and verification obligations.
 
 ### Fixed-point parity
 

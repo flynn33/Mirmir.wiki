@@ -5,6 +5,21 @@ and whether it participates in Automatic selection. Availability is recomputed
 for the selected source, target, OS, API, device, pixel format, color state,
 and model state.
 
+```mermaid
+flowchart TD
+  REQ["Source + target + request"] --> AVAIL["Recompute availability"]
+  AVAIL --> EXPLICIT{"Explicit selection?"}
+  EXPLICIT -->|yes| SAME["Resolve to that identity<br/>even if unavailable"]
+  EXPLICIT -->|no / Automatic| ORDER["Fixed eligible spatial order"]
+  SAME --> PREP["Preparation must match identity"]
+  ORDER --> PREP
+  PREP -->|mismatch or fail| STOP["Stop under selected identity"]
+```
+
+The **Deterministic — CPU Reference** and **Deterministic — Metal Accelerated**
+rows are the product-facing ASH P06 routes. They never silently substitute for
+each other or for Apple-native methods. See [ASH and Mirmir](ASH-and-Mirmir).
+
 ## Catalog
 
 | Group | Backends | Contract summary |

@@ -5,7 +5,22 @@ bounded CPU row stripes on both deterministic routes. The canonical fixed-point
 scaler continues to execute on the selected CPU or Metal backend. This change
 parallelizes the following conditioning stencil; it leaves frame ordering,
 temporal history, source authentication, output verification, and durable
-checkpoint publication intact.
+checkpoint publication intact. ASH state integrity and program controls are
+validated before mutation—parallelism must not change the serial ASH result.
+
+```mermaid
+flowchart LR
+  IN["Validated plane + ASH state"] --> SPLIT["Disjoint row stripes"]
+  SPLIT --> W1["Worker stripe"]
+  SPLIT --> W2["Worker stripe"]
+  SPLIT --> Wn["Worker stripe"]
+  B["Immutable boundary rows"] --> W1
+  B --> W2
+  B --> Wn
+  W1 --> JOIN["Join · serial-equivalent planes"]
+  W2 --> JOIN
+  Wn --> JOIN
+```
 
 ## Execution and storage
 

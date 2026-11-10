@@ -1,5 +1,5 @@
 ---
 
-Mirmir 1.7.1 (build 19) source documentation · [Window lifecycle](Window-Lifecycle) · [Qualification and source identity](Testing-and-Verification) · Public binary distribution remains separate
+Mirmir 1.7.1 (build 19) · Built on the [ASH Model](ASH-Model) · [ASH and Mirmir](ASH-and-Mirmir) · Public binary distribution remains separate
 
-[Home](Home) · [Getting Started](Getting-Started) · [Settings and Diagnostics](Settings-and-Diagnostics) · [Troubleshooting](Troubleshooting) · [Source](https://github.com/flynn33/Mirmir)
+[Home](Home) · [Getting Started](Getting-Started) · [Architecture](Architecture-Overview) · [Troubleshooting](Troubleshooting) · [Source](https://github.com/flynn33/Mirmir) · [ASH-Model](https://github.com/flynn33/ASH-Model)

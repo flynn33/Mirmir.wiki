@@ -4,6 +4,18 @@ Mirmir separates implementation tests, simulator candidate qualification,
 archive audit, and any later shipping work. Passing one layer does not silently
 satisfy another.
 
+```mermaid
+flowchart LR
+  UNIT["Implementation tests"] --> SIM["M7 simulator selection"]
+  SIM --> CONF["CPU/Metal conformance"]
+  CONF --> PROD["Production / finish-stage receipts"]
+  PROD --> SHIP["Shipping / notarization<br/>separate operator work"]
+```
+
+These layers are how Mirmir keeps the ASH software proof honest: executable
+semantics, sealed evidence, and explicit open gates. Framing:
+[ASH and Mirmir](ASH-and-Mirmir).
+
 ## Current 1.7.1 main-window correction
 
 Current source identity is **1.7.1 build 19**. Native menu lifecycle, version

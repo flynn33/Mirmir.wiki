@@ -1,7 +1,23 @@
 # User Workflow and Interface
 
 Mirmir exposes media facts, backend identity, preservation decisions, durable
-job state, and output verification as one explicit workflow.
+job state, and output verification as one explicit workflow. Deterministic
+ASH routes keep method identity visible from selection through publication—
+see [ASH and Mirmir](ASH-and-Mirmir).
+
+```mermaid
+flowchart TD
+  A["Choose source"] --> B["Inspect probed facts"]
+  B --> C["Set target + method"]
+  C --> D["Review preservation plan"]
+  D --> E["Choose codec + destination"]
+  E --> F["Run / queue"]
+  F --> G["Sampled progress · pause/resume"]
+  G --> H["Semantic verify"]
+  H -->|ok| I["Atomic publish"]
+  H -->|fail| J["Contain or authenticated resume"]
+  I --> K["Compare review optional"]
+```
 
 ## Reopen the workspace
 
